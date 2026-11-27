@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_recovery_title">Google 지도 타임라인 복원</string>
+    <string name="timeline_recovery_summary">예약 시간 이후 백그라운드 보호가 실행될 때 작동합니다. Shizuku로 Google을 디지털 어시스턴트로 설정하고 Google Play 서비스를 다시 시작한 뒤 지도를 엽니다. 화면을 잠시 640 dp로 바꾼 후 원래 밀도로 복원합니다. 푸시 알림이 잠시 중단될 수 있습니다.</string>
+    <string name="timeline_recovery_time">매일 %1$s</string>
+    <string name="timeline_recovery_shizuku">예약을 실행하려면 Shizuku를 시작하고 액세스를 허용하세요.</string>
+    <string name="timeline_recovery_running">타임라인 복원 중…</string>
+    <string name="timeline_recovery_done">절차를 완료했습니다. Google 지도에서 타임라인을 확인하세요.</string>
+    <string name="timeline_recovery_failed">절차가 완료되지 않았습니다. 원래 화면 밀도가 복원되었거나 유지되었습니다.</string>
+    <string name="timeline_recovery_restore_failed">원래 화면 밀도가 복원되었는지 확인할 수 없습니다. 화면 설정을 확인하세요.</string>
+</resources>

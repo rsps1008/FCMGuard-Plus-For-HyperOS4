@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_recovery_title">Restaurar a Linha cronológica do Google Maps</string>
+    <string name="timeline_recovery_summary">Executa após a hora marcada quando a proteção em segundo plano estiver ativa. Usa o Shizuku para definir a Google como assistente digital, reiniciar os Serviços do Google Play e abrir o Maps. O ecrã muda brevemente para 640 dp e regressa à densidade original. As notificações push podem ser interrompidas por instantes.</string>
+    <string name="timeline_recovery_time">Todos os dias às %1$s</string>
+    <string name="timeline_recovery_shizuku">Inicie o Shizuku e conceda acesso para executar a tarefa agendada.</string>
+    <string name="timeline_recovery_running">A restaurar a Linha cronológica…</string>
+    <string name="timeline_recovery_done">Procedimento concluído. Consulte a Linha cronológica no Google Maps.</string>
+    <string name="timeline_recovery_failed">O procedimento não foi concluído. A densidade original foi restaurada ou mantida.</string>
+    <string name="timeline_recovery_restore_failed">Não foi possível confirmar a reposição da densidade. Verifique as definições do ecrã.</string>
+</resources>

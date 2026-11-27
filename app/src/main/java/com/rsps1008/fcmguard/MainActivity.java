@@ -51,6 +51,7 @@ public class MainActivity extends Activity {
             "system", "en", "zh-CN", "zh-TW", "fr", "ja", "ko", "es", "pt", "de", "ru"
     };
     private NightProtectionUi nightUi;
+    private TimelineRecoveryUi timelineUi;
     private AlarmAllowListUi alarmAllowListUi;
     private EditText keyEdit;
     private EditText itemEdit;
@@ -92,6 +93,10 @@ public class MainActivity extends Activity {
 
     private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
             (requestCode, grantResult) -> {
+                if (requestCode == TimelineRecoveryUi.REQUEST_CODE) {
+                    if (timelineUi != null) timelineUi.onPermissionResult(grantResult);
+                    return;
+                }
                 if (requestCode != ShizukuAutostartManager.REQUEST_CODE) return;
                 updateShizukuAccessUi();
                 if (grantResult == PackageManager.PERMISSION_GRANTED) {
@@ -141,6 +146,7 @@ public class MainActivity extends Activity {
         setupSwitches();
         bindActions();
         nightUi = new NightProtectionUi(this, this::reconcileProtectionService);
+        timelineUi = new TimelineRecoveryUi(this, this::reconcileProtectionService);
         alarmAllowListUi = new AlarmAllowListUi(this, this::reconcileProtectionService);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             shizukuAutostartManager = new ShizukuAutostartManager(this);
@@ -153,6 +159,7 @@ public class MainActivity extends Activity {
         super.onResume();
         configureFullEdgeToEdge();
         nightUi.resume();
+        timelineUi.resume();
         alarmAllowListUi.render();
         reconcileProtectionService();
         refreshStatus();
@@ -172,6 +179,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onPause() {
         if (nightUi != null) nightUi.pause();
+        if (timelineUi != null) timelineUi.pause();
         super.onPause();
     }
 
@@ -932,7 +940,7 @@ public class MainActivity extends Activity {
                 enabled ? R.color.status_value_green_bg : R.color.status_value_yellow_bg
         );
         status.append('\n');
-        boolean foregroundMode = notification && enabled;
+        boolean foregroundMode = notification && GuardService.hasEnabledProtection(this);
         boolean notificationVisible = foregroundMode && GuardService.canShowPersistentNotification(this);
         int notificationMode = !foregroundMode
                 ? R.string.notification_mode_quiet

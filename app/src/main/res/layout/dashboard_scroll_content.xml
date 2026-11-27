@@ -47,6 +47,7 @@
     <include layout="@layout/aurogon_protection_card" />
     <include layout="@layout/alarm_allowlist_card" />
     <include layout="@layout/night_protection_card" />
+    <include layout="@layout/timeline_recovery_card" />
 
     <LinearLayout android:id="@+id/permissionCard"
         android:layout_width="match_parent"

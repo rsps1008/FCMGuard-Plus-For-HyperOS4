@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_recovery_title">恢复 Google 地图时间轴</string>
+    <string name="timeline_recovery_summary">排程时间过后，会在后台保护可运行时使用 Shizuku 将 Google 设为数字助理、重启 Google Play 服务并打开地图。屏幕会暂时切换为 640 dp，再恢复原来的显示密度。重启 Google Play 服务期间，推送可能短暂中断。</string>
+    <string name="timeline_recovery_time">每天 %1$s</string>
+    <string name="timeline_recovery_shizuku">请启动 Shizuku 并授权，以运行排程。</string>
+    <string name="timeline_recovery_running">正在恢复时间轴…</string>
+    <string name="timeline_recovery_done">恢复流程已完成，请在 Google 地图中确认时间轴。</string>
+    <string name="timeline_recovery_failed">恢复流程未完成。显示密度已还原或保持原设置。</string>
+    <string name="timeline_recovery_restore_failed">无法确认显示密度已还原，请检查显示设置。</string>
+</resources>

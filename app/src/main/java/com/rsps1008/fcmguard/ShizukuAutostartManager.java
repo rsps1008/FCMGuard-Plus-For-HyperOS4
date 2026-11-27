@@ -66,6 +66,10 @@ public final class ShizukuAutostartManager {
 
     /** Requests explicit Shizuku consent when possible; the Activity owns the result listener. */
     public static RequestState requestPermission() {
+        return requestPermission(REQUEST_CODE);
+    }
+
+    static RequestState requestPermission(int requestCode) {
         if (!isBinderReady()) return RequestState.NOT_RUNNING;
         try {
             if (Shizuku.isPreV11()) return RequestState.UNSUPPORTED;
@@ -73,7 +77,7 @@ public final class ShizukuAutostartManager {
                 return RequestState.GRANTED;
             }
             if (Shizuku.shouldShowRequestPermissionRationale()) return RequestState.DENIED;
-            Shizuku.requestPermission(REQUEST_CODE);
+            Shizuku.requestPermission(requestCode);
             return RequestState.REQUESTED;
         } catch (Throwable ignored) {
             return RequestState.NOT_RUNNING;

@@ -52,6 +52,7 @@ public class GuardService extends Service {
             repair(false);
             maintainAurogon();
             maintainAlarmAllowList();
+            TimelineRecovery.check(GuardService.this);
             handler.postDelayed(this, FALLBACK_INTERVAL_MS);
         }
     };
@@ -78,6 +79,7 @@ public class GuardService extends Service {
 
     static boolean hasEnabledProtection(Context context) {
         return SettingsGuard.isProtectionEnabled(context) || NightFcmProtection.get(context).isEnabled()
+                || TimelineRecovery.isEnabled(context)
                 || (AurogonProtection.isAutoSyncEnabled(context)
                     && AurogonProtection.hasSecureSettingsPermission(context))
                 || (AlarmAllowListProtection.isAutoSyncEnabled(context) && Settings.System.canWrite(context));
@@ -109,6 +111,7 @@ public class GuardService extends Service {
         } else {
             maintainAurogon();
             maintainAlarmAllowList();
+            TimelineRecovery.check(this);
         }
         return START_STICKY;
     }

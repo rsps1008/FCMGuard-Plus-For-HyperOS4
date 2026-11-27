@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timeline_recovery_title">Google マップのタイムラインを復旧</string>
+    <string name="timeline_recovery_summary">設定時刻を過ぎてバックグラウンド保護が動作できるときに実行します。Shizuku で Google をデジタル アシスタントに設定し、Google Play 開発者サービスを再起動してマップを開きます。画面を一時的に 640 dp に変更し、元の表示密度に戻します。プッシュ通知が一時的に途切れる場合があります。</string>
+    <string name="timeline_recovery_time">毎日 %1$s</string>
+    <string name="timeline_recovery_shizuku">スケジュールを実行するには Shizuku を起動し、アクセスを許可してください。</string>
+    <string name="timeline_recovery_running">タイムラインを復旧しています…</string>
+    <string name="timeline_recovery_done">処理が完了しました。Google マップでタイムラインを確認してください。</string>
+    <string name="timeline_recovery_failed">処理が完了しませんでした。元の表示密度は復元されたか、変更されていません。</string>
+    <string name="timeline_recovery_restore_failed">表示密度が復元されたことを確認できません。画面設定を確認してください。</string>
+</resources>
