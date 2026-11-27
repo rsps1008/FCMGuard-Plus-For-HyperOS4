@@ -22,7 +22,7 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 ## 功能
 
-- **GMS 免限制保護**：檢查 `Settings.System.MILLET_NO_RESTRICT_APP`，只在缺少 `com.google.android.gms` 時加入，保留原有清單項目。
+- **Google Play 服務免限制保護**：檢查 `Settings.System.MILLET_NO_RESTRICT_APP`，確保 `com.google.android.gms` 在清單中並保留其他項目；另可將 Google 定位記錄加入小米省電白名單，關閉選項不會移除既有項目。
 - **自動保護**：監聽目標設定的變更；同時提供 30 分鐘的進程內檢查，服務停止或手機重開後能否恢復仍取決於 Android／HyperOS 排程與使用者設定。
 - **Aurogon FCM 防護**：選擇性管理 `Settings.Global.aurogon_enable` 中的 FCM 廣播規則，掃描符合條件的 FCM App，並保留非本功能管理的既有規則。需另外取得 `WRITE_SECURE_SETTINGS`；自動授權設定會在 App 內清楚引導。
 - **Aurogon 鬧鐘防護**：管理 `Settings.System.cloud_aurogon_alarm_allow_list`。同步時納入 GMS、符合條件的 FCM App，並保留 ROM 內建的三個套件與其他既有項目；可還原為只含內建項目的預設清單。
@@ -47,7 +47,7 @@ FCM Guard+ 的應用程式 ID 為 `com.rsps1008.fcmguard`。1.6.3 版的 version
 
 | 設定 | 管理內容 | 權限與範圍 |
 |---|---|---|
-| `MILLET_NO_RESTRICT_APP` | 將 GMS 保留在小米免限制清單 | 使用者授予「修改系統設定」；只維護 GMS 項目並保留其他項目 |
+| `MILLET_NO_RESTRICT_APP` | 將 Google Play 服務保留在小米免限制清單；Location History 可選 | 使用者授予「修改系統設定」；Location History 預設關閉，關閉時保留清單中既有項目 |
 | `aurogon_enable` | Aurogon FCM 廣播規則 | 需要 `WRITE_SECURE_SETTINGS`；只更新本功能管理的規則 |
 | `cloud_aurogon_alarm_allow_list` | Aurogon 凍結期間暫存鬧鐘的允許清單 | 使用者授予「修改系統設定」；此清單本身不阻止 App 凍結 |
 | `com.miui.game.allowlist` | 特定 HyperOS 4 夜間 GMS 防凍結路徑 | 使用者授予「修改系統設定」；實驗性、ROM 限定 |

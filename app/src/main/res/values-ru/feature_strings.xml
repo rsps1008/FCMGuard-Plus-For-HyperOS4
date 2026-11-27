@@ -4,6 +4,8 @@
     <string name="fcm_apps_summary">Находит приложения со стандартными компонентами приёма FCM/GCM и проверяет автозапуск, если HyperOS это позволяет. При включённой защите Aurogon пользовательские приложения с включённым автозапуском добавляются автоматически.</string>
     <string name="scan_fcm_apps">Сканировать FCM-приложения</string>
     <string name="scanning_fcm_apps">Сканирование FCM-приложений…</string>
+    <string name="location_history_whitelist">Защищать историю местоположений Google</string>
+    <string name="location_history_whitelist_summary">Добавляет историю местоположений Google в список исключений Xiaomi из ограничений энергосбережения. При выключении существующая запись не удаляется.</string>
     <string name="collapse_fcm_apps">Свернуть список приложений</string>
     <string name="open_autostart_manager">Настроить всё в HyperOS</string>
     <string name="fcm_apps_not_scanned">Нажмите «Сканировать FCM-приложения», чтобы создать локальный список.</string>

@@ -10,7 +10,10 @@ public final class SettingsGuard {
     public static final String PREFS = "guard_state";
     public static final String PREF_ENABLED = "enabled";
     public static final String PREF_PERSISTENT_NOTIFICATION = "persistent_notification";
+    public static final String PREF_LOCATION_HISTORY = "location_history_whitelist";
     private static final String LAST_GOOD_PREFIX = "last_good_";
+    private static final String LEGACY_REQUIRED_ITEM = "com.google.android.gms";
+    private static final String LOCATION_HISTORY_PACKAGE = "com.google.android.gms.location.history";
 
     private SettingsGuard() {}
 
@@ -20,8 +23,23 @@ public final class SettingsGuard {
     }
 
     public static String getConfiguredRequiredItem(Context context) {
-        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        String configured = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .getString("required_item", context.getString(R.string.default_required_item));
+        // Normalize a value saved by the brief development build that bundled both
+        // packages into the editable field; Location History is now a separate opt-in.
+        String previousCombined = LEGACY_REQUIRED_ITEM + "," + LOCATION_HISTORY_PACKAGE;
+        return previousCombined.equals(configured) ? LEGACY_REQUIRED_ITEM : configured;
+    }
+
+    public static boolean isLocationHistoryWhitelistEnabled(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .getBoolean(PREF_LOCATION_HISTORY, false);
+    }
+
+    private static LinkedHashSet<String> getRequiredItems(Context context) {
+        LinkedHashSet<String> requiredItems = parse(getConfiguredRequiredItem(context));
+        if (isLocationHistoryWhitelistEnabled(context)) requiredItems.add(LOCATION_HISTORY_PACKAGE);
+        return requiredItems;
     }
 
     public static boolean isProtectionEnabled(Context context) {
@@ -63,7 +81,12 @@ public final class SettingsGuard {
     }
 
     public static boolean hasRequiredItem(Context context, String value) {
-        return containsPackage(value, getConfiguredRequiredItem(context));
+        LinkedHashSet<String> requiredItems = getRequiredItems(context);
+        if (requiredItems.isEmpty()) return false;
+        for (String required : requiredItems) {
+            if (!containsPackage(value, required)) return false;
+        }
+        return true;
     }
 
     /** True when a comma-separated package list contains the exact package entry. */
@@ -87,7 +110,7 @@ public final class SettingsGuard {
         }
 
         String key = getConfiguredKey(context);
-        String required = getConfiguredRequiredItem(context);
+        LinkedHashSet<String> requiredItems = getRequiredItems(context);
         String current = read(context);
 
         if (hasRequiredItem(context, current)) {
@@ -104,9 +127,7 @@ public final class SettingsGuard {
             packages.add("com.tencent.mm");
             packages.add("com.android.vending");
         }
-        if (required != null && !required.trim().isEmpty()) {
-            packages.add(required.trim());
-        }
+        packages.addAll(requiredItems);
 
         String repaired = join(packages);
         try {

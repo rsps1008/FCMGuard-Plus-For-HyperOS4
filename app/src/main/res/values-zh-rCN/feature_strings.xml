@@ -4,6 +4,8 @@
     <string name="fcm_apps_summary">自动检测声明了标准 FCM/GCM 接收组件的已安装 App，并在 HyperOS 允许读取时验证自启动状态。开启 Aurogon 防护后，自启动已开启的用户 App 会自动加入防护。</string>
     <string name="scan_fcm_apps">扫描 FCM 应用</string>
     <string name="scanning_fcm_apps">正在扫描 FCM 应用…</string>
+    <string name="location_history_whitelist">保护 Google 位置记录</string>
+    <string name="location_history_whitelist_summary">将 Google 位置记录加入小米省电白名单。关闭此选项不会移除已存在的项目。</string>
     <string name="collapse_fcm_apps">收起应用列表</string>
     <string name="open_autostart_manager">在 HyperOS 中统一配置</string>
     <string name="fcm_apps_not_scanned">点击“扫描 FCM 应用”生成本机列表。</string>

@@ -65,6 +65,7 @@ public class MainActivity extends Activity {
     private TextView shizukuAccessText;
     private Switch protectionSwitch;
     private Switch notificationSwitch;
+    private Switch locationHistorySwitch;
     private Button permissionBtn;
     private RadioGroup appearanceGroup;
     private boolean suppressSwitchCallbacks = false;
@@ -210,6 +211,7 @@ public class MainActivity extends Activity {
         shizukuAccessText = findViewById(R.id.shizukuAccessText);
         protectionSwitch = findViewById(R.id.protectionSwitch);
         notificationSwitch = findViewById(R.id.notificationSwitch);
+        locationHistorySwitch = findViewById(R.id.locationHistorySwitch);
         permissionBtn = findViewById(R.id.permissionBtn);
         appearanceGroup = findViewById(R.id.appearanceGroup);
     }
@@ -291,6 +293,7 @@ public class MainActivity extends Activity {
         suppressSwitchCallbacks = true;
         protectionSwitch.setChecked(SettingsGuard.isProtectionEnabled(this));
         notificationSwitch.setChecked(SettingsGuard.usePersistentNotification(this));
+        locationHistorySwitch.setChecked(SettingsGuard.isLocationHistoryWhitelistEnabled(this));
         suppressSwitchCallbacks = false;
 
         protectionSwitch.setOnCheckedChangeListener((buttonView, checked) -> {
@@ -336,6 +339,24 @@ public class MainActivity extends Activity {
             }
             if (SettingsGuard.isProtectionEnabled(this) || NightFcmProtection.get(this).isEnabled()
                     || AlarmAllowListProtection.isAutoSyncEnabled(this)) startProtectionService();
+            refreshStatus();
+        });
+
+        locationHistorySwitch.setOnCheckedChangeListener((buttonView, checked) -> {
+            if (suppressSwitchCallbacks) return;
+            SettingsGuard.saveConfig(this, keyEdit.getText().toString(), itemEdit.getText().toString());
+            getSharedPreferences(SettingsGuard.PREFS, MODE_PRIVATE).edit()
+                    .putBoolean(SettingsGuard.PREF_LOCATION_HISTORY, checked).apply();
+            if (checked) {
+                if (!Settings.System.canWrite(this)) {
+                    toast(getString(R.string.permission_missing));
+                    openWriteSettings();
+                } else {
+                    SettingsGuard.Result result = SettingsGuard.repair(this);
+                    if (result.changed) FcmReconnect.kick(this);
+                    toast(result.message);
+                }
+            }
             refreshStatus();
         });
     }
@@ -866,6 +887,7 @@ public class MainActivity extends Activity {
         suppressSwitchCallbacks = true;
         protectionSwitch.setChecked(enabled);
         notificationSwitch.setChecked(notification);
+        locationHistorySwitch.setChecked(SettingsGuard.isLocationHistoryWhitelistEnabled(this));
         suppressSwitchCallbacks = false;
 
         if (enabled && canWrite && present) {
