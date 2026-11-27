@@ -3,6 +3,7 @@
     <string name="fcm_apps_title">FCM アプリ アシスタント</string>
     <string name="fcm_apps_summary">標準の FCM/GCM 受信コンポーネントを持つアプリを検出し、HyperOS が許可する場合は自動起動状態も確認します。Aurogon 保護を有効にすると、自動起動が有効なユーザーアプリが自動で追加されます。</string>
     <string name="scan_fcm_apps">FCM アプリをスキャン</string>
+    <string name="scanning_fcm_apps">FCM アプリをスキャン中…</string>
     <string name="collapse_fcm_apps">アプリ一覧を閉じる</string>
     <string name="open_autostart_manager">HyperOS でまとめて設定</string>
     <string name="fcm_apps_not_scanned">「FCM アプリをスキャン」をタップして端末内リストを作成します。</string>

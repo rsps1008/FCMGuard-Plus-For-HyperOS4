@@ -8,6 +8,7 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -38,6 +39,9 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.List;
+import java.util.Arrays;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 import rikka.shizuku.Shizuku;
 
@@ -67,9 +71,21 @@ public class MainActivity extends Activity {
     private boolean suppressAppearanceCallbacks = false;
     private boolean notificationAccessPending = false;
     private boolean fcmListExpanded = false;
+    private boolean fcmScanInFlight = false;
+    private int fcmScanGeneration = 0;
+    private int lastUiMode;
     private boolean pendingAurogonShizukuGrant = false;
     private List<FcmAppScanner.AppEntry> scannedFcmApps;
+    private AutostartStatusReader.Status[] scannedFcmStatuses;
     private ShizukuAutostartManager shizukuAutostartManager;
+    private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor(runnable -> {
+        Thread thread = new Thread(() -> {
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+            runnable.run();
+        }, "fcmguard-scan");
+        thread.setDaemon(true);
+        return thread;
+    });
 
     private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
             (requestCode, grantResult) -> {
@@ -81,9 +97,7 @@ public class MainActivity extends Activity {
                         pendingAurogonShizukuGrant = false;
                         finishAurogonShizukuSetup();
                     }
-                    if (fcmListExpanded && scannedFcmApps != null && !scannedFcmApps.isEmpty()) {
-                        renderFcmAppStatuses();
-                    }
+                    recheckFcmAutostartStatuses();
                 } else {
                     if (pendingAurogonShizukuGrant) pendingAurogonShizukuGrant = false;
                     toast(getString(R.string.shizuku_access_denied));
@@ -111,6 +125,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        lastUiMode = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         LocaleHelper.migrateLegacyPreference(this);
         configureFullEdgeToEdge();
         setContentView(R.layout.activity_main);
@@ -139,9 +154,17 @@ public class MainActivity extends Activity {
         reconcileProtectionService();
         refreshStatus();
         updateShizukuAccessUi();
-        if (fcmListExpanded && scannedFcmApps != null && !scannedFcmApps.isEmpty()) {
-            renderFcmAppStatuses();
-        }
+        recheckFcmAutostartStatuses();
+    }
+
+    @Override public void onConfigurationChanged(Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        int nextUiMode = newConfig.uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        boolean nightModeChanged = nextUiMode != lastUiMode;
+        lastUiMode = nextUiMode;
+        // In system appearance mode, rebuild with the newly selected night resources.
+        // Explicit light/dark preferences are applied by ThemeHelper and remain fixed.
+        if (nightModeChanged && ThemeHelper.MODE_SYSTEM.equals(ThemeHelper.getMode(this))) recreate();
     }
 
     @Override protected void onPause() {
@@ -150,6 +173,9 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onDestroy() {
+        fcmScanGeneration++;
+        backgroundExecutor.shutdownNow();
+        languageAnimationHandler.removeCallbacksAndMessages(null);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             try {
                 Shizuku.removeRequestPermissionResultListener(shizukuPermissionListener);
@@ -351,7 +377,9 @@ public class MainActivity extends Activity {
     }
 
     private void toggleFcmAppsList() {
+        if (fcmScanInFlight) return;
         if (fcmListExpanded) {
+            fcmScanGeneration++;
             fcmListExpanded = false;
             fcmAppsContainer.setVisibility(View.GONE);
             fcmAppsStatusText.setVisibility(View.GONE);
@@ -362,19 +390,72 @@ public class MainActivity extends Activity {
     }
 
     private void scanFcmApps() {
-        scannedFcmApps = FcmAppScanner.scan(this);
+        final int generation = ++fcmScanGeneration;
+        final Context appContext = getApplicationContext();
+        fcmScanInFlight = true;
+        scanFcmAppsBtn.setEnabled(false);
+        scanFcmAppsBtn.setText(R.string.scanning_fcm_apps);
+        fcmAppsStatusText.setVisibility(View.VISIBLE);
+        fcmAppsStatusText.setText(R.string.scanning_fcm_apps);
+        try {
+            backgroundExecutor.execute(() -> {
+                List<FcmAppScanner.AppEntry> apps = FcmAppScanner.scan(appContext);
+                AutostartStatusReader.Status[] statuses = readAutostartStatuses(appContext, apps);
+                runOnUiThread(() -> onFcmScanFinished(generation, apps, statuses));
+            });
+        } catch (java.util.concurrent.RejectedExecutionException ignored) {
+            fcmScanInFlight = false;
+            scanFcmAppsBtn.setEnabled(true);
+            updateScanButton(false);
+            fcmAppsStatusText.setVisibility(View.GONE);
+        }
+    }
+
+    private void onFcmScanFinished(int generation, List<FcmAppScanner.AppEntry> apps,
+                                   AutostartStatusReader.Status[] statuses) {
+        if (isFinishing() || isDestroyed() || generation != fcmScanGeneration) return;
+        fcmScanInFlight = false;
+        scanFcmAppsBtn.setEnabled(true);
+        scannedFcmApps = apps;
+        scannedFcmStatuses = statuses;
         fcmListExpanded = true;
         fcmAppsStatusText.setVisibility(View.VISIBLE);
         updateScanButton(true);
-
-        if (scannedFcmApps.isEmpty()) {
+        if (apps.isEmpty()) {
             fcmAppsContainer.removeAllViews();
             fcmAppsContainer.setVisibility(View.GONE);
             fcmAppsStatusText.setText(R.string.no_fcm_apps);
             return;
         }
-
         renderFcmAppStatuses();
+    }
+
+    private void recheckFcmAutostartStatuses() {
+        if (!fcmListExpanded || fcmScanInFlight || scannedFcmApps == null || scannedFcmApps.isEmpty()) return;
+        final int generation = ++fcmScanGeneration;
+        final List<FcmAppScanner.AppEntry> apps = scannedFcmApps;
+        final Context appContext = getApplicationContext();
+        try {
+            backgroundExecutor.execute(() -> {
+                AutostartStatusReader.Status[] statuses = readAutostartStatuses(appContext, apps);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed() || generation != fcmScanGeneration || apps != scannedFcmApps) return;
+                    if (Arrays.equals(statuses, scannedFcmStatuses)) return;
+                    scannedFcmStatuses = statuses;
+                    renderFcmAppStatuses();
+                });
+            });
+        } catch (java.util.concurrent.RejectedExecutionException ignored) {}
+    }
+
+    private static AutostartStatusReader.Status[] readAutostartStatuses(Context context,
+                                                                        List<FcmAppScanner.AppEntry> apps) {
+        AutostartStatusReader.Status[] statuses = new AutostartStatusReader.Status[apps.size()];
+        for (int i = 0; i < apps.size(); i++) {
+            FcmAppScanner.AppEntry app = apps.get(i);
+            statuses[i] = AutostartStatusReader.check(context, app.packageName, app.uid);
+        }
+        return statuses;
     }
 
     private void renderFcmAppStatuses() {
@@ -385,12 +466,10 @@ public class MainActivity extends Activity {
         int attentionCount = 0;
         int unknownCount = 0;
 
-        AutostartStatusReader.Status[] statuses =
-                new AutostartStatusReader.Status[scannedFcmApps.size()];
+        AutostartStatusReader.Status[] statuses = scannedFcmStatuses;
+        if (statuses == null || statuses.length != scannedFcmApps.size()) return;
         for (int i = 0; i < scannedFcmApps.size(); i++) {
-            AutostartStatusReader.Status status =
-                    AutostartStatusReader.check(this, scannedFcmApps.get(i).packageName, scannedFcmApps.get(i).uid);
-            statuses[i] = status;
+            AutostartStatusReader.Status status = statuses[i];
             if (status == AutostartStatusReader.Status.ENABLED) {
                 enabledCount++;
             } else if (status == AutostartStatusReader.Status.PARTIAL ||
@@ -599,7 +678,7 @@ public class MainActivity extends Activity {
             } else {
                 toast(getString(R.string.shizuku_change_unverified));
             }
-            if (fcmListExpanded) renderFcmAppStatuses();
+            recheckFcmAutostartStatuses();
         });
     }
 

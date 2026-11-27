@@ -30,6 +30,7 @@ public class GuardService extends Service {
     private String observedKey;
     private String observedRequiredItem;
     private Boolean observedProtectionEnabled;
+    private Boolean appliedPersistentMode;
     private boolean fallbackScheduled;
     private boolean foreground;
     private ContentObserver nightObserver;
@@ -207,11 +208,16 @@ public class GuardService extends Service {
     }
 
     private void applyExecutionMode() {
-        if (SettingsGuard.usePersistentNotification(this)) {
-            ensureNotificationChannel(this);
+        boolean persistent = SettingsGuard.usePersistentNotification(this);
+        boolean modeChanged = appliedPersistentMode == null || appliedPersistentMode != persistent;
+        appliedPersistentMode = persistent;
+        if (persistent) {
+            if (modeChanged) ensureNotificationChannel(this);
+            // A foreground-service start must always be answered, and reposting also
+            // restores the notification if the user re-enabled notifications in Settings.
             startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.notification_active)));
             foreground = true;
-        } else {
+        } else if (modeChanged) {
             if (foreground) stopForeground(true);
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             if (nm != null) nm.cancel(NOTIFICATION_ID);

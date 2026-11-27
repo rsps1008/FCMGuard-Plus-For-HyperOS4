@@ -3,6 +3,7 @@
     <string name="fcm_apps_title">FCM-App-Assistent</string>
     <string name="fcm_apps_summary">Erkennt installierte Apps mit standardmäßigen FCM/GCM-Empfangskomponenten und prüft ihren Autostart-Status, wenn HyperOS ihn bereitstellt. Bei aktivem Aurogon-Schutz werden Benutzer-Apps mit aktiviertem Autostart automatisch hinzugefügt.</string>
     <string name="scan_fcm_apps">FCM-Apps scannen</string>
+    <string name="scanning_fcm_apps">FCM-Apps werden gescannt…</string>
     <string name="collapse_fcm_apps">App-Liste einklappen</string>
     <string name="open_autostart_manager">Alle in HyperOS konfigurieren</string>
     <string name="fcm_apps_not_scanned">Tippe auf „FCM-Apps scannen“, um die lokale Liste zu erstellen.</string>
