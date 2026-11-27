@@ -10,6 +10,19 @@ import android.provider.Settings;
 public final class HyperOsSettings {
     private HyperOsSettings() {}
 
+    public static boolean openBatterySettings(Context context, String packageName, CharSequence label) {
+        Intent implicit = new Intent("miui.intent.action.HIDDEN_APPS_CONFIG_ACTIVITY")
+                .putExtra("package_name", packageName)
+                .putExtra("package_label", label);
+        if (launch(context, implicit)) return true;
+
+        Intent explicit = new Intent()
+                .setClassName("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity")
+                .putExtra("package_name", packageName)
+                .putExtra("package_label", label);
+        return launch(context, explicit) || openAppDetails(context, packageName);
+    }
+
     public static boolean openAutoStartManager(Context context) {
         Intent intent = new Intent("miui.intent.action.OP_AUTO_START");
         intent.addCategory(Intent.CATEGORY_DEFAULT);

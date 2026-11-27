@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_battery_settings">FCM Guard+ のバッテリー使用を制限なしに設定</string>
+    <string name="self_autostart_settings">FCM Guard+ の自動起動を有効にする</string>
     <string name="fcm_apps_title">FCM アプリ アシスタント</string>
     <string name="fcm_apps_summary">標準の FCM/GCM 受信コンポーネントを持つアプリを検出し、HyperOS が許可する場合は自動起動状態も確認します。Aurogon 保護を有効にすると、自動起動が有効なユーザーアプリが自動で追加されます。</string>
     <string name="scan_fcm_apps">FCM アプリをスキャン</string>

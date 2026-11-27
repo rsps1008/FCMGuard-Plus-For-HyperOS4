@@ -56,6 +56,8 @@ public class MainActivity extends Activity {
     private EditText itemEdit;
     private TextView statusHeadline;
     private TextView statusText;
+    private Button selfBatterySettings;
+    private Button selfAutostartSettings;
     private TextView currentValueText;
     private TextView fcmAppsStatusText;
     private LinearLayout fcmAppsContainer;
@@ -98,6 +100,7 @@ public class MainActivity extends Activity {
                         pendingAurogonShizukuGrant = false;
                         finishAurogonShizukuSetup();
                     }
+                    if (fcmListExpanded) renderFcmAppStatuses();
                     recheckFcmAutostartStatuses();
                 } else {
                     if (pendingAurogonShizukuGrant) pendingAurogonShizukuGrant = false;
@@ -144,7 +147,6 @@ public class MainActivity extends Activity {
             Shizuku.addRequestPermissionResultListener(shizukuPermissionListener);
         }
         updateShizukuAccessUi();
-        refreshStatus();
     }
 
     @Override protected void onResume() {
@@ -202,6 +204,8 @@ public class MainActivity extends Activity {
         itemEdit = findViewById(R.id.itemEdit);
         statusHeadline = findViewById(R.id.statusHeadline);
         statusText = findViewById(R.id.statusText);
+        selfBatterySettings = findViewById(R.id.selfBatterySettings);
+        selfAutostartSettings = findViewById(R.id.selfAutostartSettings);
         currentValueText = findViewById(R.id.currentValueText);
         fcmAppsStatusText = findViewById(R.id.fcmAppsStatusText);
         fcmAppsContainer = findViewById(R.id.fcmAppsContainer);
@@ -337,8 +341,7 @@ public class MainActivity extends Activity {
                 notificationAccessPending = false;
                 languageAnimationHandler.removeCallbacks(notificationAccessFollowUp);
             }
-            if (SettingsGuard.isProtectionEnabled(this) || NightFcmProtection.get(this).isEnabled()
-                    || AlarmAllowListProtection.isAutoSyncEnabled(this)) startProtectionService();
+            reconcileProtectionService();
             refreshStatus();
         });
 
@@ -357,16 +360,27 @@ public class MainActivity extends Activity {
                     toast(result.message);
                 }
             }
+            reconcileProtectionService();
             refreshStatus();
         });
     }
 
     private void bindActions() {
+        selfBatterySettings.setOnClickListener(v -> {
+            if (!HyperOsSettings.openBatterySettings(this, getPackageName(), getString(R.string.app_name))) {
+                toast(getString(R.string.app_settings_unavailable));
+            }
+        });
+        selfAutostartSettings.setOnClickListener(v -> {
+            if (!HyperOsSettings.openAppPermissionEditor(this, getPackageName())
+                    && !HyperOsSettings.openAutoStartManager(this)) {
+                toast(getString(R.string.autostart_manager_unavailable));
+            }
+        });
         findViewById(R.id.saveBtn).setOnClickListener(v -> {
             SettingsGuard.saveConfig(this, keyEdit.getText().toString(), itemEdit.getText().toString());
             loadConfigIntoFields();
-            if (SettingsGuard.isProtectionEnabled(this) || NightFcmProtection.get(this).isEnabled()
-                    || AlarmAllowListProtection.isAutoSyncEnabled(this)) startProtectionService();
+            reconcileProtectionService();
             toast(getString(R.string.saved));
             refreshStatus();
         });
@@ -599,10 +613,10 @@ public class MainActivity extends Activity {
     }
 
     private int autostartStatusTextColor(AutostartStatusReader.Status status) {
-        if (status == AutostartStatusReader.Status.ENABLED) return R.color.green;
-        if (status == AutostartStatusReader.Status.PARTIAL) return R.color.yellow;
-        if (status == AutostartStatusReader.Status.DISABLED) return R.color.red;
-        return R.color.text_secondary;
+        if (status == AutostartStatusReader.Status.ENABLED) return R.color.badge_text_green;
+        if (status == AutostartStatusReader.Status.PARTIAL) return R.color.badge_text_yellow;
+        if (status == AutostartStatusReader.Status.DISABLED) return R.color.badge_text_red;
+        return R.color.badge_text_neutral;
     }
 
     private GradientDrawable makeStatusBadgeBackground(AutostartStatusReader.Status status) {
@@ -700,15 +714,13 @@ public class MainActivity extends Activity {
                 toast(getString(R.string.shizuku_change_unverified));
             }
             recheckFcmAutostartStatuses();
+            if (GuardService.hasEnabledProtection(this)) reconcileProtectionService();
         });
     }
 
     private void reconcileProtectionService() {
         NightFcmProtection night = NightFcmProtection.get(this);
-        if (SettingsGuard.isProtectionEnabled(this) || night.isEnabled() ||
-                (AurogonProtection.isAutoSyncEnabled(this)
-                        && AurogonProtection.hasSecureSettingsPermission(this)) ||
-                (AlarmAllowListProtection.isAutoSyncEnabled(this) && Settings.System.canWrite(this))) startProtectionService();
+        if (GuardService.hasEnabledProtection(this)) startProtectionService();
         else if (night.isInitialized()) stopService(new Intent(this, GuardService.class));
     }
 
@@ -780,16 +792,8 @@ public class MainActivity extends Activity {
     }
 
     private void startProtectionService() {
-        Intent service = new Intent(this, GuardService.class);
         try {
-            boolean persistent = SettingsGuard.usePersistentNotification(this);
-            if (persistent) GuardService.ensureNotificationChannel(this);
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && persistent) {
-                startForegroundService(service);
-            } else {
-                startService(service);
-            }
+            GuardService.start(this);
         } catch (Throwable t) {
             NightFcmProtection.get(this).serviceFailure(t);
             toast(t.getClass().getSimpleName());
@@ -883,6 +887,14 @@ public class MainActivity extends Activity {
         boolean notification = SettingsGuard.usePersistentNotification(this);
         String current = SettingsGuard.read(this);
         boolean present = SettingsGuard.hasRequiredItem(this, current);
+        String ownPackage = getPackageName();
+        boolean selfWhitelisted = SettingsGuard.containsPackage(current, ownPackage);
+        AutostartStatusReader.Status selfAutostart = AutostartStatusReader.check(this, ownPackage);
+        boolean selfAutostartOff = selfAutostart == AutostartStatusReader.Status.DISABLED
+                || selfAutostart == AutostartStatusReader.Status.PARTIAL;
+        boolean selfOk = selfWhitelisted && !selfAutostartOff;
+        selfBatterySettings.setVisibility(selfWhitelisted ? View.GONE : View.VISIBLE);
+        selfAutostartSettings.setVisibility(selfAutostartOff ? View.VISIBLE : View.GONE);
 
         suppressSwitchCallbacks = true;
         protectionSwitch.setChecked(enabled);
@@ -890,10 +902,10 @@ public class MainActivity extends Activity {
         locationHistorySwitch.setChecked(SettingsGuard.isLocationHistoryWhitelistEnabled(this));
         suppressSwitchCallbacks = false;
 
-        if (enabled && canWrite && present) {
+        if (enabled && canWrite && present && selfOk) {
             statusHeadline.setText(R.string.status_protected);
             statusHeadline.setTextColor(getResources().getColor(R.color.green));
-        } else if (canWrite && present) {
+        } else if (canWrite && present && selfOk) {
             statusHeadline.setText(R.string.status_ready);
             statusHeadline.setTextColor(getResources().getColor(R.color.blue));
         } else {
@@ -1057,17 +1069,18 @@ public class MainActivity extends Activity {
         Window window = getWindow();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            window.clearFlags(
-                    WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS |
-                    WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION
-            );
-            window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(Color.TRANSPARENT);
-            window.setNavigationBarColor(Color.TRANSPARENT);
+            int translucent = WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS
+                    | WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION;
+            int draws = WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
+            if ((window.getAttributes().flags & (translucent | draws)) != draws) {
+                window.setFlags(draws, translucent | draws);
+            }
+            if (window.getStatusBarColor() != Color.TRANSPARENT) window.setStatusBarColor(Color.TRANSPARENT);
+            if (window.getNavigationBarColor() != Color.TRANSPARENT) window.setNavigationBarColor(Color.TRANSPARENT);
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            window.setStatusBarContrastEnforced(false);
-            window.setNavigationBarContrastEnforced(false);
+            if (window.isStatusBarContrastEnforced()) window.setStatusBarContrastEnforced(false);
+            if (window.isNavigationBarContrastEnforced()) window.setNavigationBarContrastEnforced(false);
         }
 
         boolean dark = ThemeHelper.isDark(this);
@@ -1080,7 +1093,8 @@ public class MainActivity extends Activity {
         if (!dark && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
         }
-        window.getDecorView().setSystemUiVisibility(flags);
+        View decor = window.getDecorView();
+        if (decor.getSystemUiVisibility() != flags) decor.setSystemUiVisibility(flags);
     }
 
     @SuppressWarnings("deprecation")

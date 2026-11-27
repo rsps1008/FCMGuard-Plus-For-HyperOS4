@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_battery_settings">Akku-Nutzung für FCM Guard+ auf uneingeschränkt setzen</string>
+    <string name="self_autostart_settings">Autostart für FCM Guard+ aktivieren</string>
     <string name="fcm_apps_title">FCM-App-Assistent</string>
     <string name="fcm_apps_summary">Erkennt installierte Apps mit standardmäßigen FCM/GCM-Empfangskomponenten und prüft ihren Autostart-Status, wenn HyperOS ihn bereitstellt. Bei aktivem Aurogon-Schutz werden Benutzer-Apps mit aktiviertem Autostart automatisch hinzugefügt.</string>
     <string name="scan_fcm_apps">FCM-Apps scannen</string>

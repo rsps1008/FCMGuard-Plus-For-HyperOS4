@@ -37,7 +37,7 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 1. 從 [GitHub Releases](https://github.com/rsps1008/FCMGuard-HyperOS/releases/latest) 下載並安裝 APK。
 2. 在系統設定中允許 FCM Guard+「修改系統設定」，再按「立即修復」確認 GMS 已在免限制清單中。
-3. 開啟「自動保護」。若希望服務在背景較穩定地執行，請依 HyperOS 指引為 FCM Guard+ 開啟自啟動，並選擇合適的電池背景策略。
+3. 開啟「自動保護」。如果狀態卡提示 FCM Guard+ 受省電限制或自啟動未完全開啟，可點選對應按鈕前往系統設定。請將省電策略設為「無限制」並開啟自啟動。無法讀取自啟動狀態時，不會顯示自啟動警告。
 4. 只啟用你需要的 Aurogon 或夜間防護功能。Aurogon FCM 規則需先完成卡片中的權限設定；鬧鐘清單與夜間防護則需「修改系統設定」權限。
 5. 若只有單一 App 收訊延遲，另外檢查該 App 在 HyperOS 的自啟動、電池限制及通知設定。
 

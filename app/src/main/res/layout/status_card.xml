@@ -26,6 +26,28 @@
         android:paddingTop="2dp"
         android:paddingBottom="2dp">
         <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/text_secondary" android:textSize="13sp" android:lineSpacingExtra="2dp" />
+        <Button
+            android:id="@+id/selfBatterySettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/secondary_button_bg"
+            android:text="@string/self_battery_settings"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:visibility="gone" />
+        <Button
+            android:id="@+id/selfAutostartSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:layout_marginTop="6dp"
+            android:background="@drawable/secondary_button_bg"
+            android:text="@string/self_autostart_settings"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:visibility="gone" />
     </LinearLayout>
 
     <LinearLayout

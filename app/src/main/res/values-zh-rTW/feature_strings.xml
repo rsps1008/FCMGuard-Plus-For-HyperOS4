@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_battery_settings">將 FCM Guard+ 的省電策略設為無限制</string>
+    <string name="self_autostart_settings">為 FCM Guard+ 開啟自啟動</string>
     <string name="fcm_apps_title">FCM 應用程式助手</string>
     <string name="fcm_apps_summary">自動偵測宣告標準 FCM/GCM 接收元件的已安裝 App，並在 HyperOS 允許讀取時驗證自啟動狀態。開啟 Aurogon 防護後，自啟動已開啟的使用者 App 會自動加入防護。</string>
     <string name="scan_fcm_apps">掃描 FCM 應用程式</string>

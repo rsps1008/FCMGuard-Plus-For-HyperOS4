@@ -98,11 +98,7 @@ public final class CollapsingStatusCard extends LinearLayout {
 
     @Override protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
-        if (Float.isNaN(visualBottomPx)) {
-            visualBottomPx = h;
-        } else if (visualBottomPx > h) {
-            visualBottomPx = h;
-        }
+        // Without an explicit override, resolveVisualBottom() follows the current height.
         invalidateOutline();
     }
 

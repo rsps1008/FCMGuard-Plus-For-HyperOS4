@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_battery_settings">Снять ограничения батареи для FCM Guard+</string>
+    <string name="self_autostart_settings">Включить автозапуск FCM Guard+</string>
     <string name="fcm_apps_title">Помощник приложений FCM</string>
     <string name="fcm_apps_summary">Находит приложения со стандартными компонентами приёма FCM/GCM и проверяет автозапуск, если HyperOS это позволяет. При включённой защите Aurogon пользовательские приложения с включённым автозапуском добавляются автоматически.</string>
     <string name="scan_fcm_apps">Сканировать FCM-приложения</string>

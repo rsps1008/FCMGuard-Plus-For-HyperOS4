@@ -25,10 +25,12 @@ public class GuardService extends Service {
     private static final String CHANNEL_ID = "fcm_guard_persistent_v2";
     private static final int NOTIFICATION_ID = 426;
     private static final long FALLBACK_INTERVAL_MS = 30L * 60L * 1000L;
+    private static final String EXTRA_FOREGROUND_START = "foreground_start";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ContentObserver observer;
     private String observedKey;
     private String observedRequiredItem;
+    private boolean observedLocationHistory;
     private Boolean observedProtectionEnabled;
     private Boolean appliedPersistentMode;
     private boolean fallbackScheduled;
@@ -62,8 +64,6 @@ public class GuardService extends Service {
 
     @Override public void onCreate() {
         super.onCreate();
-        applyExecutionMode();
-        registerObserverIfNeeded();
         repairThread = new HandlerThread("MilletGuard");
         repairThread.start();
         repairHandler = new Handler(repairThread.getLooper());
@@ -74,24 +74,41 @@ public class GuardService extends Service {
             reconcileNightObserver();
             night.maintain();
         }));
-        handler.post(fallbackCheck);
-        fallbackScheduled = true;
+    }
+
+    static boolean hasEnabledProtection(Context context) {
+        return SettingsGuard.isProtectionEnabled(context) || NightFcmProtection.get(context).isEnabled()
+                || (AurogonProtection.isAutoSyncEnabled(context)
+                    && AurogonProtection.hasSecureSettingsPermission(context))
+                || (AlarmAllowListProtection.isAutoSyncEnabled(context) && Settings.System.canWrite(context));
+    }
+
+    static void start(Context context) {
+        Intent intent = new Intent(context, GuardService.class);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+                && SettingsGuard.usePersistentNotification(context)) {
+            intent.putExtra(EXTRA_FOREGROUND_START, true);
+            context.startForegroundService(intent);
+        } else {
+            context.startService(intent);
+        }
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
-        if (!SettingsGuard.isProtectionEnabled(this) && night.isInitialized() && !night.isEnabled()
-                && !(AurogonProtection.isAutoSyncEnabled(this)
-                && AurogonProtection.hasSecureSettingsPermission(this))
-                && !(AlarmAllowListProtection.isAutoSyncEnabled(this) && Settings.System.canWrite(this))) {
-            stopSelf();
+        boolean foregroundRequested = intent != null && intent.getBooleanExtra(EXTRA_FOREGROUND_START, false);
+        applyExecutionMode(foregroundRequested);
+        if (night.isInitialized() && !hasEnabledProtection(this)) {
+            stopSelfResult(startId);
             return START_NOT_STICKY;
         }
         boolean configChanged = registerObserverIfNeeded();
-        applyExecutionMode();
         if (configChanged || !fallbackScheduled) {
             handler.removeCallbacks(fallbackCheck);
             handler.post(fallbackCheck);
             fallbackScheduled = true;
+        } else {
+            maintainAurogon();
+            maintainAlarmAllowList();
         }
         return START_STICKY;
     }
@@ -148,11 +165,14 @@ public class GuardService extends Service {
     private boolean registerObserverIfNeeded() {
         String key = SettingsGuard.getConfiguredKey(this);
         String requiredItem = SettingsGuard.getConfiguredRequiredItem(this);
+        boolean locationHistory = SettingsGuard.isLocationHistoryWhitelistEnabled(this);
         boolean protectionEnabled = SettingsGuard.isProtectionEnabled(this);
         boolean keyChanged = !key.equals(observedKey);
         boolean changed = keyChanged || !requiredItem.equals(observedRequiredItem)
+                || locationHistory != observedLocationHistory
                 || observedProtectionEnabled == null || observedProtectionEnabled != protectionEnabled;
         observedRequiredItem = requiredItem;
+        observedLocationHistory = locationHistory;
         observedProtectionEnabled = protectionEnabled;
 
         if (!keyChanged && protectionEnabled && observer != null) return changed;
@@ -201,23 +221,21 @@ public class GuardService extends Service {
             handler.removeCallbacks(nightRepair);
             night.observer(false);
         }
-        if (night.isInitialized() && !night.isEnabled() && !SettingsGuard.isProtectionEnabled(this)
-                && !(AurogonProtection.isAutoSyncEnabled(this)
-                && AurogonProtection.hasSecureSettingsPermission(this))
-                && !(AlarmAllowListProtection.isAutoSyncEnabled(this) && Settings.System.canWrite(this))) stopSelf();
+        if (fallbackScheduled && night.isInitialized() && !hasEnabledProtection(this)) stopSelf();
     }
 
-    private void applyExecutionMode() {
+    private void applyExecutionMode(boolean foregroundRequested) {
         boolean persistent = SettingsGuard.usePersistentNotification(this);
         boolean modeChanged = appliedPersistentMode == null || appliedPersistentMode != persistent;
         appliedPersistentMode = persistent;
-        if (persistent) {
-            if (modeChanged) ensureNotificationChannel(this);
+        if (persistent || foregroundRequested) {
+            if (modeChanged || !foreground) ensureNotificationChannel(this);
             // A foreground-service start must always be answered, and reposting also
             // restores the notification if the user re-enabled notifications in Settings.
             startForeground(NOTIFICATION_ID, buildNotification(getString(R.string.notification_active)));
             foreground = true;
-        } else if (modeChanged) {
+        }
+        if (!persistent && (modeChanged || foreground)) {
             if (foreground) stopForeground(true);
             NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
             if (nm != null) nm.cancel(NOTIFICATION_ID);
