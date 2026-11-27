@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">復原 Google 地圖時間軸</string>
-    <string name="timeline_recovery_summary">排程時間過後，會在背景保護可執行時使用 Shizuku 將 Google 設為數位助理、重啟 Google Play 服務並開啟地圖。畫面會暫時切換為 640 dp，再恢復原本的顯示密度。重啟 Google Play 服務期間，推播可能短暫中斷。</string>
-    <string name="timeline_recovery_time">每天 %1$s</string>
+    <string name="timeline_recovery_summary">WorkManager 以所選時分為排程起點，每 24 小時執行一次。使用 Shizuku 將數位助理切至 ChatGPT，啟動 Google Play 服務後切回 Google，再開啟地圖。需安裝 ChatGPT。畫面會暫時切換為 640 dp，再恢復原本的顯示密度。重啟 Google Play 服務期間，推播可能短暫中斷。</string>
+    <string name="timeline_recovery_time">排程起點 %1$s</string>
     <string name="timeline_recovery_shizuku">請啟動 Shizuku 並授權，以執行排程。</string>
     <string name="timeline_recovery_running">正在復原時間軸…</string>
     <string name="timeline_recovery_done">復原程序已完成，請在 Google 地圖確認時間軸。</string>

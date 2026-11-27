@@ -7,44 +7,48 @@ import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
-import android.os.SystemClock;
+
+import androidx.work.BackoffPolicy;
+import androidx.work.Data;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
 
 import java.util.Calendar;
+import java.util.concurrent.TimeUnit;
 
 import rikka.shizuku.Shizuku;
 
-/** Checks the daily local-time schedule when GuardService is already running. */
+/** Owns the persisted WorkManager schedule and the short-lived Shizuku binding. */
 final class TimelineRecovery {
+    private static final String WORK_NAME = "timeline-recovery-24h";
     static final String PREFS = "timeline_recovery";
     private static final String ENABLED = "enabled";
     private static final String MINUTE = "minute_of_day";
-    private static final String CONFIGURED_AT = "configured_at";
+    static final String CONFIGURED_AT = "configured_at";
     private static final String LAST_DAY = "last_attempt_day";
     static final String RESULT = "last_result";
     static final int NO_RESULT = -1;
     static final int RUNNING = -2;
     static final int UNAVAILABLE = -3;
     private static final long BIND_TIMEOUT_MS = 15_000;
-    private static final long BIND_RETRY_MS = 30 * 60_000L;
     private static TimelineRecovery instance;
+
+    interface Completion {
+        void finish(int result);
+    }
 
     private final Context appContext;
     private final SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Shizuku.UserServiceArgs args;
     private Attempt active;
-    private long retryAfter;
 
     private TimelineRecovery(Context context) {
         appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v1").version(2).daemon(false).processNameSuffix("timeline");
-        try {
-            Shizuku.addBinderReceivedListener(() -> handler.post(this::onShizukuAvailable));
-        } catch (Throwable ignored) {
-            // The regular schedule checks can still retry when Shizuku is available.
-        }
+                .tag("fcmguard-timeline-v1").version(3).daemon(false).processNameSuffix("timeline");
     }
 
     static SharedPreferences preferences(Context context) {
@@ -62,64 +66,73 @@ final class TimelineRecovery {
     static void setEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(ENABLED, enabled)
                 .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
-        resetRetryForConfiguration();
+        updateSchedule(context);
     }
 
     static void setTime(Context context, int hour, int minute) {
         preferences(context).edit().putInt(MINUTE, hour * 60 + minute)
                 .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
-        resetRetryForConfiguration();
+        if (isEnabled(context)) updateSchedule(context);
     }
 
-    private static void resetRetryForConfiguration() {
-        if (instance == null) return;
-        instance.retryAfter = 0;
-        Attempt attempt = instance.active;
-        if (attempt != null && !attempt.started) instance.finish(attempt, NO_RESULT);
+    private static void updateSchedule(Context context) {
+        if (isEnabled(context)) {
+            enqueue(context, ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE);
+        } else {
+            WorkManager.getInstance(context).cancelUniqueWork(WORK_NAME);
+        }
     }
 
-    static void onShizukuPermissionGranted() {
-        if (instance != null) instance.onShizukuAvailable();
+    static void ensureScheduled(Context context) {
+        if (isEnabled(context)) enqueue(context, ExistingPeriodicWorkPolicy.KEEP);
     }
 
-    private void onShizukuAvailable() {
-        retryAfter = 0;
-        checkDue();
+    private static void enqueue(Context context, ExistingPeriodicWorkPolicy policy) {
+        Calendar next = Calendar.getInstance();
+        long now = next.getTimeInMillis();
+        int minute = minuteOfDay(context);
+        next.set(Calendar.HOUR_OF_DAY, minute / 60);
+        next.set(Calendar.MINUTE, minute % 60);
+        next.set(Calendar.SECOND, 0);
+        next.set(Calendar.MILLISECOND, 0);
+        if (next.getTimeInMillis() <= now) next.add(Calendar.DAY_OF_YEAR, 1);
+
+        PeriodicWorkRequest request = new PeriodicWorkRequest.Builder(TimelineRecoveryWorker.class, 24, TimeUnit.HOURS)
+                .setInitialDelay(next.getTimeInMillis() - now, TimeUnit.MILLISECONDS)
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 30, TimeUnit.MINUTES)
+                .setInputData(new Data.Builder().putLong(CONFIGURED_AT,
+                        preferences(context).getLong(CONFIGURED_AT, 0)).build())
+                .build();
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WORK_NAME, policy, request);
     }
 
-    static void check(Context context) {
-        if (!isEnabled(context)) return;
+    static Runnable runScheduled(Context context, long configuredAt, Completion completion) {
         if (instance == null) instance = new TimelineRecovery(context.getApplicationContext());
-        instance.checkDue();
+        return instance.startAttempt(configuredAt, completion);
     }
 
     static boolean isRunning() {
         return instance != null && instance.active != null && instance.active.started;
     }
 
-    private long dueDay() {
-        if (!prefs.getBoolean(ENABLED, false)) return 0;
+    private long eligibleDay(long configuredAt) {
+        if (!prefs.getBoolean(ENABLED, false) || prefs.getLong(CONFIGURED_AT, 0) != configuredAt) return 0;
         Calendar now = Calendar.getInstance();
         long day = now.get(Calendar.YEAR) * 1000L + now.get(Calendar.DAY_OF_YEAR);
-        if (prefs.getLong(LAST_DAY, 0) == day) return 0;
-
-        int minute = prefs.getInt(MINUTE, 3 * 60);
-        Calendar due = (Calendar) now.clone();
-        due.set(Calendar.HOUR_OF_DAY, minute / 60);
-        due.set(Calendar.MINUTE, minute % 60);
-        due.set(Calendar.SECOND, 0);
-        due.set(Calendar.MILLISECOND, 0);
-        long dueAt = due.getTimeInMillis();
-        return dueAt <= now.getTimeInMillis() && dueAt > prefs.getLong(CONFIGURED_AT, 0) ? day : 0;
+        return prefs.getLong(LAST_DAY, 0) == day ? 0 : day;
     }
 
-    private void checkDue() {
-        if (active != null || SystemClock.elapsedRealtime() < retryAfter || dueDay() == 0) return;
-        if (!ShizukuAutostartManager.hasPermission()) {
-            prefs.edit().putInt(RESULT, UNAVAILABLE).apply();
-            return;
+    private Runnable startAttempt(long configuredAt, Completion completion) {
+        if (eligibleDay(configuredAt) == 0) {
+            completion.finish(NO_RESULT);
+            return () -> {};
         }
-        Attempt attempt = new Attempt();
+        if (active != null || !ShizukuAutostartManager.hasPermission()) {
+            if (active == null) prefs.edit().putInt(RESULT, UNAVAILABLE).apply();
+            completion.finish(UNAVAILABLE);
+            return () -> {};
+        }
+        Attempt attempt = new Attempt(configuredAt, completion);
         active = attempt;
         handler.postDelayed(attempt.timeout, BIND_TIMEOUT_MS);
         try {
@@ -127,6 +140,9 @@ final class TimelineRecovery {
         } catch (Throwable ignored) {
             finish(attempt, UNAVAILABLE);
         }
+        return () -> {
+            if (!attempt.started) finish(attempt, NO_RESULT);
+        };
     }
 
     private void finish(Attempt attempt, int result) {
@@ -135,24 +151,31 @@ final class TimelineRecovery {
         handler.removeCallbacks(attempt.timeout);
         handler.removeCallbacks(attempt.executionTimeout);
         if (result != NO_RESULT) prefs.edit().putInt(RESULT, result).apply();
-        if (result == UNAVAILABLE) retryAfter = SystemClock.elapsedRealtime() + BIND_RETRY_MS;
         if (result == ShizukuTimelineService.COMPLETED && SettingsGuard.isProtectionEnabled(appContext)) {
             FcmReconnect.kick(appContext);
         }
         try {
             Shizuku.unbindUserService(args, attempt, true);
         } catch (Throwable ignored) { }
+        attempt.completion.finish(result);
     }
 
     private final class Attempt implements ServiceConnection {
+        private final long configuredAt;
+        private final Completion completion;
         final Runnable timeout = () -> finish(this, UNAVAILABLE);
         final Runnable executionTimeout = () -> finish(this, ShizukuTimelineService.RESTORE_FAILED);
         private boolean started;
 
+        Attempt(long configuredAt, Completion completion) {
+            this.configuredAt = configuredAt;
+            this.completion = completion;
+        }
+
         @Override public void onServiceConnected(ComponentName name, IBinder binder) {
             if (active != this || started) return;
             handler.removeCallbacks(timeout);
-            long day = dueDay();
+            long day = eligibleDay(configuredAt);
             if (day == 0 || !ShizukuAutostartManager.hasPermission()) {
                 finish(this, day == 0 ? NO_RESULT : UNAVAILABLE);
                 return;

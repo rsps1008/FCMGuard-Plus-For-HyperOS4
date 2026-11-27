@@ -10,6 +10,9 @@ public class BootReceiver extends BroadcastReceiver {
         NightFcmProtection night = NightFcmProtection.get(context);
         night.whenReady(() -> {
             try {
+                if (intent != null && Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
+                    TimelineRecovery.ensureScheduled(context);
+                }
                 if (GuardService.hasEnabledProtection(context)) GuardService.start(context);
             } catch (Throwable error) {
                 night.serviceFailure(error);

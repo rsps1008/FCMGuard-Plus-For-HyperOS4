@@ -105,7 +105,6 @@ public class MainActivity extends Activity {
                 if (requestCode != ShizukuAutostartManager.REQUEST_CODE) return;
                 updateShizukuAccessUi();
                 if (grantResult == PackageManager.PERMISSION_GRANTED) {
-                    TimelineRecovery.onShizukuPermissionGranted();
                     toast(getString(R.string.shizuku_access_granted));
                     if (pendingAurogonShizukuGrant) {
                         pendingAurogonShizukuGrant = false;
@@ -152,7 +151,7 @@ public class MainActivity extends Activity {
         setupSwitches();
         bindActions();
         nightUi = new NightProtectionUi(this, this::reconcileProtectionService);
-        timelineUi = new TimelineRecoveryUi(this, this::reconcileProtectionService);
+        timelineUi = new TimelineRecoveryUi(this);
         alarmAllowListUi = new AlarmAllowListUi(this, this::reconcileProtectionService);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             shizukuAutostartManager = new ShizukuAutostartManager(this);

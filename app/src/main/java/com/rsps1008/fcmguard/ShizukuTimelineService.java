@@ -9,7 +9,7 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
     static final int FAILED = 1;
     static final int RESTORE_FAILED = 2;
     private static final int EXECUTION_TIMEOUT_SECONDS = 165;
-    private static final int RESTORE_GRACE_SECONDS = 70;
+    private static final int RESTORE_GRACE_SECONDS = 85;
     private static final int PROCESS_TIMEOUT_SECONDS = EXECUTION_TIMEOUT_SECONDS + RESTORE_GRACE_SECONDS + 10;
     static final long BINDER_TIMEOUT_MS = (PROCESS_TIMEOUT_SECONDS + 15) * 1000L;
 
@@ -17,7 +17,7 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             command -v timeout >/dev/null || exit 1
             step() { timeout -k 2 10 "$@"; }
             [ "$(step am get-current-user)" = 0 ] || exit 1
-            for pkg in com.google.android.apps.maps com.google.android.gms com.google.android.googlequicksearchbox; do
+            for pkg in com.google.android.apps.maps com.google.android.gms com.google.android.googlequicksearchbox com.openai.chatgpt; do
                 step pm path --user 0 "$pkg" | grep -q '^package:' || exit 1
             done
             launcher=$(step cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN \
@@ -72,12 +72,17 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             start_gms() {
                 step am startservice --user 0 -a com.google.android.gms.common.service.START -n com.google.android.gms/.chimera.GmsApiService
             }
+            set_google_assistant() {
+                step cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.google.android.googlequicksearchbox
+            }
             gms_stopped=0
+            assistant_switch_pending=0
             restore() {
                 result=$?
                 trap - EXIT
                 trap '' HUP INT TERM
                 if [ "$gms_stopped" = 1 ]; then start_gms >/dev/null 2>&1; fi
+                if [ "$assistant_switch_pending" = 1 ]; then set_google_assistant >/dev/null 2>&1; fi
                 step wm density "${original:-reset}" >/dev/null 2>&1 ||
                     step wm density "${original:-reset}" >/dev/null 2>&1 || exit 2
                 read_density && [ "$override" = "$original" ] || exit 2
@@ -90,10 +95,13 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             step am force-stop --user 0 com.google.android.apps.maps || exit 1
             gms_stopped=1
             step am force-stop --user 0 com.google.android.gms || exit 1
-            step cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.google.android.googlequicksearchbox || exit 1
+            assistant_switch_pending=1
+            step cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.openai.chatgpt || exit 1
             gms=$(start_gms 2>&1) || exit 1
             printf '%s\n' "$gms" | grep -qiE 'error|exception|denial|not found|not allowed' && exit 1
             gms_stopped=0
+            set_google_assistant || exit 1
+            assistant_switch_pending=0
             maps=$(step am start --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$component" 2>&1) || exit 1
             printf '%s\n' "$maps" | grep -qiE 'error|exception|denial|not found|not allowed' && exit 1
             sleep 20 || exit 1

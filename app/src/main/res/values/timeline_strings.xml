@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Restore Google Maps Timeline</string>
-    <string name="timeline_recovery_summary">Runs after the scheduled time when background protection can run. Uses Shizuku to set Google as the digital assistant, restart Google Play services and open Maps. The screen briefly switches to 640 dp before its original density is restored. Push notifications may be interrupted while Play services restarts.</string>
-    <string name="timeline_recovery_time">Daily at %1$s</string>
+    <string name="timeline_recovery_summary">WorkManager runs this every 24 hours, starting around the selected time. Requires ChatGPT. Shizuku sets ChatGPT as the digital assistant, starts Google Play services, then switches the assistant to Google before opening Maps. The screen briefly switches to 640 dp before its original density is restored. Push notifications may be interrupted while Play services restarts.</string>
+    <string name="timeline_recovery_time">Start time %1$s</string>
     <string name="timeline_recovery_shizuku">Start Shizuku and grant access to run the schedule.</string>
     <string name="timeline_recovery_running">Timeline recovery in progress…</string>
     <string name="timeline_recovery_done">Recovery sequence finished. Check Timeline in Google Maps.</string>

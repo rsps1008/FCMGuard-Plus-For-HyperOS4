@@ -37,9 +37,11 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 ### Google 地圖時間軸復原
 
-「復原 Google 地圖時間軸」預設關閉。設定每日時間並開啟開關後，App 會在當天預定時間過後，於服務的 30 分鐘兜底檢查或 App 回到前景時嘗試執行。排程不喚醒手機，錯過當天的排程不會跨日補跑。需要 Shizuku 正在執行且已授權，並使用手機的主要 Android 使用者。
+「復原 Google 地圖時間軸」預設關閉。開啟後，WorkManager 會從下一次所選時分開始排程，每 24 小時執行一次。實際執行時間可能因 Android 的省電策略而延後。即使 FCM 自動保護服務未執行，也可由系統派送此工作。需要 Shizuku 正在執行且已授權，並使用手機的主要 Android 使用者。
 
-執行時會暫時將最小寬度調為 640 dp、強制停止 Google 地圖與 Google Play 服務、將 Google 設為數位助理、啟動 Google Play 服務及開啟地圖，等待 20 秒後恢復原始顯示密度。若中途失敗或逾時，程序也會嘗試還原並讀回確認。Google 會保留為數位助理，Google Play 服務重啟期間推播可能短暫中斷。若已開啟 FCM 自動保護，流程成功後會送出一次 FCM 喚醒請求。請在地圖確認時間軸。
+WorkManager 會在 APK 的 Manifest 合併 `WAKE_LOCK` 權限，由函式庫與 Android 管理排程。不使用精準鬧鐘。
+
+此功能需要安裝 ChatGPT。執行時會暫時將最小寬度調為 640 dp、強制停止 Google 地圖與 Google Play 服務，再將數位助理切至 ChatGPT。啟動 Google Play 服務後，切回 Google，再開啟地圖。等待 20 秒後恢復原始顯示密度。若中途失敗或逾時，程序會嘗試切回 Google 並還原密度。Google Play 服務重啟期間推播可能短暫中斷。若已開啟 FCM 自動保護，流程成功後會送出一次 FCM 喚醒請求。請在地圖確認時間軸。
 
 ### 安裝與設定
 

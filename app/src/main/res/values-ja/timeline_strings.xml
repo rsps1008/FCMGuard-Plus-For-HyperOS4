@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Google マップのタイムラインを復旧</string>
-    <string name="timeline_recovery_summary">設定時刻を過ぎてバックグラウンド保護が動作できるときに実行します。Shizuku で Google をデジタル アシスタントに設定し、Google Play 開発者サービスを再起動してマップを開きます。画面を一時的に 640 dp に変更し、元の表示密度に戻します。プッシュ通知が一時的に途切れる場合があります。</string>
-    <string name="timeline_recovery_time">毎日 %1$s</string>
+    <string name="timeline_recovery_summary">初回は設定時刻を目安に、以後は WorkManager で 24 時間ごとに実行します。ChatGPT のインストールが必要です。Shizuku でデジタル アシスタントを ChatGPT に切り替え、Google Play 開発者サービスを起動した後、Google に戻してマップを開きます。画面を一時的に 640 dp に変更し、元の表示密度に戻します。プッシュ通知が一時的に途切れる場合があります。</string>
+    <string name="timeline_recovery_time">開始時刻 %1$s</string>
     <string name="timeline_recovery_shizuku">スケジュールを実行するには Shizuku を起動し、アクセスを許可してください。</string>
     <string name="timeline_recovery_running">タイムラインを復旧しています…</string>
     <string name="timeline_recovery_done">処理が完了しました。Google マップでタイムラインを確認してください。</string>

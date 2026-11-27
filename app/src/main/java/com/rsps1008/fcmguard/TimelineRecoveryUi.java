@@ -17,7 +17,6 @@ final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
 
     private final Activity activity;
-    private final Runnable serviceChanged;
     private final SharedPreferences prefs;
     private final Switch toggle;
     private final Button time;
@@ -25,9 +24,8 @@ final class TimelineRecoveryUi {
     private boolean rendering;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> render();
 
-    TimelineRecoveryUi(Activity activity, Runnable serviceChanged) {
+    TimelineRecoveryUi(Activity activity) {
         this.activity = activity;
-        this.serviceChanged = serviceChanged;
         prefs = TimelineRecovery.preferences(activity);
         toggle = activity.findViewById(R.id.timelineRecoverySwitch);
         time = activity.findViewById(R.id.timelineRecoveryTime);
@@ -53,7 +51,6 @@ final class TimelineRecoveryUi {
             new TimePickerDialog(activity, (picker, hour, minute) -> {
                 TimelineRecovery.setTime(activity, hour, minute);
                 render();
-                serviceChanged.run();
             }, minutes / 60, minutes % 60, DateFormat.is24HourFormat(activity)).show();
         });
         render();
@@ -70,10 +67,10 @@ final class TimelineRecoveryUi {
     private void setEnabled(boolean enabled) {
         TimelineRecovery.setEnabled(activity, enabled);
         render();
-        serviceChanged.run();
     }
 
     void resume() {
+        TimelineRecovery.ensureScheduled(activity);
         prefs.registerOnSharedPreferenceChangeListener(listener);
         render();
     }

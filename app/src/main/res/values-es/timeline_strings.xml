@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Restaurar la cronología de Google Maps</string>
-    <string name="timeline_recovery_summary">Se ejecuta después de la hora programada cuando la protección en segundo plano puede funcionar. Usa Shizuku para elegir Google como asistente digital, reiniciar Servicios de Google Play y abrir Maps. Cambia temporalmente a 640 dp y restaura la densidad original. Las notificaciones push pueden interrumpirse brevemente.</string>
-    <string name="timeline_recovery_time">Cada día a las %1$s</string>
+    <string name="timeline_recovery_summary">WorkManager ejecuta esta tarea cada 24 horas, a partir de la hora seleccionada aproximadamente. Requiere ChatGPT. Shizuku elige ChatGPT como asistente digital, inicia los Servicios de Google Play y cambia el asistente a Google antes de abrir Maps. Cambia temporalmente a 640 dp y restaura la densidad original. Las notificaciones push pueden interrumpirse brevemente.</string>
+    <string name="timeline_recovery_time">Hora de inicio %1$s</string>
     <string name="timeline_recovery_shizuku">Inicia Shizuku y concede acceso para ejecutar la tarea programada.</string>
     <string name="timeline_recovery_running">Restaurando la cronología…</string>
     <string name="timeline_recovery_done">Proceso completado. Revisa la cronología en Google Maps.</string>
