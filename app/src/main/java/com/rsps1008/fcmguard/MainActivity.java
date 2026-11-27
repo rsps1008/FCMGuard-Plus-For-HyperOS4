@@ -95,11 +95,17 @@ public class MainActivity extends Activity {
             (requestCode, grantResult) -> {
                 if (requestCode == TimelineRecoveryUi.REQUEST_CODE) {
                     if (timelineUi != null) timelineUi.onPermissionResult(grantResult);
+                    updateShizukuAccessUi();
+                    if (grantResult == PackageManager.PERMISSION_GRANTED) {
+                        if (fcmListExpanded) renderFcmAppStatuses();
+                        recheckFcmAutostartStatuses();
+                    }
                     return;
                 }
                 if (requestCode != ShizukuAutostartManager.REQUEST_CODE) return;
                 updateShizukuAccessUi();
                 if (grantResult == PackageManager.PERMISSION_GRANTED) {
+                    TimelineRecovery.onShizukuPermissionGranted();
                     toast(getString(R.string.shizuku_access_granted));
                     if (pendingAurogonShizukuGrant) {
                         pendingAurogonShizukuGrant = false;

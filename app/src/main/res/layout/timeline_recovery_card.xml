@@ -16,6 +16,7 @@
         android:textSize="15sp" />
 
     <TextView
+        android:id="@+id/timelineRecoverySummary"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/timeline_recovery_summary"

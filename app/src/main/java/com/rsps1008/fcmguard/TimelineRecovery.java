@@ -28,6 +28,7 @@ final class TimelineRecovery {
     private static final long BIND_RETRY_MS = 30 * 60_000L;
     private static TimelineRecovery instance;
 
+    private final Context appContext;
     private final SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Shizuku.UserServiceArgs args;
@@ -35,9 +36,15 @@ final class TimelineRecovery {
     private long retryAfter;
 
     private TimelineRecovery(Context context) {
+        appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v1").version(1).daemon(false).processNameSuffix("timeline");
+                .tag("fcmguard-timeline-v1").version(2).daemon(false).processNameSuffix("timeline");
+        try {
+            Shizuku.addBinderReceivedListener(() -> handler.post(this::onShizukuAvailable));
+        } catch (Throwable ignored) {
+            // The regular schedule checks can still retry when Shizuku is available.
+        }
     }
 
     static SharedPreferences preferences(Context context) {
@@ -55,11 +62,29 @@ final class TimelineRecovery {
     static void setEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(ENABLED, enabled)
                 .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
+        resetRetryForConfiguration();
     }
 
     static void setTime(Context context, int hour, int minute) {
         preferences(context).edit().putInt(MINUTE, hour * 60 + minute)
                 .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
+        resetRetryForConfiguration();
+    }
+
+    private static void resetRetryForConfiguration() {
+        if (instance == null) return;
+        instance.retryAfter = 0;
+        Attempt attempt = instance.active;
+        if (attempt != null && !attempt.started) instance.finish(attempt, NO_RESULT);
+    }
+
+    static void onShizukuPermissionGranted() {
+        if (instance != null) instance.onShizukuAvailable();
+    }
+
+    private void onShizukuAvailable() {
+        retryAfter = 0;
+        checkDue();
     }
 
     static void check(Context context) {
@@ -108,8 +133,12 @@ final class TimelineRecovery {
         if (active != attempt) return;
         active = null;
         handler.removeCallbacks(attempt.timeout);
+        handler.removeCallbacks(attempt.executionTimeout);
         if (result != NO_RESULT) prefs.edit().putInt(RESULT, result).apply();
         if (result == UNAVAILABLE) retryAfter = SystemClock.elapsedRealtime() + BIND_RETRY_MS;
+        if (result == ShizukuTimelineService.COMPLETED && SettingsGuard.isProtectionEnabled(appContext)) {
+            FcmReconnect.kick(appContext);
+        }
         try {
             Shizuku.unbindUserService(args, attempt, true);
         } catch (Throwable ignored) { }
@@ -117,6 +146,7 @@ final class TimelineRecovery {
 
     private final class Attempt implements ServiceConnection {
         final Runnable timeout = () -> finish(this, UNAVAILABLE);
+        final Runnable executionTimeout = () -> finish(this, ShizukuTimelineService.RESTORE_FAILED);
         private boolean started;
 
         @Override public void onServiceConnected(ComponentName name, IBinder binder) {
@@ -128,6 +158,7 @@ final class TimelineRecovery {
                 return;
             }
             started = true;
+            handler.postDelayed(executionTimeout, ShizukuTimelineService.BINDER_TIMEOUT_MS);
             IShizukuTimelineService service = IShizukuTimelineService.Stub.asInterface(binder);
             new Thread(() -> {
                 int result = ShizukuTimelineService.RESTORE_FAILED;

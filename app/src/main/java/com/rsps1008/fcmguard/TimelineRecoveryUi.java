@@ -101,7 +101,9 @@ final class TimelineRecoveryUi {
                 message = TimelineRecovery.isRunning()
                         ? R.string.timeline_recovery_running : R.string.timeline_recovery_restore_failed;
                 break;
-            case TimelineRecovery.UNAVAILABLE: message = R.string.timeline_recovery_shizuku; break;
+            case TimelineRecovery.UNAVAILABLE:
+                if (enabled) message = R.string.timeline_recovery_shizuku;
+                break;
             case ShizukuTimelineService.COMPLETED: message = R.string.timeline_recovery_done; break;
             case ShizukuTimelineService.FAILED: message = R.string.timeline_recovery_failed; break;
             case ShizukuTimelineService.RESTORE_FAILED: message = R.string.timeline_recovery_restore_failed; break;

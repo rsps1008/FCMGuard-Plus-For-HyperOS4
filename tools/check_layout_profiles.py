@@ -158,3 +158,18 @@ row_ids = [node.attrib.get(android_id) for node in action_row]
 assert row_ids[0] == "@+id/alarmListRestoreBuiltIns" and row_ids[-1] == "@+id/alarmListSyncNow"
 assert action_row.attrib.get(ns + "orientation") == "horizontal"
 print("Protection tools placement and Aurogon card checks passed")
+
+assert "@layout/timeline_recovery_card" in included_layouts, "Timeline recovery must be in the dashboard"
+timeline = ET.parse(ROOT / "app/src/main/res/layout/timeline_recovery_card.xml").getroot()
+assert timeline.attrib.get(ns + "orientation") == "vertical"
+assert timeline.attrib.get(ns + "layout_height") == "wrap_content"
+timeline_controls = {node.attrib.get(android_id): node for node in timeline}
+for control, tag in (("timelineRecoverySwitch", "Switch"), ("timelineRecoverySummary", "TextView"),
+                     ("timelineRecoveryTime", "Button"), ("timelineRecoveryStatus", "TextView")):
+    node = timeline_controls.get("@+id/" + control)
+    assert node is not None and node.tag == tag, f"Missing Timeline recovery control: {control}"
+    assert node.attrib.get(android_width) == "match_parent", f"{control} must fit narrow cards"
+    assert node.attrib.get(ns + "layout_height") == "wrap_content", f"{control} must wrap at large font scales"
+    assert node.attrib.get(ns + "singleLine", "false") == "false"
+    assert ns + "maxLines" not in node.attrib and ns + "ellipsize" not in node.attrib
+print("Timeline recovery card wrapping/control checks passed")
