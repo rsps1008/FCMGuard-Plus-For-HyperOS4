@@ -389,7 +389,7 @@ public class MainActivity extends Activity {
                 new AutostartStatusReader.Status[scannedFcmApps.size()];
         for (int i = 0; i < scannedFcmApps.size(); i++) {
             AutostartStatusReader.Status status =
-                    AutostartStatusReader.check(this, scannedFcmApps.get(i).packageName);
+                    AutostartStatusReader.check(this, scannedFcmApps.get(i).packageName, scannedFcmApps.get(i).uid);
             statuses[i] = status;
             if (status == AutostartStatusReader.Status.ENABLED) {
                 enabledCount++;
@@ -592,7 +592,7 @@ public class MainActivity extends Activity {
                 toast(getString(R.string.shizuku_change_failed, detail));
                 return;
             }
-            AutostartStatusReader.Status status = AutostartStatusReader.check(this, app.packageName);
+            AutostartStatusReader.Status status = AutostartStatusReader.check(this, app.packageName, app.uid);
             if ((enabled && status == AutostartStatusReader.Status.ENABLED) ||
                     (!enabled && status == AutostartStatusReader.Status.DISABLED)) {
                 toast(getString(R.string.shizuku_change_verified));

@@ -29,10 +29,12 @@ public final class FcmAppScanner {
     public static final class AppEntry {
         public final String packageName;
         public final String label;
+        public final int uid;
 
-        AppEntry(String packageName, String label) {
+        AppEntry(String packageName, String label, int uid) {
             this.packageName = packageName;
             this.label = label;
+            this.uid = uid;
         }
     }
 
@@ -101,7 +103,7 @@ public final class FcmAppScanner {
                 CharSequence labelCs = pm.getApplicationLabel(appInfo);
                 String label = labelCs == null ? packageName : labelCs.toString().trim();
                 if (label.isEmpty()) label = packageName;
-                apps.add(new AppEntry(packageName, label));
+                apps.add(new AppEntry(packageName, label, appInfo.uid));
             } catch (Throwable ignored) {}
         }
 

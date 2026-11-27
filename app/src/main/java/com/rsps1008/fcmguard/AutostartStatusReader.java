@@ -17,6 +17,9 @@ import java.lang.reflect.Method;
 public final class AutostartStatusReader {
     private static final int OP_MIUI_AUTOSTART = 10008;
     private static final int OP_MIUI_AUTOSTART_SWITCH = 10053;
+    private static final Object METHOD_LOCK = new Object();
+    private static Method checkOpNoThrow;
+    private static boolean checkOpLookupDone;
 
     public enum Status {
         ENABLED,
@@ -38,9 +41,18 @@ public final class AutostartStatusReader {
 
     public static Status check(Context context, ApplicationInfo info) {
         if (info == null || info.packageName == null) return Status.UNKNOWN;
+        return check(context, info.packageName, info.uid);
+    }
+
+    /** Same read-only check when the caller already has the package UID. */
+    public static Status check(Context context, String packageName, int uid) {
+        if (packageName == null) return Status.UNKNOWN;
         try {
-            Integer primary = checkOp(context, OP_MIUI_AUTOSTART, info.uid, info.packageName);
-            Integer switchOp = checkOp(context, OP_MIUI_AUTOSTART_SWITCH, info.uid, info.packageName);
+            AppOpsManager manager = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
+            Method method = checkOpMethod();
+            if (manager == null || method == null) return Status.UNKNOWN;
+            Integer primary = checkOp(method, manager, OP_MIUI_AUTOSTART, uid, packageName);
+            Integer switchOp = checkOp(method, manager, OP_MIUI_AUTOSTART_SWITCH, uid, packageName);
 
             if (isAllowed(primary) && isAllowed(switchOp)) return Status.ENABLED;
             if (isIgnored(primary) && isIgnored(switchOp)) return Status.DISABLED;
@@ -86,7 +98,7 @@ public final class AutostartStatusReader {
         try {
             for (FcmAppScanner.AppEntry app : fcmScan.apps) {
                 result.scannedCount++;
-                Status status = check(context, app.packageName);
+                Status status = check(context, app.packageName, app.uid);
                 if (status == Status.ENABLED) result.enabledPackages.add(app.packageName);
                 else if (status == Status.UNKNOWN) {
                     result.unknownCount++;
@@ -123,27 +135,33 @@ public final class AutostartStatusReader {
         return mode != null && mode == AppOpsManager.MODE_IGNORED;
     }
 
-    private static Integer checkOp(Context context, int op, int uid, String packageName) {
-        AppOpsManager manager = (AppOpsManager) context.getSystemService(Context.APP_OPS_SERVICE);
-        if (manager == null) return null;
-
-        // Xiaomi keeps these vendor AppOps outside the public SDK constants. Reflection
-        // lets the app remain compileSdk-clean while preserving a strictly read-only path.
+    private static Integer checkOp(Method method, AppOpsManager manager, int op, int uid, String packageName) {
         try {
-            Method method = AppOpsManager.class.getMethod(
-                    "checkOpNoThrow", int.class, int.class, String.class);
-            Object result = method.invoke(manager, op, uid, packageName);
-            return result instanceof Integer ? (Integer) result : null;
-        } catch (Throwable ignored) {}
-
-        try {
-            Method method = AppOpsManager.class.getDeclaredMethod(
-                    "checkOpNoThrow", int.class, int.class, String.class);
-            method.setAccessible(true);
             Object result = method.invoke(manager, op, uid, packageName);
             return result instanceof Integer ? (Integer) result : null;
         } catch (Throwable ignored) {
             return null;
+        }
+    }
+
+    private static Method checkOpMethod() {
+        synchronized (METHOD_LOCK) {
+            if (checkOpLookupDone) return checkOpNoThrow;
+            checkOpLookupDone = true;
+            try {
+                checkOpNoThrow = AppOpsManager.class.getMethod(
+                        "checkOpNoThrow", int.class, int.class, String.class);
+            } catch (Throwable ignored) {
+                try {
+                    Method method = AppOpsManager.class.getDeclaredMethod(
+                            "checkOpNoThrow", int.class, int.class, String.class);
+                    method.setAccessible(true);
+                    checkOpNoThrow = method;
+                } catch (Throwable alsoIgnored) {
+                    checkOpNoThrow = null;
+                }
+            }
+            return checkOpNoThrow;
         }
     }
 }

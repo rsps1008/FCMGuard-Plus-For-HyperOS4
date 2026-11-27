@@ -27,6 +27,10 @@ public class GuardService extends Service {
     private static final long FALLBACK_INTERVAL_MS = 30L * 60L * 1000L;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ContentObserver observer;
+    private String observedKey;
+    private String observedRequiredItem;
+    private Boolean observedProtectionEnabled;
+    private boolean fallbackScheduled;
     private boolean foreground;
     private ContentObserver nightObserver;
     private NightFcmProtection night;
@@ -58,7 +62,7 @@ public class GuardService extends Service {
     @Override public void onCreate() {
         super.onCreate();
         applyExecutionMode();
-        registerObserver();
+        registerObserverIfNeeded();
         repairThread = new HandlerThread("MilletGuard");
         repairThread.start();
         repairHandler = new Handler(repairThread.getLooper());
@@ -70,6 +74,7 @@ public class GuardService extends Service {
             night.maintain();
         }));
         handler.post(fallbackCheck);
+        fallbackScheduled = true;
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
@@ -80,10 +85,13 @@ public class GuardService extends Service {
             stopSelf();
             return START_NOT_STICKY;
         }
-        registerObserver();
+        boolean configChanged = registerObserverIfNeeded();
         applyExecutionMode();
-        handler.removeCallbacks(fallbackCheck);
-        handler.post(fallbackCheck);
+        if (configChanged || !fallbackScheduled) {
+            handler.removeCallbacks(fallbackCheck);
+            handler.post(fallbackCheck);
+            fallbackScheduled = true;
+        }
         return START_STICKY;
     }
 
@@ -136,14 +144,27 @@ public class GuardService extends Service {
             }
         });
     }
-    private void registerObserver() {
+    private boolean registerObserverIfNeeded() {
+        String key = SettingsGuard.getConfiguredKey(this);
+        String requiredItem = SettingsGuard.getConfiguredRequiredItem(this);
+        boolean protectionEnabled = SettingsGuard.isProtectionEnabled(this);
+        boolean keyChanged = !key.equals(observedKey);
+        boolean changed = keyChanged || !requiredItem.equals(observedRequiredItem)
+                || observedProtectionEnabled == null || observedProtectionEnabled != protectionEnabled;
+        observedRequiredItem = requiredItem;
+        observedProtectionEnabled = protectionEnabled;
+
+        if (!keyChanged && protectionEnabled && observer != null) return changed;
+        if (!keyChanged && !protectionEnabled && observer == null) return changed;
+
         ContentResolver resolver = getContentResolver();
         try {
             if (observer != null) resolver.unregisterContentObserver(observer);
         } catch (Throwable ignored) {}
 
         observer = null;
-        if (!SettingsGuard.isProtectionEnabled(this)) return;
+        observedKey = key;
+        if (!protectionEnabled) return changed;
         observer = new ContentObserver(handler) {
             @Override public void onChange(boolean selfChange, Uri uri) {
                 handler.removeCallbacks(repairDebounced);
@@ -151,10 +172,11 @@ public class GuardService extends Service {
             }
         };
         resolver.registerContentObserver(
-                Settings.System.getUriFor(SettingsGuard.getConfiguredKey(this)),
+                Settings.System.getUriFor(key),
                 false,
                 observer
         );
+        return true;
     }
 
     private void reconcileNightObserver() {
@@ -244,6 +266,7 @@ public class GuardService extends Service {
     @Override public void onDestroy() {
         destroyed = true;
         handler.removeCallbacksAndMessages(null);
+        fallbackScheduled = false;
         if (night != null) {
             night.unlisten(nightChanged);
             night.observer(false);
