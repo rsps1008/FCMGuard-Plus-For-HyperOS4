@@ -2,8 +2,15 @@ package com.rsps1008.fcmguard;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
+import android.content.pm.ActivityInfo;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.content.pm.ServiceInfo;
+import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
@@ -14,7 +21,13 @@ import androidx.work.ExistingPeriodicWorkPolicy;
 import androidx.work.PeriodicWorkRequest;
 import androidx.work.WorkManager;
 
+import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import rikka.shizuku.Shizuku;
@@ -25,8 +38,12 @@ final class TimelineRecovery {
     static final String PREFS = "timeline_recovery";
     private static final String ENABLED = "enabled";
     private static final String MINUTE = "minute_of_day";
+    private static final String ASSISTANT_SWITCH_ENABLED = "assistant_switch_enabled";
+    private static final String ASSISTANT_PACKAGE = "assistant_package";
+    static final String DEFAULT_ASSISTANT_PACKAGE = "com.openai.chatgpt";
+    static final String GOOGLE_ASSISTANT_PACKAGE = "com.google.android.googlequicksearchbox";
     static final String CONFIGURED_AT = "configured_at";
-    private static final String LAST_DAY = "last_attempt_day";
+    static final String LAST_DAY = "last_attempt_day";
     static final String RESULT = "last_result";
     static final String LAST_RUN_AT = "last_run_at";
     static final String LAST_LOG = "last_log";
@@ -35,6 +52,16 @@ final class TimelineRecovery {
     static final int UNAVAILABLE = -3;
     private static final long BIND_TIMEOUT_MS = 15_000;
     private static TimelineRecovery instance;
+
+    static final class AssistantOption {
+        final String packageName;
+        final String label;
+
+        AssistantOption(String packageName, String label) {
+            this.packageName = packageName;
+            this.label = label;
+        }
+    }
 
     interface Completion {
         void finish(int result);
@@ -50,7 +77,7 @@ final class TimelineRecovery {
         appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v1").version(4).daemon(false).processNameSuffix("timeline");
+                .tag("fcmguard-timeline-v2").version(5).daemon(false).processNameSuffix("timeline");
     }
 
     static SharedPreferences preferences(Context context) {
@@ -65,6 +92,110 @@ final class TimelineRecovery {
         return preferences(context).getInt(MINUTE, 3 * 60);
     }
 
+    static boolean isAssistantSwitchEnabled(Context context) {
+        return preferences(context).getBoolean(ASSISTANT_SWITCH_ENABLED, true);
+    }
+
+    static void setAssistantSwitchEnabled(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(ASSISTANT_SWITCH_ENABLED, enabled).apply();
+    }
+
+    static String assistantPackage(Context context) {
+        String configured = preferences(context).getString(ASSISTANT_PACKAGE, DEFAULT_ASSISTANT_PACKAGE);
+        return normalizeAssistantPackage(configured);
+    }
+
+    static void setAssistantPackage(Context context, String packageName) {
+        if (ShizukuTimelineService.isValidAssistantPackage(packageName)) {
+            preferences(context).edit().putString(ASSISTANT_PACKAGE, packageName.trim()).apply();
+        }
+    }
+
+    static String normalizeAssistantPackage(String configured) {
+        if (ShizukuTimelineService.isValidAssistantPackage(configured)) {
+            return configured.trim();
+        }
+        return DEFAULT_ASSISTANT_PACKAGE;
+    }
+
+    static String resolveAssistantDisplayLabel(Context context, String packageName) {
+        try {
+            PackageManager pm = context.getPackageManager();
+            ApplicationInfo info = pm.getApplicationInfo(packageName, 0);
+            CharSequence label = pm.getApplicationLabel(info);
+            if (label != null && !label.toString().trim().isEmpty()) {
+                return label.toString().trim();
+            }
+        } catch (Throwable ignored) {}
+        if (DEFAULT_ASSISTANT_PACKAGE.equals(packageName)) return "ChatGPT";
+        return packageName;
+    }
+
+    /** Discovers installed non-Google digital assistant candidates using narrow intent visibility. */
+    static List<AssistantOption> findInstalledAssistants(Context context) {
+        PackageManager pm = context.getPackageManager();
+        int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PackageManager.MATCH_ALL : 0;
+        Set<String> candidates = new LinkedHashSet<>();
+
+        try {
+            List<ResolveInfo> activities = pm.queryIntentActivities(
+                    new Intent(Intent.ACTION_ASSIST), flags);
+            if (activities != null) {
+                for (ResolveInfo resolveInfo : activities) {
+                    ActivityInfo info = resolveInfo.activityInfo;
+                    if (info != null && info.packageName != null && info.enabled
+                            && info.applicationInfo != null && info.applicationInfo.enabled) {
+                        candidates.add(info.packageName);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        try {
+            List<ResolveInfo> services = pm.queryIntentServices(
+                    new Intent("android.service.voice.VoiceInteractionService"), flags);
+            if (services != null) {
+                for (ResolveInfo resolveInfo : services) {
+                    ServiceInfo info = resolveInfo.serviceInfo;
+                    if (info != null && info.packageName != null && info.enabled
+                            && info.applicationInfo != null && info.applicationInfo.enabled) {
+                        candidates.add(info.packageName);
+                    }
+                }
+            }
+        } catch (Throwable ignored) {}
+
+        String selfPackage = context.getPackageName();
+        List<AssistantOption> options = new ArrayList<>();
+        for (String packageName : candidates) {
+            if (!ShizukuTimelineService.isValidAssistantPackage(packageName)
+                    || packageName.equals(selfPackage)
+                    || "com.google.android.gms".equals(packageName)) {
+                continue;
+            }
+            try {
+                ApplicationInfo appInfo = pm.getApplicationInfo(packageName, 0);
+                if (!appInfo.enabled) continue;
+                CharSequence labelCs = pm.getApplicationLabel(appInfo);
+                String label = labelCs == null ? packageName : labelCs.toString().trim();
+                if (label.isEmpty()) label = packageName;
+                options.add(new AssistantOption(packageName, label));
+            } catch (Throwable ignored) {}
+        }
+
+        Collections.sort(options, (a, b) -> {
+            if (DEFAULT_ASSISTANT_PACKAGE.equals(a.packageName) && !DEFAULT_ASSISTANT_PACKAGE.equals(b.packageName)) {
+                return -1;
+            }
+            if (!DEFAULT_ASSISTANT_PACKAGE.equals(a.packageName) && DEFAULT_ASSISTANT_PACKAGE.equals(b.packageName)) {
+                return 1;
+            }
+            int byLabel = a.label.toLowerCase(Locale.ROOT).compareTo(b.label.toLowerCase(Locale.ROOT));
+            return byLabel != 0 ? byLabel : a.packageName.compareTo(b.packageName);
+        });
+        return options;
+    }
+
     static void setEnabled(Context context, boolean enabled) {
         preferences(context).edit().putBoolean(ENABLED, enabled)
                 .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
@@ -72,9 +203,17 @@ final class TimelineRecovery {
     }
 
     static void setTime(Context context, int hour, int minute) {
-        preferences(context).edit().putInt(MINUTE, hour * 60 + minute)
-                .putLong(CONFIGURED_AT, System.currentTimeMillis()).apply();
+        // Clear LAST_DAY when the user explicitly selects a schedule time so a newly
+        // chosen later time on the same day can still run today even if an earlier slot ran.
+        applyTimeChange(preferences(context), hour, minute, System.currentTimeMillis());
         if (isEnabled(context)) updateSchedule(context);
+    }
+
+    static void applyTimeChange(SharedPreferences prefs, int hour, int minute, long nowMillis) {
+        prefs.edit().putInt(MINUTE, hour * 60 + minute)
+                .putLong(CONFIGURED_AT, nowMillis)
+                .remove(LAST_DAY)
+                .apply();
     }
 
     private static void updateSchedule(Context context) {
@@ -230,7 +369,9 @@ final class TimelineRecovery {
                 if (!manual) record.putLong(LAST_DAY, day);
                 if (record.commit()) {
                     try {
-                        String reply = service.recoverTimeline();
+                        boolean switchAssistant = isAssistantSwitchEnabled(appContext);
+                        String assistantPkg = assistantPackage(appContext);
+                        String reply = service.recoverTimeline(switchAssistant, assistantPkg);
                         int separator = reply.indexOf('\n');
                         int code = Integer.parseInt(reply.substring(0, separator));
                         if (code < ShizukuTimelineService.COMPLETED || code > ShizukuTimelineService.RESTORE_FAILED) {

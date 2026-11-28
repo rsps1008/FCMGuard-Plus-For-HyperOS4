@@ -14,6 +14,7 @@ import android.widget.Toast;
 
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 
 final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
@@ -23,6 +24,8 @@ final class TimelineRecoveryUi {
     private final SharedPreferences prefs;
     private final Switch toggle;
     private final Button time;
+    private final Switch assistantSwitch;
+    private final Button assistantPicker;
     private final TextView status;
     private final TextView lastRun;
     private final Button runNow;
@@ -35,12 +38,20 @@ final class TimelineRecoveryUi {
         prefs = TimelineRecovery.preferences(activity);
         toggle = activity.findViewById(R.id.timelineRecoverySwitch);
         time = activity.findViewById(R.id.timelineRecoveryTime);
+        assistantSwitch = activity.findViewById(R.id.timelineAssistantSwitch);
+        assistantPicker = activity.findViewById(R.id.timelineAssistantPicker);
         status = activity.findViewById(R.id.timelineRecoveryStatus);
         lastRun = activity.findViewById(R.id.timelineRecoveryLastRun);
         runNow = activity.findViewById(R.id.timelineRecoveryRunNow);
         log = activity.findViewById(R.id.timelineRecoveryLog);
         runNow.setOnClickListener(view -> requestManualRun());
         log.setOnClickListener(view -> showLog());
+        assistantSwitch.setOnCheckedChangeListener((button, checked) -> {
+            if (rendering) return;
+            TimelineRecovery.setAssistantSwitchEnabled(activity, checked);
+            render();
+        });
+        assistantPicker.setOnClickListener(view -> showAssistantPicker());
         toggle.setOnCheckedChangeListener((button, checked) -> {
             if (rendering) return;
             if (!checked) {
@@ -90,6 +101,33 @@ final class TimelineRecoveryUi {
         }
     }
 
+    private void showAssistantPicker() {
+        List<TimelineRecovery.AssistantOption> options = TimelineRecovery.findInstalledAssistants(activity);
+        if (options.isEmpty()) {
+            Toast.makeText(activity, R.string.timeline_assistant_none_installed, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String current = TimelineRecovery.assistantPackage(activity);
+        CharSequence[] items = new CharSequence[options.size()];
+        int checked = -1;
+        for (int i = 0; i < options.size(); i++) {
+            TimelineRecovery.AssistantOption opt = options.get(i);
+            items[i] = opt.label + " (" + opt.packageName + ")";
+            if (opt.packageName.equals(current)) checked = i;
+        }
+        new AlertDialog.Builder(activity)
+                .setTitle(R.string.timeline_assistant_picker_title)
+                .setSingleChoiceItems(items, checked, (dialog, which) -> {
+                    if (which >= 0 && which < options.size()) {
+                        TimelineRecovery.setAssistantPackage(activity, options.get(which).packageName);
+                        render();
+                    }
+                    dialog.dismiss();
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void showLog() {
         String details = prefs.getString(TimelineRecovery.LAST_LOG, "");
         AlertDialog dialog = new AlertDialog.Builder(activity)
@@ -120,8 +158,15 @@ final class TimelineRecoveryUi {
     private void render() {
         rendering = true;
         boolean enabled = TimelineRecovery.isEnabled(activity);
+        boolean assistantEnabled = TimelineRecovery.isAssistantSwitchEnabled(activity);
         toggle.setChecked(enabled);
+        assistantSwitch.setChecked(assistantEnabled);
         rendering = false;
+
+        String selectedPkg = TimelineRecovery.assistantPackage(activity);
+        String selectedLabel = TimelineRecovery.resolveAssistantDisplayLabel(activity, selectedPkg);
+        assistantPicker.setText(activity.getString(R.string.timeline_assistant_app_button, selectedLabel));
+        assistantPicker.setVisibility(assistantEnabled ? View.VISIBLE : View.GONE);
 
         int minutes = TimelineRecovery.minuteOfDay(activity);
         Calendar when = Calendar.getInstance();

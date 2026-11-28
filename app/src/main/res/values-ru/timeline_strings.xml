@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Восстановить хронологию Google Карт</string>
-    <string name="timeline_recovery_summary">WorkManager запускает задачу каждые 24 часа, первый запуск примерно в выбранное время. Требуется ChatGPT. Shizuku назначает ChatGPT цифровым помощником, запускает сервисы Google Play и переключает помощника обратно на Google перед открытием Карт. Экран ненадолго переключается на 640 dp, затем восстанавливается исходная плотность. Push-уведомления могут временно прерваться.</string>
+    <string name="timeline_recovery_summary">WorkManager запускает задачу каждые 24 часа около выбранного времени. Shizuku ненадолго переключает экран на 640 dp, перезапускает сервисы Google Play, открывает Карты и возвращает исходную плотность. Дополнительно можно переключить цифрового помощника на выбранное приложение и обратно на Google для восстановления Gemini.</string>
     <string name="timeline_recovery_time">Время запуска %1$s</string>
+    <string name="timeline_assistant_switch_title">Также восстанавливать помощника Gemini (смена помощника)</string>
+    <string name="timeline_assistant_app_button">Временный помощник: %1$s</string>
+    <string name="timeline_assistant_picker_title">Выберите временного цифрового помощника</string>
+    <string name="timeline_assistant_none_installed">Другие приложения цифрового помощника не найдены.</string>
     <string name="timeline_recovery_shizuku">Запустите Shizuku и предоставьте доступ для запуска по расписанию.</string>
     <string name="timeline_recovery_running">Восстановление хронологии…</string>
     <string name="timeline_recovery_done">Процедура завершена. Проверьте хронологию в Google Картах.</string>

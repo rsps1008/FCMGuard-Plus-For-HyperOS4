@@ -20,6 +20,13 @@
         <intent>
             <action android:name="com.google.android.c2dm.intent.RECEIVE" />
         </intent>
+        <!-- Narrow visibility for installed digital-assistant candidates without QUERY_ALL_PACKAGES. -->
+        <intent>
+            <action android:name="android.intent.action.ASSIST" />
+        </intent>
+        <intent>
+            <action android:name="android.service.voice.VoiceInteractionService" />
+        </intent>
         <package android:name="com.google.android.gms" />
         <package android:name="com.miui.securitycenter" />
         <package android:name="com.miui.powerkeeper" />

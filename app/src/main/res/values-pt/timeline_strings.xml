@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Restaurar a Linha cronológica do Google Maps</string>
-    <string name="timeline_recovery_summary">O WorkManager executa a tarefa a cada 24 horas, começando por volta da hora selecionada. Requer o ChatGPT. O Shizuku define o ChatGPT como assistente digital, inicia os Serviços do Google Play e volta a definir a Google como assistente antes de abrir o Maps. O ecrã muda brevemente para 640 dp e regressa à densidade original. As notificações push podem ser interrompidas por instantes.</string>
+    <string name="timeline_recovery_summary">O WorkManager executa a tarefa a cada 24 horas por volta da hora selecionada. O Shizuku muda brevemente o ecrã para 640 dp, reinicia os Serviços do Google Play, abre o Maps e repõe a densidade original. Opcionalmente alterna o assistente digital para uma app escolhida e de volta para a Google para reparar o Gemini.</string>
     <string name="timeline_recovery_time">Hora de início %1$s</string>
+    <string name="timeline_assistant_switch_title">Reparar também o assistente Gemini (alternar assistente)</string>
+    <string name="timeline_assistant_app_button">Assistente temporário: %1$s</string>
+    <string name="timeline_assistant_picker_title">Escolher assistente digital temporário</string>
+    <string name="timeline_assistant_none_installed">Nenhuma outra app de assistente digital foi encontrada.</string>
     <string name="timeline_recovery_shizuku">Inicie o Shizuku e conceda acesso para executar a tarefa agendada.</string>
     <string name="timeline_recovery_running">A restaurar a Linha cronológica…</string>
     <string name="timeline_recovery_done">Procedimento concluído. Consulte a Linha cronológica no Google Maps.</string>

@@ -65,4 +65,21 @@ public class SettingsGuardRegressionTest {
         assertEquals(FcmReconnect.ACTION_MIPUSH_REFRESH_ALLOWLIST + "@android:true", sent.get(0));
         assertEquals(FcmReconnect.ACTION_GCM_RECONNECT + "@com.google.android.gms:false", sent.get(5));
     }
+    @Test public void timelineTimeChangeResetsLastDayAndValidatesAssistantPackages() {
+        when(editor.putInt(anyString(), anyInt())).thenReturn(editor);
+        when(editor.putLong(anyString(), anyLong())).thenReturn(editor);
+        when(editor.remove(anyString())).thenReturn(editor);
+        TimelineRecovery.applyTimeChange(prefs, 20, 0, 123456L);
+        verify(editor).putInt("minute_of_day", 20 * 60);
+        verify(editor).putLong(TimelineRecovery.CONFIGURED_AT, 123456L);
+        verify(editor).remove(TimelineRecovery.LAST_DAY);
+        verify(editor).apply();
+
+        assertTrue(ShizukuTimelineService.isValidAssistantPackage("com.openai.chatgpt"));
+        assertTrue(ShizukuTimelineService.isValidAssistantPackage("com.anthropic.claude"));
+        assertFalse(ShizukuTimelineService.isValidAssistantPackage(TimelineRecovery.GOOGLE_ASSISTANT_PACKAGE));
+        assertFalse(ShizukuTimelineService.isValidAssistantPackage("bad;rm -rf"));
+        assertEquals(TimelineRecovery.DEFAULT_ASSISTANT_PACKAGE,
+                TimelineRecovery.normalizeAssistantPackage(TimelineRecovery.GOOGLE_ASSISTANT_PACKAGE));
+    }
 }

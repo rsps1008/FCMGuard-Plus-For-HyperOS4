@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Google Maps-Zeitachse wiederherstellen</string>
-    <string name="timeline_recovery_summary">WorkManager führt den Vorgang alle 24 Stunden aus, erstmals etwa zur gewählten Uhrzeit. ChatGPT muss installiert sein. Shizuku legt ChatGPT als digitalen Assistenten fest, startet die Google Play-Dienste und wechselt vor dem Öffnen von Maps zu Google. Das Display wechselt kurz zu 640 dp und kehrt dann zur ursprünglichen Dichte zurück. Push-Mitteilungen können kurz aussetzen.</string>
+    <string name="timeline_recovery_summary">WorkManager führt den Vorgang alle 24 Stunden ab der gewählten Uhrzeit aus. Shizuku wechselt das Display kurz zu 640 dp, startet die Google Play-Dienste neu, öffnet Maps und stellt die ursprüngliche Dichte wieder her. Optional wird der digitale Assistent kurz auf eine gewählte App und zurück zu Google gestellt, um Gemini wiederherzustellen.</string>
     <string name="timeline_recovery_time">Startzeit %1$s</string>
+    <string name="timeline_assistant_switch_title">Gemini-Assistent mitreparieren (Assistent wechseln)</string>
+    <string name="timeline_assistant_app_button">Temporärer Assistent: %1$s</string>
+    <string name="timeline_assistant_picker_title">Temporären Assistenten wählen</string>
+    <string name="timeline_assistant_none_installed">Keine weitere digitale Assistenten-App auf diesem Telefon gefunden.</string>
     <string name="timeline_recovery_shizuku">Starte Shizuku und erteile die Berechtigung für den Zeitplan.</string>
     <string name="timeline_recovery_running">Zeitachse wird wiederhergestellt …</string>
     <string name="timeline_recovery_done">Vorgang abgeschlossen. Prüfe die Zeitachse in Google Maps.</string>

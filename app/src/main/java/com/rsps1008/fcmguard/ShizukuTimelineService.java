@@ -19,7 +19,9 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
     private static final String RECOVER = """
             exec 3>&1
             exec >/dev/null 2>&1
-            log() { printf '%s\n' "$*" >&3; }
+            log() { printf '%s\\n' "$*" >&3; }
+            switch_assistant=$1
+            assistant_pkg=$2
             command -v timeout >/dev/null || exit 1
             step() {
                 log "> $*"
@@ -29,10 +31,15 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
                 return "$code"
             }
             [ "$(step am get-current-user)" = 0 ] || { log "Primary Android user required"; exit 1; }
-            for pkg in com.google.android.apps.maps com.google.android.gms com.google.android.googlequicksearchbox com.openai.chatgpt; do
+            required_pkgs="com.google.android.apps.maps com.google.android.gms"
+            if [ "$switch_assistant" = "1" ]; then
+                case "$assistant_pkg" in ''|*[!a-zA-Z0-9_.]*) log "Invalid assistant package: $assistant_pkg"; exit 1;; esac
+                required_pkgs="$required_pkgs com.google.android.googlequicksearchbox $assistant_pkg"
+            fi
+            for pkg in $required_pkgs; do
                 step pm path --user 0 "$pkg" | grep -q '^package:' || { log "Required package unavailable: $pkg"; exit 1; }
             done
-            launcher=$(step cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN \
+            launcher=$(step cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN \\
                 -c android.intent.category.LAUNCHER -p com.google.android.apps.maps) || exit 1
             component=
             while IFS= read -r line; do
@@ -109,31 +116,47 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             step am force-stop --user 0 com.google.android.apps.maps || exit 1
             gms_stopped=1
             step am force-stop --user 0 com.google.android.gms || exit 1
-            assistant_switch_pending=1
-            step cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.openai.chatgpt || exit 1
+            if [ "$switch_assistant" = "1" ]; then
+                assistant_switch_pending=1
+                step cmd role add-role-holder --user 0 android.app.role.ASSISTANT "$assistant_pkg" || exit 1
+            fi
             gms=$(start_gms 2>&1) || exit 1
-            printf '%s\n' "$gms" | grep -qiE 'error|exception|denial|not found|not allowed' &&
+            printf '%s\\n' "$gms" | grep -qiE 'error|exception|denial|not found|not allowed' &&
                 { log "Android reported a GMS launch error"; exit 1; }
             gms_stopped=0
-            set_google_assistant || exit 1
-            assistant_switch_pending=0
+            if [ "$switch_assistant" = "1" ]; then
+                set_google_assistant || exit 1
+                assistant_switch_pending=0
+            fi
             maps=$(step am start --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$component" 2>&1) || exit 1
-            printf '%s\n' "$maps" | grep -qiE 'error|exception|denial|not found|not allowed' &&
+            printf '%s\\n' "$maps" | grep -qiE 'error|exception|denial|not found|not allowed' &&
                 { log "Android reported a Maps launch error"; exit 1; }
             log "Waiting 20 seconds"
             sleep 20 || exit 1
             exit 0
             """;
 
-    @Override public synchronized String recoverTimeline() {
+    static boolean isValidAssistantPackage(String packageName) {
+        return packageName != null
+                && !TimelineRecovery.GOOGLE_ASSISTANT_PACKAGE.equals(packageName)
+                && packageName.matches("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+");
+    }
+
+    @Override public synchronized String recoverTimeline(boolean switchAssistant, String assistantPackage) {
+        String resolvedAssistant = assistantPackage == null ? "" : assistantPackage.trim();
+        if (switchAssistant && !isValidAssistantPackage(resolvedAssistant)) {
+            return FAILED + "\nInvalid temporary assistant package: " + resolvedAssistant + "\nProcess exit: 1";
+        }
         Process process = null;
         DiagnosticLog log = new DiagnosticLog();
         try {
             // Signal the script first so its EXIT trap has time to restore density.
             process = new ProcessBuilder("/system/bin/sh", "-c",
-                    "exec timeout -s TERM -k \"$1\" \"$2\" /system/bin/sh -c \"$3\"",
+                    "exec timeout -s TERM -k \"$1\" \"$2\" /system/bin/sh -c \"$3\" sh \"$4\" \"$5\"",
                     "timeline", String.valueOf(RESTORE_GRACE_SECONDS),
-                    String.valueOf(EXECUTION_TIMEOUT_SECONDS), RECOVER).redirectErrorStream(true).start();
+                    String.valueOf(EXECUTION_TIMEOUT_SECONDS), RECOVER,
+                    switchAssistant ? "1" : "0",
+                    switchAssistant ? resolvedAssistant : "").redirectErrorStream(true).start();
             InputStream output = process.getInputStream();
             FutureTask<Void> drain = new FutureTask<>(() -> {
                 try (InputStream stream = output) {

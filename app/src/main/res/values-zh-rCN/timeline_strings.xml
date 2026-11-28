@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">恢复 Google 地图时间轴</string>
-    <string name="timeline_recovery_summary">WorkManager 以所选时分为排程起点，每 24 小时运行一次。使用 Shizuku 将数字助理切换为 ChatGPT，启动 Google Play 服务后切回 Google，再打开地图。需安装 ChatGPT。屏幕会暂时切换为 640 dp，再恢复原来的显示密度。重启 Google Play 服务期间，推送可能短暂中断。</string>
+    <string name="timeline_recovery_summary">WorkManager 以所选时分为排程起点，每 24 小时运行一次。通过 Shizuku 暂时将屏幕切换为 640 dp、重启 Google Play 服务并打开地图，最后恢复原来的显示密度；也可选择性切换数字助理（先切至所选助理再切回 Google）以一并修复 Gemini 助理。重启期间推送可能短暂中断。</string>
     <string name="timeline_recovery_time">排程起点 %1$s</string>
+    <string name="timeline_assistant_switch_title">同时修复 Gemini 助理（切换数字助理）</string>
+    <string name="timeline_assistant_app_button">临时切换的数字助理：%1$s</string>
+    <string name="timeline_assistant_picker_title">选择临时切换的数字助理</string>
+    <string name="timeline_assistant_none_installed">手机上未检测到其他可用的数字助理应用。</string>
     <string name="timeline_recovery_shizuku">请启动 Shizuku 并授权，以运行排程。</string>
     <string name="timeline_recovery_running">正在恢复时间轴…</string>
     <string name="timeline_recovery_done">恢复流程已完成，请在 Google 地图中确认时间轴。</string>

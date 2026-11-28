@@ -165,7 +165,8 @@ assert timeline.attrib.get(ns + "orientation") == "vertical"
 assert timeline.attrib.get(ns + "layout_height") == "wrap_content"
 timeline_controls = {node.attrib.get(android_id): node for node in timeline}
 for control, tag in (("timelineRecoverySwitch", "Switch"), ("timelineRecoverySummary", "TextView"),
-                     ("timelineRecoveryTime", "Button"), ("timelineRecoveryStatus", "TextView"),
+                     ("timelineRecoveryTime", "Button"), ("timelineAssistantSwitch", "Switch"),
+                     ("timelineAssistantPicker", "Button"), ("timelineRecoveryStatus", "TextView"),
                      ("timelineRecoveryLastRun", "TextView"), ("timelineRecoveryRunNow", "Button"),
                      ("timelineRecoveryLog", "Button")):
     node = timeline_controls.get("@+id/" + control)

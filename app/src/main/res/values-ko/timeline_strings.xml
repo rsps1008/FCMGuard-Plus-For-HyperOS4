@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timeline_recovery_title">Google 지도 타임라인 복원</string>
-    <string name="timeline_recovery_summary">선택한 시간을 기준으로 WorkManager가 24시간마다 실행합니다. ChatGPT 설치가 필요합니다. Shizuku로 디지털 어시스턴트를 ChatGPT로 바꾸고 Google Play 서비스를 시작한 뒤, 어시스턴트를 Google로 되돌리고 지도를 엽니다. 화면을 잠시 640 dp로 바꾼 후 원래 밀도로 복원합니다. 푸시 알림이 잠시 중단될 수 있습니다.</string>
+    <string name="timeline_recovery_summary">선택한 시간을 기준으로 WorkManager가 24시간마다 실행합니다. Shizuku로 화면을 잠시 640 dp로 바꾸고 Google Play 서비스를 재시작한 뒤 지도를 열고 원래 밀도로 복원합니다. 선택적으로 디지털 어시스턴트를 선택한 앱으로 바꿨다가 Google로 되돌려 Gemini 어시스턴트도 함께 복구할 수 있습니다.</string>
     <string name="timeline_recovery_time">시작 시간 %1$s</string>
+    <string name="timeline_assistant_switch_title">Gemini 어시스턴트도 함께 복구 (디지털 어시스턴트 전환)</string>
+    <string name="timeline_assistant_app_button">임시 어시스턴트: %1$s</string>
+    <string name="timeline_assistant_picker_title">임시 디지털 어시스턴트 선택</string>
+    <string name="timeline_assistant_none_installed">설치된 다른 디지털 어시스턴트 앱을 찾을 수 없습니다.</string>
     <string name="timeline_recovery_shizuku">예약을 실행하려면 Shizuku를 시작하고 액세스를 허용하세요.</string>
     <string name="timeline_recovery_running">타임라인 복원 중…</string>
     <string name="timeline_recovery_done">절차를 완료했습니다. Google 지도에서 타임라인을 확인하세요.</string>
