@@ -635,13 +635,15 @@ public class MainActivity extends Activity {
         packageName.setEllipsize(android.text.TextUtils.TruncateAt.MIDDLE);
         packageName.setPadding(0, dp(2), dp(8), 0);
 
+        boolean highlightStoppedAsError = autostartStatus == AutostartStatusReader.Status.ENABLED;
         labels.addView(label);
         labels.addView(packageName);
         if (isStopped) {
             TextView stoppedNote = new TextView(this);
             stoppedNote.setText(canManageAutostartWithShizuku()
                     ? R.string.fcm_app_stopped_shizuku_hint : R.string.fcm_app_stopped_hint);
-            stoppedNote.setTextColor(getResources().getColor(R.color.red));
+            stoppedNote.setTextColor(getResources().getColor(
+                    highlightStoppedAsError ? R.color.red : R.color.text_secondary));
             stoppedNote.setTextSize(10.5f);
             stoppedNote.setPadding(0, dp(2), dp(8), 0);
             labels.addView(stoppedNote);
@@ -656,16 +658,21 @@ public class MainActivity extends Activity {
             TextView stoppedBadge = new TextView(this);
             stoppedBadge.setText(canManageAutostartWithShizuku()
                     ? R.string.fcm_app_unstop_action : R.string.fcm_app_stopped_badge);
-            stoppedBadge.setTextColor(getResources().getColor(R.color.badge_text_red));
+            stoppedBadge.setTextColor(getResources().getColor(
+                    highlightStoppedAsError ? R.color.badge_text_red : R.color.text_primary));
             stoppedBadge.setTextSize(11f);
             stoppedBadge.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
             stoppedBadge.setGravity(Gravity.CENTER);
             stoppedBadge.setMinWidth(dp(72));
             stoppedBadge.setPadding(dp(10), dp(5), dp(10), dp(5));
-            GradientDrawable stoppedBg = new GradientDrawable();
-            stoppedBg.setColor(getResources().getColor(R.color.status_value_red_bg));
-            stoppedBg.setCornerRadius(dp(12));
-            stoppedBadge.setBackground(stoppedBg);
+            if (highlightStoppedAsError) {
+                GradientDrawable stoppedBg = new GradientDrawable();
+                stoppedBg.setColor(getResources().getColor(R.color.status_value_red_bg));
+                stoppedBg.setCornerRadius(dp(12));
+                stoppedBadge.setBackground(stoppedBg);
+            } else {
+                stoppedBadge.setBackgroundResource(R.drawable.secondary_button_bg);
+            }
             stoppedBadge.setClickable(true);
             stoppedBadge.setFocusable(true);
             stoppedBadge.setContentDescription(getString(canManageAutostartWithShizuku()
