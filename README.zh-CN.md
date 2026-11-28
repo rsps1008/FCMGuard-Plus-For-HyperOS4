@@ -77,7 +77,7 @@ WorkManager 会在 APK 的 Manifest 合并 `WAKE_LOCK` 权限，由库与 Androi
 
 感谢 [dingwen07/hyperos-fcm-fix](https://github.com/dingwen07/hyperos-fcm-fix) 公开其 HyperOS GMS／FCM／Greezer 实机调查与系统代码分析。该项目的研究记录了 GMS 被 Greezer 冻结的路径、`MILLET_NO_RESTRICT_APP` 的作用边界，以及 HyperOS 4 夜间冻结的相关证据，为本项目进一步比较 ROM 行为提供重要参考。
 
-FCM Guard+ 是另一个独立实现，功能范围、权限策略与代码均自行维护；本项目引用其公开研究作为技术参考，没有把对方的代码作为本项目代码。请同时阅读[上游调查文件](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos-gms-fcm-greezer-investigation.md)与[HyperOS 4 夜间调查](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos4-nighttime-fcm-investigation.md)。
+FCM Guard+ 是另一个独立实现，功能范围、权限策略与代码均自行维护；本项目引用其公开研究作为技术参考，没有把对方的代码作为本项目代码。请同时阅读[上游调查文件](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos-gms-fcm-greezer-investigation.md)、[`MILLET_NO_RESTRICT_APP` 重写机制调查](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-millet-no-restrict-app-rewrite-investigation.md)与[HyperOS 4 夜间调查](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos4-nighttime-fcm-investigation.md)。
 
 目前项目功能已从 [dingwen07/hyperos-fcm-fix](https://github.com/dingwen07/hyperos-fcm-fix/commit/fe594239b01ba4b67d60da764683cadd13e5d287)（`fe594239b01ba4b67d60da764683cadd13e5d287`，`v0.3.1` tag）与 [ReedGAOOO/FCMGuard-HyperOS](https://github.com/ReedGAOOO/FCMGuard-HyperOS/commit/399af21591c90cfc2c9d5439eb2d3e6471f5013a)（`399af21591c90cfc2c9d5439eb2d3e6471f5013a`，`v2.0.1` tag）同步更新。
 
