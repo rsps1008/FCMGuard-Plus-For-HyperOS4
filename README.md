@@ -80,6 +80,8 @@ FCM Guard+ 的應用程式 ID 為 `com.rsps1008.fcmguard`。1.6.3 版的 version
 
 FCM Guard+ 是另一個獨立實作，功能範圍、權限策略與程式碼均自行維護；本專案引用其公開研究作為技術參考，沒有把對方的程式碼當成本專案程式碼。請一併閱讀[上游調查文件](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos-gms-fcm-greezer-investigation.md)與[HyperOS 4 夜間調查](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos4-nighttime-fcm-investigation.md)。
 
+目前專案功能已從 [dingwen07/hyperos-fcm-fix](https://github.com/dingwen07/hyperos-fcm-fix/commit/fe594239b01ba4b67d60da764683cadd13e5d287)（`fe594239b01ba4b67d60da764683cadd13e5d287`，`v0.3.1` tag）與 [ReedGAOOO/FCMGuard-HyperOS](https://github.com/ReedGAOOO/FCMGuard-HyperOS/commit/399af21591c90cfc2c9d5439eb2d3e6471f5013a)（`399af21591c90cfc2c9d5439eb2d3e6471f5013a`，`v2.0.1` tag）同步更新。
+
 ## 權限與隱私
 
 核心白名單修復、鬧鐘允許清單與夜間防護使用使用者授予的「修改系統設定」能力。Aurogon FCM 規則需額外 `WRITE_SECURE_SETTINGS`。自啟動修改是可選功能，需明確授權 Shizuku；不會由 App 自行開啟 USB 或無線除錯。
