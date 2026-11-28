@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">Google Maps-Zeitachse wiederherstellen</string>
+    <string name="timeline_recovery_title">Google Maps-Zeitachse wiederherstellen (Shizuku erforderlich)</string>
     <string name="timeline_recovery_summary">WorkManager führt den Vorgang alle 24 Stunden ab der gewählten Uhrzeit aus. Shizuku wechselt das Display kurz zu 640 dp, startet die Google Play-Dienste neu, öffnet Maps und stellt die ursprüngliche Dichte wieder her. Optional wird der digitale Assistent kurz auf eine gewählte App und zurück zu Google gestellt, um Gemini wiederherzustellen.</string>
     <string name="timeline_recovery_time">Startzeit %1$s</string>
     <string name="timeline_assistant_switch_title">Gemini-Assistent mitreparieren (Assistent wechseln)</string>

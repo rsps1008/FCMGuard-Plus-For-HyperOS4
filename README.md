@@ -35,7 +35,7 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 ## 開始使用
 
-### Google 地圖時間軸復原
+### Google 地圖時間軸復原（需 Shizuku）
 
 「復原 Google 地圖時間軸」預設關閉。開啟後，WorkManager 會從下一次所選時分開始排程，每 24 小時執行一次。實際執行時間可能因 Android 的省電策略而延後。即使 FCM 自動保護服務未執行，也可由系統派送此工作。需要 Shizuku 正在執行且已授權，並使用手機的主要 Android 使用者。
 

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">Восстановить хронологию Google Карт</string>
+    <string name="timeline_recovery_title">Восстановить хронологию Google Карт (требуется Shizuku)</string>
     <string name="timeline_recovery_summary">WorkManager запускает задачу каждые 24 часа около выбранного времени. Shizuku ненадолго переключает экран на 640 dp, перезапускает сервисы Google Play, открывает Карты и возвращает исходную плотность. Дополнительно можно переключить цифрового помощника на выбранное приложение и обратно на Google для восстановления Gemini.</string>
     <string name="timeline_recovery_time">Время запуска %1$s</string>
     <string name="timeline_assistant_switch_title">Также восстанавливать помощника Gemini (смена помощника)</string>

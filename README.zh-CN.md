@@ -35,7 +35,7 @@ FCM Guard+ 是独立的 Android App，重点是使用普通 App 可用的系统�
 
 ## 开始使用
 
-### Google 地图时间轴恢复
+### Google 地图时间轴恢复（需 Shizuku）
 
 “恢复 Google 地图时间轴”默认关闭。开启后，WorkManager 会从下一次所选时分开始排程，每 24 小时运行一次。实际运行时间可能因 Android 的省电策略而推迟。即使 FCM 自动保护服务未运行，也可由系统派发此任务。需要 Shizuku 正在运行且已授权，并使用手机的主要 Android 用户。
 

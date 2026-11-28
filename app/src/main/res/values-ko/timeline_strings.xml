@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">Google 지도 타임라인 복원</string>
+    <string name="timeline_recovery_title">Google 지도 타임라인 복원 (Shizuku 필수)</string>
     <string name="timeline_recovery_summary">선택한 시간을 기준으로 WorkManager가 24시간마다 실행합니다. Shizuku로 화면을 잠시 640 dp로 바꾸고 Google Play 서비스를 재시작한 뒤 지도를 열고 원래 밀도로 복원합니다. 선택적으로 디지털 어시스턴트를 선택한 앱으로 바꿨다가 Google로 되돌려 Gemini 어시스턴트도 함께 복구할 수 있습니다.</string>
     <string name="timeline_recovery_time">시작 시간 %1$s</string>
     <string name="timeline_assistant_switch_title">Gemini 어시스턴트도 함께 복구 (디지털 어시스턴트 전환)</string>

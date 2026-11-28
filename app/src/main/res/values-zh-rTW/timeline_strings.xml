@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">復原 Google 地圖時間軸</string>
+    <string name="timeline_recovery_title">復原 Google 地圖時間軸（需 Shizuku）</string>
     <string name="timeline_recovery_summary">WorkManager 以所選時分為排程起點，每 24 小時執行一次。透過 Shizuku 暫時將畫面切換為 640 dp、重啟 Google Play 服務並開啟地圖，最後恢復原本顯示密度；另可選擇性切換數位助理（先切至指定助理再切回 Google）以一併修復 Gemini 助理。重啟期間推播可能短暫中斷。</string>
     <string name="timeline_recovery_time">排程起點 %1$s</string>
     <string name="timeline_assistant_switch_title">同時修復 Gemini 助理（切換數位助理）</string>

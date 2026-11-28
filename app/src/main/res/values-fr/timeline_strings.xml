@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">Restaurer la chronologie Google Maps</string>
+    <string name="timeline_recovery_title">Restaurer la chronologie Google Maps (Shizuku requis)</string>
     <string name="timeline_recovery_summary">WorkManager exécute la tâche toutes les 24 heures vers l’heure choisie. Shizuku passe brièvement l’écran à 640 dp, relance les services Google Play, ouvre Maps et rétablit la densité d’origine. Permet aussi en option de basculer l’assistant numérique vers une app choisie puis Google pour réparer Gemini.</string>
     <string name="timeline_recovery_time">Heure de départ %1$s</string>
     <string name="timeline_assistant_switch_title">Réparer aussi l’assistant Gemini (changer d’assistant)</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="timeline_recovery_title">Restore Google Maps Timeline</string>
+    <string name="timeline_recovery_title">Restore Google Maps Timeline (Requires Shizuku)</string>
     <string name="timeline_recovery_summary">WorkManager runs this every 24 hours, starting around the selected time. Shizuku briefly switches the display to 640 dp, restarts Google Play services, opens Maps, and restores the original density. Optionally switches the digital assistant to a chosen app and back to Google to also restore Gemini assistant. Push notifications may pause briefly while Play services restarts.</string>
     <string name="timeline_recovery_time">Start time %1$s</string>
     <string name="timeline_assistant_switch_title">Also restore Gemini assistant (switch digital assistant)</string>
