@@ -77,7 +77,7 @@ final class TimelineRecovery {
         appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v2").version(5).daemon(false).processNameSuffix("timeline");
+                .tag("fcmguard-timeline-v3").version(6).daemon(false).processNameSuffix("timeline");
     }
 
     static SharedPreferences preferences(Context context) {

@@ -107,6 +107,10 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
                     step wm density "${original:-reset}" >/dev/null 2>&1 || exit 2
                 read_density && [ "$override" = "$original" ] || { log "Original display density could not be verified"; exit 2; }
                 log "Original display density verified"
+                if [ "$result" = 0 ]; then
+                    step am start --user 0 -a android.intent.action.MAIN -c android.intent.category.HOME >/dev/null 2>&1 ||
+                        step input keyevent 3 >/dev/null 2>&1 || true
+                fi
                 exit "$result"
             }
             trap restore EXIT
