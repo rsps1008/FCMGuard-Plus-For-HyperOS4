@@ -46,10 +46,7 @@ public final class NightFcmProtection {
             public boolean write(String v) { return Settings.System.putString(context.getContentResolver(), NightProtectionEngine.KEY, v); }
             public boolean supported() { return supportedVendor(); }
             public boolean canWrite() { return Settings.System.canWrite(context); }
-            public void thaw() {
-                context.sendBroadcast(new Intent("com.xiaomi.mipush.REFRESH_WHITE_LIST_ACTION")
-                        .setPackage("android").putExtra("pkgName", NightProtectionEngine.GMS).putExtra("option", -1));
-            }
+            public void thaw() { FcmReconnect.thawOwnerGms(context); }
             public void reconnect() { FcmReconnect.requestGcmReconnect(context); }
             public long now() { return System.currentTimeMillis(); }
             public void save(NightProtectionEngine.State s) { persist(s); }

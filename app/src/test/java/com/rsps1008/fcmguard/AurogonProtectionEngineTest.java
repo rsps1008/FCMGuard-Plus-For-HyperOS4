@@ -52,6 +52,13 @@ public class AurogonProtectionEngineTest {
     @Test public void falseBroadcastControllerDoesNotCountAsEffectiveRule() {
         assertFalse(AurogonConfig.hasFcmRule("broadcastctrl:false#"+LINE+"/"+ACTION, LINE));
     }
+    @Test public void globalFalseBroadcastControlIsNotOverriddenByManagedSection() {
+        String raw = "broadcastctrl:false#com.example.existing/" + ACTION;
+        assertEquals(raw, AurogonConfig.mergeAutostartRules(raw, null, Collections.singletonList(LINE)));
+        String withStaleManaged = raw + ";broadcastctrl:true#" + AurogonConfig.MANAGER + "/"
+                + AurogonConfig.MARKER_ACTION + "#" + LINE + "/" + ACTION;
+        assertEquals(raw, AurogonConfig.mergeAutostartRules(withStaleManaged, null, Collections.singletonList(LINE)));
+    }
     @Test public void enabledRuleIsFoundAlongsideDisabledRuleSections() {
         String raw = "broadcastctrl:false#com.example.disabled/" + ACTION
                 + ";broadcastctrl:true#" + LINE + "/" + ACTION;

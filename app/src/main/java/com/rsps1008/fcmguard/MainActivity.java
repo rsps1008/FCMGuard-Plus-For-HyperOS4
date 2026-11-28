@@ -66,6 +66,8 @@ public class MainActivity extends Activity {
     private Button scanFcmAppsBtn;
     private Button shizukuAccessBtn;
     private TextView shizukuAccessText;
+    private View adbSecurityWarningPanel;
+    private Button openDevOptionsBtn;
     private Switch protectionSwitch;
     private Switch notificationSwitch;
     private Switch locationHistorySwitch;
@@ -81,6 +83,7 @@ public class MainActivity extends Activity {
     private boolean pendingAurogonShizukuGrant = false;
     private List<FcmAppScanner.AppEntry> scannedFcmApps;
     private AutostartStatusReader.Status[] scannedFcmStatuses;
+    private boolean[] scannedFcmStopped;
     private ShizukuAutostartManager shizukuAutostartManager;
     private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(() -> {
@@ -227,6 +230,8 @@ public class MainActivity extends Activity {
         scanFcmAppsBtn = findViewById(R.id.scanFcmAppsBtn);
         shizukuAccessBtn = findViewById(R.id.shizukuAccessBtn);
         shizukuAccessText = findViewById(R.id.shizukuAccessText);
+        adbSecurityWarningPanel = findViewById(R.id.adbSecurityWarningPanel);
+        openDevOptionsBtn = findViewById(R.id.openDevOptionsBtn);
         protectionSwitch = findViewById(R.id.protectionSwitch);
         notificationSwitch = findViewById(R.id.notificationSwitch);
         locationHistorySwitch = findViewById(R.id.locationHistorySwitch);
@@ -423,6 +428,19 @@ public class MainActivity extends Activity {
             }
         });
         shizukuAccessBtn.setOnClickListener(v -> requestShizukuAccess());
+        if (openDevOptionsBtn != null) {
+            openDevOptionsBtn.setOnClickListener(v -> openDeveloperOptions());
+        }
+    }
+
+    private void openDeveloperOptions() {
+        try {
+            startActivity(new Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS));
+            return;
+        } catch (Throwable ignored) {}
+        try {
+            startActivity(new Intent(Settings.ACTION_SETTINGS));
+        } catch (Throwable ignored) {}
     }
 
     private void toggleFcmAppsList() {
@@ -450,7 +468,8 @@ public class MainActivity extends Activity {
             backgroundExecutor.execute(() -> {
                 List<FcmAppScanner.AppEntry> apps = FcmAppScanner.scan(appContext);
                 AutostartStatusReader.Status[] statuses = readAutostartStatuses(appContext, apps);
-                runOnUiThread(() -> onFcmScanFinished(generation, apps, statuses));
+                boolean[] stoppedStates = extractInitialStoppedStates(apps);
+                runOnUiThread(() -> onFcmScanFinished(generation, apps, statuses, stoppedStates));
             });
         } catch (java.util.concurrent.RejectedExecutionException ignored) {
             fcmScanInFlight = false;
@@ -461,12 +480,13 @@ public class MainActivity extends Activity {
     }
 
     private void onFcmScanFinished(int generation, List<FcmAppScanner.AppEntry> apps,
-                                   AutostartStatusReader.Status[] statuses) {
+                                   AutostartStatusReader.Status[] statuses, boolean[] stoppedStates) {
         if (isFinishing() || isDestroyed() || generation != fcmScanGeneration) return;
         fcmScanInFlight = false;
         scanFcmAppsBtn.setEnabled(true);
         scannedFcmApps = apps;
         scannedFcmStatuses = statuses;
+        scannedFcmStopped = stoppedStates;
         fcmListExpanded = true;
         fcmAppsStatusText.setVisibility(View.VISIBLE);
         updateScanButton(true);
@@ -487,14 +507,33 @@ public class MainActivity extends Activity {
         try {
             backgroundExecutor.execute(() -> {
                 AutostartStatusReader.Status[] statuses = readAutostartStatuses(appContext, apps);
+                boolean[] stoppedStates = readStoppedStates(appContext, apps);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || generation != fcmScanGeneration || apps != scannedFcmApps) return;
-                    if (Arrays.equals(statuses, scannedFcmStatuses)) return;
+                    if (Arrays.equals(statuses, scannedFcmStatuses)
+                            && Arrays.equals(stoppedStates, scannedFcmStopped)) return;
                     scannedFcmStatuses = statuses;
+                    scannedFcmStopped = stoppedStates;
                     renderFcmAppStatuses();
                 });
             });
         } catch (java.util.concurrent.RejectedExecutionException ignored) {}
+    }
+
+    private static boolean[] extractInitialStoppedStates(List<FcmAppScanner.AppEntry> apps) {
+        boolean[] stopped = new boolean[apps.size()];
+        for (int i = 0; i < apps.size(); i++) {
+            stopped[i] = apps.get(i).stopped;
+        }
+        return stopped;
+    }
+
+    private static boolean[] readStoppedStates(Context context, List<FcmAppScanner.AppEntry> apps) {
+        boolean[] stopped = new boolean[apps.size()];
+        for (int i = 0; i < apps.size(); i++) {
+            stopped[i] = FcmAppScanner.isPackageStopped(context, apps.get(i).packageName);
+        }
+        return stopped;
     }
 
     private static AutostartStatusReader.Status[] readAutostartStatuses(Context context,
@@ -514,22 +553,29 @@ public class MainActivity extends Activity {
         int enabledCount = 0;
         int attentionCount = 0;
         int unknownCount = 0;
+        int stoppedCount = 0;
 
         AutostartStatusReader.Status[] statuses = scannedFcmStatuses;
+        boolean[] stoppedStates = scannedFcmStopped;
         if (statuses == null || statuses.length != scannedFcmApps.size()) return;
         for (int i = 0; i < scannedFcmApps.size(); i++) {
+            boolean isStopped = stoppedStates != null && i < stoppedStates.length
+                    ? stoppedStates[i] : scannedFcmApps.get(i).stopped;
+            if (isStopped) stoppedCount++;
             AutostartStatusReader.Status status = statuses[i];
             if (status == AutostartStatusReader.Status.ENABLED) {
-                enabledCount++;
+                if (isStopped) attentionCount++;
+                else enabledCount++;
             } else if (status == AutostartStatusReader.Status.PARTIAL ||
                     status == AutostartStatusReader.Status.DISABLED) {
                 attentionCount++;
             } else {
-                unknownCount++;
+                if (isStopped) attentionCount++;
+                else unknownCount++;
             }
         }
 
-        if (unknownCount == scannedFcmApps.size() && !canManageAutostartWithShizuku()) {
+        if (unknownCount == scannedFcmApps.size() && stoppedCount == 0 && !canManageAutostartWithShizuku()) {
             fcmAppsContainer.setVisibility(View.GONE);
             fcmAppsStatusText.setText(getString(
                     R.string.fcm_autostart_status_unavailable, scannedFcmApps.size()));
@@ -542,7 +588,9 @@ public class MainActivity extends Activity {
                 scannedFcmApps.size(), enabledCount, attentionCount, unknownCount));
 
         for (int i = 0; i < scannedFcmApps.size(); i++) {
-            addFcmAppRow(scannedFcmApps.get(i), statuses[i]);
+            boolean isStopped = stoppedStates != null && i < stoppedStates.length
+                    ? stoppedStates[i] : scannedFcmApps.get(i).stopped;
+            addFcmAppRow(scannedFcmApps.get(i), statuses[i], isStopped);
         }
     }
 
@@ -560,7 +608,7 @@ public class MainActivity extends Activity {
     }
 
     private void addFcmAppRow(
-            FcmAppScanner.AppEntry app, AutostartStatusReader.Status autostartStatus) {
+            FcmAppScanner.AppEntry app, AutostartStatusReader.Status autostartStatus, boolean isStopped) {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -589,7 +637,46 @@ public class MainActivity extends Activity {
 
         labels.addView(label);
         labels.addView(packageName);
+        if (isStopped) {
+            TextView stoppedNote = new TextView(this);
+            stoppedNote.setText(canManageAutostartWithShizuku()
+                    ? R.string.fcm_app_stopped_shizuku_hint : R.string.fcm_app_stopped_hint);
+            stoppedNote.setTextColor(getResources().getColor(R.color.red));
+            stoppedNote.setTextSize(10.5f);
+            stoppedNote.setPadding(0, dp(2), dp(8), 0);
+            labels.addView(stoppedNote);
+        }
         row.addView(labels, labelsParams);
+
+        LinearLayout actions = new LinearLayout(this);
+        actions.setOrientation(LinearLayout.VERTICAL);
+        actions.setGravity(Gravity.END);
+
+        if (isStopped) {
+            TextView stoppedBadge = new TextView(this);
+            stoppedBadge.setText(canManageAutostartWithShizuku()
+                    ? R.string.fcm_app_unstop_action : R.string.fcm_app_stopped_badge);
+            stoppedBadge.setTextColor(getResources().getColor(R.color.badge_text_red));
+            stoppedBadge.setTextSize(11f);
+            stoppedBadge.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+            stoppedBadge.setGravity(Gravity.CENTER);
+            stoppedBadge.setMinWidth(dp(72));
+            stoppedBadge.setPadding(dp(10), dp(5), dp(10), dp(5));
+            GradientDrawable stoppedBg = new GradientDrawable();
+            stoppedBg.setColor(getResources().getColor(R.color.status_value_red_bg));
+            stoppedBg.setCornerRadius(dp(12));
+            stoppedBadge.setBackground(stoppedBg);
+            stoppedBadge.setClickable(true);
+            stoppedBadge.setFocusable(true);
+            stoppedBadge.setContentDescription(getString(canManageAutostartWithShizuku()
+                    ? R.string.fcm_app_unstop_action : R.string.shizuku_open_app_settings));
+            stoppedBadge.setOnClickListener(v -> unstopAppWithShizuku(app));
+            LinearLayout.LayoutParams stoppedParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            stoppedParams.bottomMargin = dp(4);
+            actions.addView(stoppedBadge, stoppedParams);
+        }
 
         TextView badge = new TextView(this);
         badge.setText(autostartStatusText(autostartStatus));
@@ -607,7 +694,11 @@ public class MainActivity extends Activity {
                 ? (enable ? R.string.shizuku_enable_autostart : R.string.shizuku_disable_autostart)
                 : R.string.shizuku_open_app_settings));
         badge.setOnClickListener(v -> setAutostartWithShizuku(app, enable));
-        row.addView(badge, new LinearLayout.LayoutParams(
+        actions.addView(badge, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT));
+
+        row.addView(actions, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
 
@@ -689,11 +780,13 @@ public class MainActivity extends Activity {
 
     private void updateShizukuAccessUi() {
         if (shizukuAccessBtn == null || shizukuAccessText == null) return;
+        boolean adbLimited = false;
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
             shizukuAccessBtn.setEnabled(false);
             shizukuAccessBtn.setText(R.string.shizuku_unavailable);
             shizukuAccessText.setText(R.string.shizuku_not_supported);
         } else if (ShizukuAutostartManager.hasPermission()) {
+            adbLimited = ShizukuAutostartManager.isAdbPermissionLimited();
             shizukuAccessBtn.setEnabled(true);
             shizukuAccessBtn.setText(R.string.shizuku_connected);
             shizukuAccessText.setText(R.string.shizuku_connected_summary);
@@ -706,6 +799,32 @@ public class MainActivity extends Activity {
             shizukuAccessBtn.setText(R.string.shizuku_unavailable);
             shizukuAccessText.setText(R.string.shizuku_not_running);
         }
+        if (adbSecurityWarningPanel != null) {
+            adbSecurityWarningPanel.setVisibility(adbLimited ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void unstopAppWithShizuku(FcmAppScanner.AppEntry app) {
+        if (!canManageAutostartWithShizuku()) {
+            if (!HyperOsSettings.openAppDetails(this, app.packageName)) {
+                toast(getString(R.string.app_settings_unavailable));
+            }
+            return;
+        }
+        if (ShizukuAutostartManager.isAdbPermissionLimited()) {
+            toast(getString(R.string.adb_permission_limited_toast));
+            openDeveloperOptions();
+            return;
+        }
+        shizukuAutostartManager.unstopPackage(app.packageName, (success, detail) -> {
+            if (!success) {
+                toast(getString(R.string.fcm_app_unstop_failed, detail));
+                return;
+            }
+            boolean stillStopped = FcmAppScanner.isPackageStopped(this, app.packageName);
+            toast(getString(stillStopped ? R.string.shizuku_change_unverified : R.string.fcm_app_unstop_done));
+            recheckFcmAutostartStatuses();
+        });
     }
 
     private void setAutostartWithShizuku(FcmAppScanner.AppEntry app, boolean enabled) {
@@ -713,6 +832,11 @@ public class MainActivity extends Activity {
             if (!HyperOsSettings.openAppDetails(this, app.packageName)) {
                 toast(getString(R.string.app_settings_unavailable));
             }
+            return;
+        }
+        if (ShizukuAutostartManager.isAdbPermissionLimited()) {
+            toast(getString(R.string.adb_permission_limited_toast));
+            openDeveloperOptions();
             return;
         }
         shizukuAutostartManager.setAutostart(app.packageName, enabled, (success, detail) -> {
@@ -770,6 +894,12 @@ public class MainActivity extends Activity {
         }
         if (shizukuAutostartManager == null) {
             toast(getString(R.string.aurogon_shizuku_unavailable));
+            return;
+        }
+        if (ShizukuAutostartManager.isAdbPermissionLimited()) {
+            toast(getString(R.string.adb_permission_limited_toast));
+            updateShizukuAccessUi();
+            openDeveloperOptions();
             return;
         }
         shizukuAutostartManager.grantSecureSettings(getPackageName(), (success, detail) -> {

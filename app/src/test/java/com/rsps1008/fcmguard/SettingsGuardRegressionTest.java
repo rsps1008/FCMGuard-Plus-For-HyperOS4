@@ -58,4 +58,11 @@ public class SettingsGuardRegressionTest {
             system.verify(()->Settings.System.putString(any(),anyString(),anyString()),never());
         }
     }
+    @Test public void fcmReconnectKickDispatchesThawHeartbeatsAndGcmReconnect() {
+        java.util.List<String> sent = new java.util.ArrayList<>();
+        assertTrue(FcmReconnect.kick((action, pkg, thaw) -> sent.add(action + "@" + pkg + ":" + thaw)));
+        assertEquals(6, sent.size());
+        assertEquals(FcmReconnect.ACTION_MIPUSH_REFRESH_ALLOWLIST + "@android:true", sent.get(0));
+        assertEquals(FcmReconnect.ACTION_GCM_RECONNECT + "@com.google.android.gms:false", sent.get(5));
+    }
 }

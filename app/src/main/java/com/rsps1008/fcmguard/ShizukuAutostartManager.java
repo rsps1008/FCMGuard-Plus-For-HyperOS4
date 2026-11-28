@@ -14,6 +14,8 @@ import rikka.shizuku.Shizuku;
 /** Main-process adapter for the optional Shizuku Autostart writer. */
 public final class ShizukuAutostartManager {
     public static final int REQUEST_CODE = 42601;
+    private static final String PERMISSION_GRANT_RUNTIME =
+            "android.permission.GRANT_RUNTIME_PERMISSIONS";
 
     public interface Callback {
         void onComplete(boolean success, String detail);
@@ -41,10 +43,25 @@ public final class ShizukuAutostartManager {
 
     public ShizukuAutostartManager(Context context) {
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuAutostartService.class))
-                .tag("fcmguard-autostart-v2")
-                .version(2)
+                .tag("fcmguard-autostart-v3")
+                .version(3)
                 .daemon(false)
                 .processNameSuffix("fcmguard-autostart");
+    }
+
+    /**
+     * True when Shizuku is authorized for this app, runs as ADB shell (not root),
+     * and lacks GRANT_RUNTIME_PERMISSIONS — Xiaomi's "USB debugging (Security settings)" is off.
+     */
+    public static boolean isAdbPermissionLimited() {
+        try {
+            if (!hasPermission()) return false;
+            if (Shizuku.getUid() == 0) return false;
+            return Shizuku.checkRemotePermission(PERMISSION_GRANT_RUNTIME)
+                    != PackageManager.PERMISSION_GRANTED;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     public static boolean isBinderReady() {
@@ -109,6 +126,15 @@ public final class ShizukuAutostartManager {
         bindIfNeeded();
     }
 
+    public void unstopPackage(String packageName, Callback callback) {
+        if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
+        if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
+        pendingPackage = packageName;
+        pendingCallback = callback;
+        pendingOperation = 3;
+        bindIfNeeded();
+    }
+
     private void bindIfNeeded() {
         if (service != null) {
             runPending();
@@ -132,6 +158,7 @@ public final class ShizukuAutostartManager {
                 String result;
                 if (operation == 1) result = active.setAutostart(packageName, enabled);
                 else if (operation == 2) result = active.grantSecureSettings(packageName);
+                else if (operation == 3) result = active.unstopPackage(packageName);
                 else result = active.grantSecureSettings(packageName);
                 boolean success = "OK".equals(result);
                 completePending(success, result);

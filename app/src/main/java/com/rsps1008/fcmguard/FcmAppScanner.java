@@ -30,11 +30,17 @@ public final class FcmAppScanner {
         public final String packageName;
         public final String label;
         public final int uid;
+        public final boolean stopped;
 
         AppEntry(String packageName, String label, int uid) {
+            this(packageName, label, uid, false);
+        }
+
+        AppEntry(String packageName, String label, int uid, boolean stopped) {
             this.packageName = packageName;
             this.label = label;
             this.uid = uid;
+            this.stopped = stopped;
         }
     }
 
@@ -103,7 +109,7 @@ public final class FcmAppScanner {
                 CharSequence labelCs = pm.getApplicationLabel(appInfo);
                 String label = labelCs == null ? packageName : labelCs.toString().trim();
                 if (label.isEmpty()) label = packageName;
-                apps.add(new AppEntry(packageName, label, appInfo.uid));
+                apps.add(new AppEntry(packageName, label, appInfo.uid, isStoppedApp(appInfo.flags)));
             } catch (Throwable ignored) {}
         }
 
@@ -121,6 +127,20 @@ public final class FcmAppScanner {
         public final List<AppEntry> apps = new ArrayList<>();
         public boolean complete = true;
         public String error = "";
+    }
+
+    /** True when Android marks the package stopped (force-stopped or never launched). */
+    public static boolean isStoppedApp(int applicationFlags) {
+        return (applicationFlags & ApplicationInfo.FLAG_STOPPED) != 0;
+    }
+
+    public static boolean isPackageStopped(Context context, String packageName) {
+        try {
+            ApplicationInfo appInfo = context.getPackageManager().getApplicationInfo(packageName, 0);
+            return isStoppedApp(appInfo.flags);
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     private static String describe(Throwable error) {

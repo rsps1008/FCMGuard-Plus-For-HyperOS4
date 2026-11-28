@@ -51,9 +51,11 @@ public final class AurogonConfig {
                 if (!token.equals(MANAGER + "/" + MARKER_ACTION) && !preserved.contains(token)) preserved.add(token);
             }
         }
-        if (requested.isEmpty()) {
-            if (!preserved.isEmpty()) retained.add("broadcastctrl:true#" + MANAGER + "/" + MARKER_ACTION
-                    + "#" + String.join("#", preserved));
+        if (requested.isEmpty() || !isBroadcastControlEnabled(retained)) {
+            if (!preserved.isEmpty() && isBroadcastControlEnabled(retained)) {
+                retained.add("broadcastctrl:true#" + MANAGER + "/" + MARKER_ACTION
+                        + "#" + String.join("#", preserved));
+            }
             return String.join(";", retained);
         }
         List<String> tokens = new ArrayList<>();
@@ -67,6 +69,23 @@ public final class AurogonConfig {
         String updatedManaged = "broadcastctrl:true#" + String.join("#", tokens);
         retained.add(updatedManaged);
         return String.join(";", retained);
+    }
+
+    /**
+     * Xiaomi's broadcastctrl:false flag already thaws every frozen broadcast target.
+     * Respect the last unmanaged broadcastctrl section header so we never re-enable throttling.
+     */
+    static boolean isBroadcastControlEnabled(List<String> sections) {
+        boolean enabled = true;
+        for (String section : sections) {
+            String[] tokens = section.split("#", -1);
+            if (tokens.length == 0) continue;
+            String header = tokens[0].trim();
+            if (!header.startsWith(PREFIX)) continue;
+            if (header.contains("false")) enabled = false;
+            else if (header.contains("true")) enabled = true;
+        }
+        return enabled;
     }
 
     public static boolean hasFcmRule(String raw, String packageName) {

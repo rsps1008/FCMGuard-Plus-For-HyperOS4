@@ -38,6 +38,16 @@
     <string name="shizuku_change_verified">自启动已变更并验证</string>
     <string name="shizuku_change_unverified">命令已完成，但 HyperOS 未提供可读结果。请在 HyperOS 设置中确认。</string>
     <string name="shizuku_change_failed">无法变更自启动：%1$s</string>
+    <string name="adb_permission_limited_title">ADB 权限受限</string>
+    <string name="adb_permission_limited_summary">Shizuku 缺少小米完整 ADB 安全权限。请前往开发者选项开启“USB 调试（安全设置）”，否则无法通过 Shizuku 授权或修改自启动／解除停止状态。</string>
+    <string name="adb_permission_limited_toast">请先在开发者选项开启“USB 调试（安全设置）”</string>
+    <string name="open_developer_options">打开开发者选项</string>
+    <string name="fcm_app_stopped_badge">已停止</string>
+    <string name="fcm_app_unstop_action">已停止 · 解除</string>
+    <string name="fcm_app_stopped_hint">处于强行停止状态 — 手动打开前 FCM 无法唤醒此应用</string>
+    <string name="fcm_app_stopped_shizuku_hint">处于强行停止状态 — 点击“已停止 · 解除”可在不启动进程下清除停止标记</string>
+    <string name="fcm_app_unstop_done">已解除强行停止状态</string>
+    <string name="fcm_app_unstop_failed">无法解除停止状态：%1$s</string>
     <string name="fcm_detection_note">自启动状态仅做只读、尽力而为的检测。“未知”表示 HyperOS 阻止或未公开对应的厂商 AppOps 查询；FCM Guard 不会把未知误判为未开启。</string>
 
     <string name="appearance_title">外观</string>

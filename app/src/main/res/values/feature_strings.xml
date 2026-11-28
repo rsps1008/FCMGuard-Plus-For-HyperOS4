@@ -38,6 +38,16 @@
     <string name="shizuku_change_verified">Autostart was changed and verified</string>
     <string name="shizuku_change_unverified">Command completed, but HyperOS did not expose a readable result. Check it in HyperOS settings.</string>
     <string name="shizuku_change_failed">Autostart was not changed: %1$s</string>
+    <string name="adb_permission_limited_title">ADB permissions are limited</string>
+    <string name="adb_permission_limited_summary">Shizuku is running without Xiaomi’s full ADB security permissions. Enable “USB debugging (Security settings)” in Developer options so Shizuku can grant permissions and modify AppOps.</string>
+    <string name="adb_permission_limited_toast">Enable “USB debugging (Security settings)” in Developer options first</string>
+    <string name="open_developer_options">Open Developer options</string>
+    <string name="fcm_app_stopped_badge">Stopped</string>
+    <string name="fcm_app_unstop_action">Stopped · Unstop</string>
+    <string name="fcm_app_stopped_hint">Force-stopped — FCM cannot wake this app until opened</string>
+    <string name="fcm_app_stopped_shizuku_hint">Force-stopped — tap “Stopped · Unstop” to clear without launching</string>
+    <string name="fcm_app_unstop_done">Cleared stopped state</string>
+    <string name="fcm_app_unstop_failed">Could not clear stopped state: %1$s</string>
     <string name="fcm_detection_note">Autostart status is read-only and best-effort. Unknown means HyperOS blocked or did not expose the vendor AppOps query; FCM Guard never treats Unknown as Disabled.</string>
 
     <string name="appearance_title">Appearance</string>

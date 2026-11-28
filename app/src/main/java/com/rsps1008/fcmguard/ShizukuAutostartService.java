@@ -14,7 +14,7 @@ public final class ShizukuAutostartService extends IShizukuAutostartService.Stub
     private static final int OP_MIUI_AUTOSTART_SWITCH = 10053;
 
     @Override public String setAutostart(String packageName, boolean enabled) throws RemoteException {
-        if (packageName == null || !packageName.matches("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+")) {
+        if (!isValidPackageName(packageName)) {
             return "INVALID_PACKAGE";
         }
 
@@ -23,15 +23,36 @@ public final class ShizukuAutostartService extends IShizukuAutostartService.Stub
         if (!"OK".equals(primary)) return primary;
 
         String secondary = runAppOps(packageName, OP_MIUI_AUTOSTART_SWITCH, mode);
-        if (!"OK".equals(secondary)) return secondary;
+        if (!"OK".equals(secondary) && !isMissingAutostartSwitchOp(secondary)) return secondary;
+        runCommand("cmd", "appops", "write-settings");
         return "OK";
     }
 
     @Override public String grantSecureSettings(String packageName) throws RemoteException {
-        if (packageName == null || !packageName.matches("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+"))
+        if (!isValidPackageName(packageName))
             return "INVALID_PACKAGE";
         String result = runCommand("pm", "grant", packageName, "android.permission.WRITE_SECURE_SETTINGS");
         return result.startsWith("OK\n") ? "OK" : "GRANT_" + result;
+    }
+
+    @Override public String unstopPackage(String packageName) throws RemoteException {
+        if (!isValidPackageName(packageName))
+            return "INVALID_PACKAGE";
+        String result = runCommand("cmd", "package", "unstop", "--user", "0", packageName);
+        if (!result.startsWith("OK\n")) {
+            result = runCommand("pm", "unstop", "--user", "0", packageName);
+        }
+        return result.startsWith("OK\n") ? "OK" : "UNSTOP_" + result;
+    }
+
+    static boolean isMissingAutostartSwitchOp(String result) {
+        if (result == null) return false;
+        String lower = result.toLowerCase(java.util.Locale.ROOT);
+        return lower.contains("10053") && (lower.contains("bad operation") || lower.contains("unknown operation"));
+    }
+
+    private static boolean isValidPackageName(String packageName) {
+        return packageName != null && packageName.matches("[A-Za-z0-9_]+(?:\\.[A-Za-z0-9_]+)+");
     }
 
     private String runAppOps(String packageName, int op, String mode) {

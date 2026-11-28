@@ -22,15 +22,15 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 ## 功能
 
-- **Google Play 服務免限制保護**：檢查 `Settings.System.MILLET_NO_RESTRICT_APP`，確保 `com.google.android.gms` 在清單中並保留其他項目；另可將 Google 定位記錄加入小米省電白名單，關閉選項不會移除既有項目。
+- **Google Play 服務免限制保護**：檢查 `Settings.System.MILLET_NO_RESTRICT_APP`，確保 `com.google.android.gms` 在清單中並保留其他項目；實際修復或手動喚醒時會一併送出小米解凍輔助廣播與 `GCM_RECONNECT` 重連請求。另可將 Google 定位記錄加入小米省電白名單，關閉選項不會移除既有項目。
 - **自動保護**：監聽目標設定的變更；同時提供 30 分鐘的進程內檢查，服務停止或手機重開後能否恢復仍取決於 Android／HyperOS 排程與使用者設定。
-- **Aurogon FCM 防護**：選擇性管理 `Settings.Global.aurogon_enable` 中的 FCM 廣播規則，掃描符合條件的 FCM App，並保留非本功能管理的既有規則。需另外取得 `WRITE_SECURE_SETTINGS`；自動授權設定會在 App 內清楚引導。
+- **Aurogon FCM 防護**：選擇性管理 `Settings.Global.aurogon_enable` 中的 FCM 廣播規則，掃描符合條件的 FCM App，保留非本功能管理的既有規則，並在系統已設定 `broadcastctrl:false`（全域停用廣播限制）時不覆寫該旗標。需另外取得 `WRITE_SECURE_SETTINGS`；自動授權設定會在 App 內清楚引導。
 - **Aurogon 鬧鐘防護**：管理 `Settings.System.cloud_aurogon_alarm_allow_list`。同步時納入 GMS、符合條件的 FCM App，並保留 ROM 內建的三個套件與其他既有項目；可還原為只含內建項目的預設清單。
 - 手動同步 Aurogon 規則或鬧鐘清單時，程式不會主動將頁面捲回先前位置。
 - 儲存、修復與喚醒結果會以提示訊息顯示，不再增減上方狀態卡的內容行數。
 - **HyperOS 4 夜間防護（實驗性）**：管理 `com.miui.game.allowlist` 中與 GMS 有關的項目，降低特定中國版 HyperOS 4 夜間凍結路徑影響的機會。此設定可能全天有效，且會增加背景活動；停用時會依記錄的項目所有權清理。
-- **FCM App 助手**：依 FCM/GCM manifest 接收元件尋找可能使用 FCM 的 App，並在 ROM 允許時唯讀顯示 Xiaomi 自啟動狀態。無法確認時會顯示未知，不會猜測。
-- **可選自啟動控制**：使用者明確授權後，可透過 Shizuku 修改個別 App 的 Xiaomi 自啟動項目；一般掃描仍為唯讀。
+- **FCM App 助手**：依 FCM/GCM manifest 接收元件尋找可能使用 FCM 的 App，唯讀標示處於 `FLAG_STOPPED`（強制停止，FCM 無法喚醒）的應用，並在 ROM 允許時唯讀顯示 Xiaomi 自啟動狀態。無法確認時會顯示未知，不會猜測。
+- **可選 Shizuku 控制與權限檢查**：使用者明確授權後，可透過 Shizuku 修改個別 App 的 Xiaomi 自啟動項目（相容缺少 `10053` 的 ROM 並寫入設定持久化）或單鍵解除 `FLAG_STOPPED` 狀態；若偵測到未開啟小米「USB 偵錯（安全設定）」，會顯示提示並提供前往開發人員選項的捷徑。一般掃描仍為唯讀。
 - **輕量監控**：設定變更監聽採防抖處理；週期檢查在 App 進程內執行，不使用重複精確鬧鐘或 WakeLock。
 
 ## 開始使用

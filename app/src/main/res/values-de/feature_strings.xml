@@ -25,6 +25,16 @@
     <string name="shizuku_grant_access">Shizuku-Steuerung aktivieren</string><string name="shizuku_connected">Shizuku-Steuerung aktiviert</string><string name="shizuku_unavailable">Shizuku nicht verfügbar</string>
     <string name="shizuku_access_summary">Option für Fortgeschrittene: Erlaube Shizuku, die zwei HyperOS-Autostart-AppOps einer ausgewählten FCM-App zu ändern. USB-Debugging wird nicht aktiviert.</string><string name="shizuku_connected_summary">Shizuku ist autorisiert. Tippe auf den Autostart-Status einer gescannten App, um ihn zu ändern.</string><string name="shizuku_not_running">Starte zuerst Shizuku und kehre dann zum Erteilen des Zugriffs zurück. Ohne Root muss der Nutzer es nach jedem Neustart selbst über ADB oder Wireless-Debugging starten.</string><string name="shizuku_not_supported">Die Shizuku-Steuerung erfordert Android 6.0 oder neuer.</string>
     <string name="shizuku_access_granted">Shizuku-Zugriff gewährt</string><string name="shizuku_access_denied">Shizuku-Zugriff nicht gewährt</string><string name="shizuku_manage">Verwalten</string><string name="shizuku_enable_autostart">Autostart aktivieren</string><string name="shizuku_disable_autostart">Autostart deaktivieren</string><string name="shizuku_open_app_settings">App-Einstellungen öffnen</string><string name="shizuku_change_verified">Autostart geändert und bestätigt</string><string name="shizuku_change_unverified">Befehl abgeschlossen, aber HyperOS hat kein lesbares Ergebnis bereitgestellt. Prüfe die HyperOS-Einstellungen.</string><string name="shizuku_change_failed">Autostart wurde nicht geändert: %1$s</string>
+    <string name="adb_permission_limited_title">ADB-Berechtigungen eingeschränkt</string>
+    <string name="adb_permission_limited_summary">Shizuku fehlen Xiaomis vollständige ADB-Sicherheitsberechtigungen. Aktiviere „USB-Debugging (Sicherheitseinstellungen)“ in den Entwickleroptionen.</string>
+    <string name="adb_permission_limited_toast">Aktiviere zuerst „USB-Debugging (Sicherheitseinstellungen)“ in den Entwickleroptionen</string>
+    <string name="open_developer_options">Entwickleroptionen öffnen</string>
+    <string name="fcm_app_stopped_badge">Gestoppt</string>
+    <string name="fcm_app_unstop_action">Gestoppt · Aufheben</string>
+    <string name="fcm_app_stopped_hint">Erzwungen gestoppt — FCM kann diese App bis zum Öffnen nicht wecken</string>
+    <string name="fcm_app_stopped_shizuku_hint">Erzwungen gestoppt — tippe auf „Gestoppt · Aufheben“, um den Status ohne Start zu löschen</string>
+    <string name="fcm_app_unstop_done">Gestoppt-Status aufgehoben</string>
+    <string name="fcm_app_unstop_failed">Gestoppt-Status konnte nicht aufgehoben werden: %1$s</string>
     <string name="fcm_detection_note">Der Autostart-Status wird nur lesend und nach bestem Bemühen geprüft. „Unbekannt“ bedeutet, dass HyperOS die herstellerspezifische AppOps-Abfrage blockiert oder nicht bereitstellt; FCM Guard wertet dies nie als deaktiviert.</string>
     <string name="appearance_title">Darstellung</string>
     <string name="appearance_summary">Standardmäßig wird dem System gefolgt. Es ändert nur das UI-Design und fügt keine Hintergrundarbeit hinzu.</string>
