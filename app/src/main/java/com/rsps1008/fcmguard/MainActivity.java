@@ -93,8 +93,9 @@ public class MainActivity extends Activity {
 
     private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
             (requestCode, grantResult) -> {
-                if (requestCode == TimelineRecoveryUi.REQUEST_CODE) {
-                    if (timelineUi != null) timelineUi.onPermissionResult(grantResult);
+                if (requestCode == TimelineRecoveryUi.REQUEST_CODE
+                        || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE) {
+                    if (timelineUi != null) timelineUi.onPermissionResult(requestCode, grantResult);
                     updateShizukuAccessUi();
                     if (grantResult == PackageManager.PERMISSION_GRANTED) {
                         if (fcmListExpanded) renderFcmAppStatuses();

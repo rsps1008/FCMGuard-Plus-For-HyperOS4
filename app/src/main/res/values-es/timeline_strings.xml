@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">Proceso completado. Revisa la cronología en Google Maps.</string>
     <string name="timeline_recovery_failed">El proceso no se completó. La densidad de pantalla se restauró o se mantuvo.</string>
     <string name="timeline_recovery_restore_failed">No se pudo confirmar que se restauró la densidad. Revisa los ajustes de pantalla.</string>
+    <string name="timeline_recovery_run_now">Ejecutar ahora</string>
+    <string name="timeline_recovery_last_run">Última ejecución: %1$s · %2$s</string>
+    <string name="timeline_recovery_no_run">Aún no hay ejecuciones registradas</string>
+    <string name="timeline_recovery_log">Ver registro de errores</string>
+    <string name="timeline_recovery_no_log">No se guardó un registro de diagnóstico para esta ejecución.</string>
 </resources>

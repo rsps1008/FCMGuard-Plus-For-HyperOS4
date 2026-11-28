@@ -1,5 +1,8 @@
 package com.rsps1008.fcmguard;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.FutureTask;
 import java.util.concurrent.TimeUnit;
 
@@ -14,11 +17,20 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
     static final long BINDER_TIMEOUT_MS = (PROCESS_TIMEOUT_SECONDS + 15) * 1000L;
 
     private static final String RECOVER = """
+            exec 3>&1
+            exec >/dev/null 2>&1
+            log() { printf '%s\n' "$*" >&3; }
             command -v timeout >/dev/null || exit 1
-            step() { timeout -k 2 10 "$@"; }
-            [ "$(step am get-current-user)" = 0 ] || exit 1
+            step() {
+                log "> $*"
+                timeout -k 2 10 "$@"
+                code=$?
+                log "Exit: $code"
+                return "$code"
+            }
+            [ "$(step am get-current-user)" = 0 ] || { log "Primary Android user required"; exit 1; }
             for pkg in com.google.android.apps.maps com.google.android.gms com.google.android.googlequicksearchbox com.openai.chatgpt; do
-                step pm path --user 0 "$pkg" | grep -q '^package:' || exit 1
+                step pm path --user 0 "$pkg" | grep -q '^package:' || { log "Required package unavailable: $pkg"; exit 1; }
             done
             launcher=$(step cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN \
                 -c android.intent.category.LAUNCHER -p com.google.android.apps.maps) || exit 1
@@ -28,7 +40,7 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             done <<EOF
             $launcher
             EOF
-            case "$component" in ''|*[!a-zA-Z0-9_./$]*) exit 1;; esac
+            case "$component" in ''|*[!a-zA-Z0-9_./$]*) log "Maps launcher unavailable"; exit 1;; esac
 
             size=$(step wm size) || exit 1
             physical_size=
@@ -79,13 +91,15 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             assistant_switch_pending=0
             restore() {
                 result=$?
+                log "Cleanup (workflow exit: $result)"
                 trap - EXIT
                 trap '' HUP INT TERM
                 if [ "$gms_stopped" = 1 ]; then start_gms >/dev/null 2>&1; fi
                 if [ "$assistant_switch_pending" = 1 ]; then set_google_assistant >/dev/null 2>&1; fi
                 step wm density "${original:-reset}" >/dev/null 2>&1 ||
                     step wm density "${original:-reset}" >/dev/null 2>&1 || exit 2
-                read_density && [ "$override" = "$original" ] || exit 2
+                read_density && [ "$override" = "$original" ] || { log "Original display density could not be verified"; exit 2; }
+                log "Original display density verified"
                 exit "$result"
             }
             trap restore EXIT
@@ -98,39 +112,69 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             assistant_switch_pending=1
             step cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.openai.chatgpt || exit 1
             gms=$(start_gms 2>&1) || exit 1
-            printf '%s\n' "$gms" | grep -qiE 'error|exception|denial|not found|not allowed' && exit 1
+            printf '%s\n' "$gms" | grep -qiE 'error|exception|denial|not found|not allowed' &&
+                { log "Android reported a GMS launch error"; exit 1; }
             gms_stopped=0
             set_google_assistant || exit 1
             assistant_switch_pending=0
             maps=$(step am start --user 0 -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$component" 2>&1) || exit 1
-            printf '%s\n' "$maps" | grep -qiE 'error|exception|denial|not found|not allowed' && exit 1
+            printf '%s\n' "$maps" | grep -qiE 'error|exception|denial|not found|not allowed' &&
+                { log "Android reported a Maps launch error"; exit 1; }
+            log "Waiting 20 seconds"
             sleep 20 || exit 1
             exit 0
             """;
 
-    @Override public synchronized int recoverTimeline() {
+    @Override public synchronized String recoverTimeline() {
         Process process = null;
+        DiagnosticLog log = new DiagnosticLog();
         try {
             // Signal the script first so its EXIT trap has time to restore density.
             process = new ProcessBuilder("/system/bin/sh", "-c",
-                    "exec timeout -s TERM -k \"$1\" \"$2\" /system/bin/sh -c \"$3\" >/dev/null 2>&1",
+                    "exec timeout -s TERM -k \"$1\" \"$2\" /system/bin/sh -c \"$3\"",
                     "timeline", String.valueOf(RESTORE_GRACE_SECONDS),
-                    String.valueOf(EXECUTION_TIMEOUT_SECONDS), RECOVER).start();
+                    String.valueOf(EXECUTION_TIMEOUT_SECONDS), RECOVER).redirectErrorStream(true).start();
+            InputStream output = process.getInputStream();
+            FutureTask<Void> drain = new FutureTask<>(() -> {
+                try (InputStream stream = output) {
+                    byte[] buffer = new byte[1024];
+                    int count;
+                    while ((count = stream.read(buffer)) != -1) log.append(buffer, count);
+                }
+                return null;
+            });
+            Thread reader = new Thread(drain, "timeline-diagnostics");
+            reader.setDaemon(true);
+            reader.start();
             // Process.waitFor(timeout, unit) is unavailable on our oldest Android versions.
             FutureTask<Integer> exit = new FutureTask<>(process::waitFor);
             Thread waiter = new Thread(exit, "timeline-process");
             waiter.setDaemon(true);
             waiter.start();
             int result = exit.get(PROCESS_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-            if (result == COMPLETED || result == FAILED) return result;
-            return RESTORE_FAILED;
+            drain.get(2, TimeUnit.SECONDS);
+            int status = result == COMPLETED || result == FAILED ? result : RESTORE_FAILED;
+            return status + "\n" + log.text() + "\nProcess exit: " + result;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            return RESTORE_FAILED;
+            return RESTORE_FAILED + "\n" + log.text() + "\nExecution interrupted.";
         } catch (Exception e) {
-            return RESTORE_FAILED;
+            return RESTORE_FAILED + "\n" + log.text() + "\nExecution error: " + e.getClass().getSimpleName();
         } finally {
             if (process != null) process.destroy();
+        }
+    }
+
+    private static final class DiagnosticLog {
+        private static final int LIMIT = 8192;
+        private final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+
+        synchronized void append(byte[] buffer, int count) {
+            bytes.write(buffer, 0, Math.min(count, LIMIT - bytes.size()));
+        }
+
+        synchronized String text() {
+            return new String(bytes.toByteArray(), StandardCharsets.UTF_8);
         }
     }
 

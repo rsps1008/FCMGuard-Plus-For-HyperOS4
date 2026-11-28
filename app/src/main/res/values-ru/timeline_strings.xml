@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">Процедура завершена. Проверьте хронологию в Google Картах.</string>
     <string name="timeline_recovery_failed">Процедура не завершена. Исходная плотность экрана восстановлена или сохранена.</string>
     <string name="timeline_recovery_restore_failed">Не удалось подтвердить восстановление плотности. Проверьте настройки экрана.</string>
+    <string name="timeline_recovery_run_now">Запустить сейчас</string>
+    <string name="timeline_recovery_last_run">Последний запуск: %1$s · %2$s</string>
+    <string name="timeline_recovery_no_run">Запусков ещё не было</string>
+    <string name="timeline_recovery_log">Открыть журнал ошибки</string>
+    <string name="timeline_recovery_no_log">Для этого запуска журнал диагностики не сохранён.</string>
 </resources>

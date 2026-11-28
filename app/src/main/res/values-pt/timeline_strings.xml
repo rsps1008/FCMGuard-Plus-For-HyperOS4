@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">Procedimento concluído. Consulte a Linha cronológica no Google Maps.</string>
     <string name="timeline_recovery_failed">O procedimento não foi concluído. A densidade original foi restaurada ou mantida.</string>
     <string name="timeline_recovery_restore_failed">Não foi possível confirmar a reposição da densidade. Verifique as definições do ecrã.</string>
+    <string name="timeline_recovery_run_now">Executar agora</string>
+    <string name="timeline_recovery_last_run">Última execução: %1$s · %2$s</string>
+    <string name="timeline_recovery_no_run">Ainda não há execuções registadas</string>
+    <string name="timeline_recovery_log">Ver registo de falha</string>
+    <string name="timeline_recovery_no_log">Não foi guardado um registo de diagnóstico para esta execução.</string>
 </resources>

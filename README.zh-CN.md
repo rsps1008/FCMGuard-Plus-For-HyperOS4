@@ -41,6 +41,8 @@ FCM Guard+ 是独立的 Android App，重点是使用普通 App 可用的系统�
 
 WorkManager 会在 APK 的 Manifest 合并 `WAKE_LOCK` 权限，由库与 Android 管理排程。不使用精确闹钟。
 
+即使排程关闭，也能点击“立即运行”。手动运行不会重设排程。卡片会显示上次运行的时间和结果，失败时可以查看该次命令与退出码。日志仅保存在设备上。
+
 此功能需要安装 ChatGPT。运行时会暂时将最小宽度调为 640 dp、强制停止 Google 地图与 Google Play 服务，再将数字助理切换为 ChatGPT。启动 Google Play 服务后，切回 Google，再打开地图。等待 20 秒后恢复原始显示密度。如果中途失败或超时，程序会尝试切回 Google 并恢复密度。Google Play 服务重启期间推送可能短暂中断。如果已开启 FCM 自动保护，流程成功后会发送一次 FCM 唤醒请求。请在地图中确认时间轴。
 
 ### 安装与设置

@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">Vorgang abgeschlossen. Prüfe die Zeitachse in Google Maps.</string>
     <string name="timeline_recovery_failed">Vorgang fehlgeschlagen. Die ursprüngliche Anzeigedichte wurde wiederhergestellt oder blieb erhalten.</string>
     <string name="timeline_recovery_restore_failed">Die Wiederherstellung der Anzeigedichte konnte nicht bestätigt werden. Prüfe die Anzeigeeinstellungen.</string>
+    <string name="timeline_recovery_run_now">Jetzt ausführen</string>
+    <string name="timeline_recovery_last_run">Letzte Ausführung: %1$s · %2$s</string>
+    <string name="timeline_recovery_no_run">Noch keine Ausführung erfasst</string>
+    <string name="timeline_recovery_log">Fehlerprotokoll anzeigen</string>
+    <string name="timeline_recovery_no_log">Für diese Ausführung wurde kein Diagnoseprotokoll gespeichert.</string>
 </resources>

@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">復原程序已完成，請在 Google 地圖確認時間軸。</string>
     <string name="timeline_recovery_failed">復原程序未完成。顯示密度已還原或維持原設定。</string>
     <string name="timeline_recovery_restore_failed">無法確認顯示密度已還原，請檢查顯示設定。</string>
+    <string name="timeline_recovery_run_now">立即執行</string>
+    <string name="timeline_recovery_last_run">最後執行：%1$s %2$s</string>
+    <string name="timeline_recovery_no_run">尚無執行紀錄</string>
+    <string name="timeline_recovery_log">查看失敗紀錄</string>
+    <string name="timeline_recovery_no_log">這次執行沒有留下診斷紀錄。</string>
 </resources>

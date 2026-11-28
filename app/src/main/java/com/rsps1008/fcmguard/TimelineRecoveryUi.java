@@ -1,6 +1,7 @@
 package com.rsps1008.fcmguard;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.TimePickerDialog;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -12,15 +13,20 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.Calendar;
+import java.util.Date;
 
 final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
+    static final int MANUAL_REQUEST_CODE = 42603;
 
     private final Activity activity;
     private final SharedPreferences prefs;
     private final Switch toggle;
     private final Button time;
     private final TextView status;
+    private final TextView lastRun;
+    private final Button runNow;
+    private final Button log;
     private boolean rendering;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> render();
 
@@ -30,6 +36,11 @@ final class TimelineRecoveryUi {
         toggle = activity.findViewById(R.id.timelineRecoverySwitch);
         time = activity.findViewById(R.id.timelineRecoveryTime);
         status = activity.findViewById(R.id.timelineRecoveryStatus);
+        lastRun = activity.findViewById(R.id.timelineRecoveryLastRun);
+        runNow = activity.findViewById(R.id.timelineRecoveryRunNow);
+        log = activity.findViewById(R.id.timelineRecoveryLog);
+        runNow.setOnClickListener(view -> requestManualRun());
+        log.setOnClickListener(view -> showLog());
         toggle.setOnCheckedChangeListener((button, checked) -> {
             if (rendering) return;
             if (!checked) {
@@ -56,12 +67,39 @@ final class TimelineRecoveryUi {
         render();
     }
 
-    void onPermissionResult(int result) {
+    void onPermissionResult(int requestCode, int result) {
+        boolean manual = requestCode == MANUAL_REQUEST_CODE;
         if (result == PackageManager.PERMISSION_GRANTED && ShizukuAutostartManager.hasPermission()) {
-            setEnabled(true);
+            if (manual) TimelineRecovery.runManual(activity);
+            else setEnabled(true);
         } else {
+            if (manual) TimelineRecovery.recordManualPermissionFailure(activity);
             Toast.makeText(activity, R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void requestManualRun() {
+        if (TimelineRecovery.isRunning()) return;
+        ShizukuAutostartManager.RequestState state =
+                ShizukuAutostartManager.requestPermission(MANUAL_REQUEST_CODE);
+        if (state == ShizukuAutostartManager.RequestState.GRANTED) {
+            TimelineRecovery.runManual(activity);
+        } else if (state != ShizukuAutostartManager.RequestState.REQUESTED) {
+            TimelineRecovery.recordManualPermissionFailure(activity);
+            Toast.makeText(activity, R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void showLog() {
+        String details = prefs.getString(TimelineRecovery.LAST_LOG, "");
+        AlertDialog dialog = new AlertDialog.Builder(activity)
+                .setTitle(R.string.timeline_recovery_log)
+                .setMessage(details == null || details.isEmpty()
+                        ? activity.getString(R.string.timeline_recovery_no_log) : details)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
+        TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) message.setTextIsSelectable(true);
     }
 
     private void setEnabled(boolean enabled) {
@@ -92,14 +130,27 @@ final class TimelineRecoveryUi {
         time.setText(activity.getString(R.string.timeline_recovery_time,
                 DateFormat.getTimeFormat(activity).format(when.getTime())));
 
+        long startedAt = prefs.getLong(TimelineRecovery.LAST_RUN_AT, 0);
+        if (startedAt == 0) {
+            lastRun.setText(R.string.timeline_recovery_no_run);
+        } else {
+            Date date = new Date(startedAt);
+            lastRun.setText(activity.getString(R.string.timeline_recovery_last_run,
+                    DateFormat.getDateFormat(activity).format(date),
+                    DateFormat.getTimeFormat(activity).format(date)));
+        }
+
+        int result = prefs.getInt(TimelineRecovery.RESULT, TimelineRecovery.NO_RESULT);
+        boolean running = TimelineRecovery.isRunning();
+        runNow.setEnabled(!running);
         int message = 0;
-        switch (prefs.getInt(TimelineRecovery.RESULT, TimelineRecovery.NO_RESULT)) {
+        switch (result) {
             case TimelineRecovery.RUNNING:
-                message = TimelineRecovery.isRunning()
+                message = running
                         ? R.string.timeline_recovery_running : R.string.timeline_recovery_restore_failed;
                 break;
             case TimelineRecovery.UNAVAILABLE:
-                if (enabled) message = R.string.timeline_recovery_shizuku;
+                message = enabled ? R.string.timeline_recovery_shizuku : R.string.timeline_recovery_failed;
                 break;
             case ShizukuTimelineService.COMPLETED: message = R.string.timeline_recovery_done; break;
             case ShizukuTimelineService.FAILED: message = R.string.timeline_recovery_failed; break;
@@ -107,5 +158,10 @@ final class TimelineRecoveryUi {
         }
         status.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
         if (message != 0) status.setText(message);
+        boolean failed = result == ShizukuTimelineService.FAILED
+                || result == ShizukuTimelineService.RESTORE_FAILED
+                || result == TimelineRecovery.UNAVAILABLE
+                || (result == TimelineRecovery.RUNNING && !running);
+        log.setVisibility(failed && !running ? View.VISIBLE : View.GONE);
     }
 }

@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">処理が完了しました。Google マップでタイムラインを確認してください。</string>
     <string name="timeline_recovery_failed">処理が完了しませんでした。元の表示密度は復元されたか、変更されていません。</string>
     <string name="timeline_recovery_restore_failed">表示密度が復元されたことを確認できません。画面設定を確認してください。</string>
+    <string name="timeline_recovery_run_now">今すぐ実行</string>
+    <string name="timeline_recovery_last_run">前回の実行：%1$s %2$s</string>
+    <string name="timeline_recovery_no_run">実行履歴はまだありません</string>
+    <string name="timeline_recovery_log">失敗ログを表示</string>
+    <string name="timeline_recovery_no_log">この実行の診断ログは保存されていません。</string>
 </resources>

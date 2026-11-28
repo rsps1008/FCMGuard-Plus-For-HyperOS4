@@ -34,6 +34,14 @@
         android:textColor="@color/text_primary" />
 
     <TextView
+        android:id="@+id/timelineRecoveryLastRun"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
         android:id="@+id/timelineRecoveryStatus"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -41,4 +49,26 @@
         android:textColor="@color/text_secondary"
         android:textSize="12sp"
         android:visibility="gone" />
+
+    <Button
+        android:id="@+id/timelineRecoveryLog"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:background="@drawable/secondary_button_bg"
+        android:text="@string/timeline_recovery_log"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/timelineRecoveryRunNow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="48dp"
+        android:background="@drawable/secondary_button_bg"
+        android:text="@string/timeline_recovery_run_now"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
 </LinearLayout>

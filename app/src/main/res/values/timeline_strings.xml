@@ -8,4 +8,9 @@
     <string name="timeline_recovery_done">Recovery sequence finished. Check Timeline in Google Maps.</string>
     <string name="timeline_recovery_failed">Recovery did not finish. The original display density was restored or left intact.</string>
     <string name="timeline_recovery_restore_failed">Could not confirm that the original display density was restored. Check your display settings.</string>
+    <string name="timeline_recovery_run_now">Run now</string>
+    <string name="timeline_recovery_last_run">Last run: %1$s · %2$s</string>
+    <string name="timeline_recovery_no_run">No run recorded yet</string>
+    <string name="timeline_recovery_log">View failure log</string>
+    <string name="timeline_recovery_no_log">No diagnostic log was saved for this run.</string>
 </resources>
