@@ -17,8 +17,8 @@ android {
         // HyperOS accepts its private Settings.System key only on this legacy path.
         // Shizuku still requires minSdk 23; Gradle warns about the deliberate target/min gap.
         targetSdk 22
-        versionCode 34
-        versionName "2.0.0"
+        versionCode 201
+        versionName "2.0"
     }
 
     signingConfigs {
