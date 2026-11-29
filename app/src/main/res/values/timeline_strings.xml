@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">Recovery did not finish. The original display density was restored or left intact.</string>
     <string name="timeline_recovery_restore_failed">Could not confirm that the original display density was restored. Check your display settings.</string>
     <string name="timeline_recovery_run_now">Run now</string>
+    <string name="timeline_repair_assistant_run_now">Run repair assistant now</string>
+    <string name="timeline_assistant_repair_shizuku">Start Shizuku and grant access to run the assistant switch.</string>
+    <string name="timeline_assistant_repair_done">Switched to %1$s and back to Google assistant (Gemini).</string>
+    <string name="timeline_assistant_repair_failed">Assistant switch failed. Check Shizuku access and that both assistant apps are available.</string>
     <string name="timeline_recovery_last_run">Last run: %1$s · %2$s</string>
     <string name="timeline_recovery_no_run">No run recorded yet</string>
     <string name="timeline_recovery_log">View failure log</string>

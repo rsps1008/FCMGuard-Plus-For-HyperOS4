@@ -97,7 +97,8 @@ public class MainActivity extends Activity {
     private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
             (requestCode, grantResult) -> {
                 if (requestCode == TimelineRecoveryUi.REQUEST_CODE
-                        || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE) {
+                        || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE
+                        || requestCode == TimelineRecoveryUi.ASSISTANT_REPAIR_REQUEST_CODE) {
                     if (timelineUi != null) timelineUi.onPermissionResult(requestCode, grantResult);
                     updateShizukuAccessUi();
                     if (grantResult == PackageManager.PERMISSION_GRANTED) {
@@ -407,11 +408,7 @@ public class MainActivity extends Activity {
         permissionBtn.setOnClickListener(v -> openWriteSettings());
 
         findViewById(R.id.repairBtn).setOnClickListener(v -> {
-            SettingsGuard.saveConfig(this, keyEdit.getText().toString(), itemEdit.getText().toString());
-            SettingsGuard.Result result = SettingsGuard.repair(this);
-            if (result.changed) FcmReconnect.kick(this);
-            toast(result.message);
-            refreshStatus();
+            runRepairAssistant();
         });
 
         findViewById(R.id.wakeBtn).setOnClickListener(v -> {
@@ -431,6 +428,14 @@ public class MainActivity extends Activity {
         if (openDevOptionsBtn != null) {
             openDevOptionsBtn.setOnClickListener(v -> openDeveloperOptions());
         }
+    }
+
+    void runRepairAssistant() {
+        SettingsGuard.saveConfig(this, keyEdit.getText().toString(), itemEdit.getText().toString());
+        SettingsGuard.Result result = SettingsGuard.repair(this);
+        if (result.changed) FcmReconnect.kick(this);
+        toast(result.message);
+        refreshStatus();
     }
 
     private void openDeveloperOptions() {

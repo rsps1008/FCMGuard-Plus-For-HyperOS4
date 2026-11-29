@@ -77,7 +77,7 @@ final class TimelineRecovery {
         appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v3").version(6).daemon(false).processNameSuffix("timeline");
+                .tag("fcmguard-timeline-v3").version(7).daemon(false).processNameSuffix("timeline");
     }
 
     static SharedPreferences preferences(Context context) {
@@ -248,11 +248,15 @@ final class TimelineRecovery {
     }
 
     static Runnable runScheduled(Context context, long configuredAt, Completion completion) {
-        return get(context).startAttempt(false, configuredAt, completion);
+        return get(context).startAttempt(false, false, configuredAt, completion);
     }
 
     static void runManual(Context context) {
-        get(context).startAttempt(true, 0, result -> {});
+        get(context).startAttempt(true, false, 0, result -> {});
+    }
+
+    static void runAssistantRepair(Context context, Completion completion) {
+        get(context).startAttempt(true, true, 0, completion);
     }
 
     static void recordManualPermissionFailure(Context context) {
@@ -280,22 +284,22 @@ final class TimelineRecovery {
         return prefs.getLong(LAST_DAY, 0) == day ? 0 : day;
     }
 
-    private Runnable startAttempt(boolean manual, long configuredAt, Completion completion) {
+    private Runnable startAttempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
         if (!manual && eligibleDay(configuredAt) == 0) {
             completion.finish(NO_RESULT);
             return () -> {};
         }
         if (active != null || !ShizukuAutostartManager.hasPermission()) {
-            if (active == null) {
+            if (active == null && !assistantOnly) {
                 record(System.currentTimeMillis(), manual ? ShizukuTimelineService.FAILED : UNAVAILABLE,
                         "Shizuku is unavailable or permission was not granted.");
             }
             completion.finish(UNAVAILABLE);
             return () -> {};
         }
-        Attempt attempt = new Attempt(manual, configuredAt, completion);
+        Attempt attempt = new Attempt(manual, assistantOnly, configuredAt, completion);
         active = attempt;
-        if (manual) record(attempt.requestedAt, RUNNING, "");
+        if (manual && !assistantOnly) record(attempt.requestedAt, RUNNING, "");
         handler.postDelayed(attempt.timeout, BIND_TIMEOUT_MS);
         try {
             Shizuku.bindUserService(args, attempt);
@@ -316,11 +320,12 @@ final class TimelineRecovery {
         active = null;
         handler.removeCallbacks(attempt.timeout);
         handler.removeCallbacks(attempt.executionTimeout);
-        if (result != NO_RESULT) {
+        if (result != NO_RESULT && !attempt.assistantOnly) {
             record(attempt.requestedAt, attempt.manual && result == UNAVAILABLE
                     ? ShizukuTimelineService.FAILED : result, log);
         }
-        if (result == ShizukuTimelineService.COMPLETED && SettingsGuard.isProtectionEnabled(appContext)) {
+        if (!attempt.assistantOnly && result == ShizukuTimelineService.COMPLETED
+                && SettingsGuard.isProtectionEnabled(appContext)) {
             FcmReconnect.kick(appContext);
         }
         try {
@@ -331,6 +336,7 @@ final class TimelineRecovery {
 
     private final class Attempt implements ServiceConnection {
         private final boolean manual;
+        private final boolean assistantOnly;
         private final long configuredAt;
         private final Completion completion;
         private final long requestedAt = System.currentTimeMillis();
@@ -339,8 +345,9 @@ final class TimelineRecovery {
                 "The Shizuku service did not return before the execution deadline.");
         private boolean started;
 
-        Attempt(boolean manual, long configuredAt, Completion completion) {
+        Attempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
             this.manual = manual;
+            this.assistantOnly = assistantOnly;
             this.configuredAt = configuredAt;
             this.completion = completion;
         }
@@ -367,11 +374,12 @@ final class TimelineRecovery {
                 SharedPreferences.Editor record = prefs.edit().putLong(LAST_RUN_AT, requestedAt)
                         .putString(LAST_LOG, "").putInt(RESULT, RUNNING);
                 if (!manual) record.putLong(LAST_DAY, day);
-                if (record.commit()) {
+                if (assistantOnly || record.commit()) {
                     try {
-                        boolean switchAssistant = isAssistantSwitchEnabled(appContext);
                         String assistantPkg = assistantPackage(appContext);
-                        String reply = service.recoverTimeline(switchAssistant, assistantPkg);
+                        String reply = assistantOnly
+                                ? service.repairAssistant(assistantPkg)
+                                : service.recoverTimeline(isAssistantSwitchEnabled(appContext), assistantPkg);
                         int separator = reply.indexOf('\n');
                         int code = Integer.parseInt(reply.substring(0, separator));
                         if (code < ShizukuTimelineService.COMPLETED || code > ShizukuTimelineService.RESTORE_FAILED) {

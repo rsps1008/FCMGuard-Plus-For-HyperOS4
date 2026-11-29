@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">恢复流程未完成。显示密度已还原或保持原设置。</string>
     <string name="timeline_recovery_restore_failed">无法确认显示密度已还原，请检查显示设置。</string>
     <string name="timeline_recovery_run_now">立即运行</string>
+    <string name="timeline_repair_assistant_run_now">立即运行修复助手</string>
+    <string name="timeline_assistant_repair_shizuku">请启动 Shizuku 并授权，以执行助理切换。</string>
+    <string name="timeline_assistant_repair_done">已切换至 %1$s，再切回 Google 助理（Gemini）。</string>
+    <string name="timeline_assistant_repair_failed">助理切换失败，请确认 Shizuku 权限以及两个助理应用均可使用。</string>
     <string name="timeline_recovery_last_run">上次运行：%1$s %2$s</string>
     <string name="timeline_recovery_no_run">暂无运行记录</string>
     <string name="timeline_recovery_log">查看失败日志</string>

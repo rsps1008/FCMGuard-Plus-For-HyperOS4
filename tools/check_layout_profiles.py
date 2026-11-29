@@ -168,6 +168,7 @@ for control, tag in (("timelineRecoverySwitch", "Switch"), ("timelineRecoverySum
                      ("timelineRecoveryTime", "Button"), ("timelineAssistantSwitch", "Switch"),
                      ("timelineAssistantPicker", "Button"), ("timelineRecoveryStatus", "TextView"),
                      ("timelineRecoveryLastRun", "TextView"), ("timelineRecoveryRunNow", "Button"),
+                     ("timelineRepairAssistantRunNow", "Button"),
                      ("timelineRecoveryLog", "Button")):
     node = timeline_controls.get("@+id/" + control)
     assert node is not None and node.tag == tag, f"Missing Timeline recovery control: {control}"

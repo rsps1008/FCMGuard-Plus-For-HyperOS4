@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">Vorgang fehlgeschlagen. Die ursprüngliche Anzeigedichte wurde wiederhergestellt oder blieb erhalten.</string>
     <string name="timeline_recovery_restore_failed">Die Wiederherstellung der Anzeigedichte konnte nicht bestätigt werden. Prüfe die Anzeigeeinstellungen.</string>
     <string name="timeline_recovery_run_now">Jetzt ausführen</string>
+    <string name="timeline_repair_assistant_run_now">Reparaturassistent jetzt ausführen</string>
+    <string name="timeline_assistant_repair_shizuku">Starte Shizuku und erteile den Zugriff, um den Assistenten zu wechseln.</string>
+    <string name="timeline_assistant_repair_done">Zu %1$s und zurück zum Google-Assistenten (Gemini) gewechselt.</string>
+    <string name="timeline_assistant_repair_failed">Wechsel fehlgeschlagen. Prüfe den Shizuku-Zugriff und ob beide Assistenten verfügbar sind.</string>
     <string name="timeline_recovery_last_run">Letzte Ausführung: %1$s · %2$s</string>
     <string name="timeline_recovery_no_run">Noch keine Ausführung erfasst</string>
     <string name="timeline_recovery_log">Fehlerprotokoll anzeigen</string>

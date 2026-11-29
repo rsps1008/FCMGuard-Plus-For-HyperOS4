@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">절차가 완료되지 않았습니다. 원래 화면 밀도가 복원되었거나 유지되었습니다.</string>
     <string name="timeline_recovery_restore_failed">원래 화면 밀도가 복원되었는지 확인할 수 없습니다. 화면 설정을 확인하세요.</string>
     <string name="timeline_recovery_run_now">지금 실행</string>
+    <string name="timeline_repair_assistant_run_now">복구 도우미 지금 실행</string>
+    <string name="timeline_assistant_repair_shizuku">어시스턴트를 전환하려면 Shizuku를 시작하고 액세스를 허용하세요.</string>
+    <string name="timeline_assistant_repair_done">%1$s(으)로 전환한 뒤 Google 어시스턴트(Gemini)로 돌아왔습니다.</string>
+    <string name="timeline_assistant_repair_failed">전환에 실패했습니다. Shizuku 권한과 두 어시스턴트 앱의 사용 가능 여부를 확인하세요.</string>
     <string name="timeline_recovery_last_run">마지막 실행: %1$s %2$s</string>
     <string name="timeline_recovery_no_run">아직 실행 기록이 없습니다</string>
     <string name="timeline_recovery_log">실패 로그 보기</string>

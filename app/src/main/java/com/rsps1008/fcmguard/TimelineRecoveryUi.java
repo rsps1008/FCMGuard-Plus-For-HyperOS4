@@ -19,6 +19,7 @@ import java.util.List;
 final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
     static final int MANUAL_REQUEST_CODE = 42603;
+    static final int ASSISTANT_REPAIR_REQUEST_CODE = 42604;
 
     private final Activity activity;
     private final SharedPreferences prefs;
@@ -29,6 +30,7 @@ final class TimelineRecoveryUi {
     private final TextView status;
     private final TextView lastRun;
     private final Button runNow;
+    private final Button assistantRepairNow;
     private final Button log;
     private boolean rendering;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> render();
@@ -43,8 +45,10 @@ final class TimelineRecoveryUi {
         status = activity.findViewById(R.id.timelineRecoveryStatus);
         lastRun = activity.findViewById(R.id.timelineRecoveryLastRun);
         runNow = activity.findViewById(R.id.timelineRecoveryRunNow);
+        assistantRepairNow = activity.findViewById(R.id.timelineRepairAssistantRunNow);
         log = activity.findViewById(R.id.timelineRecoveryLog);
         runNow.setOnClickListener(view -> requestManualRun());
+        assistantRepairNow.setOnClickListener(view -> requestAssistantRepair());
         log.setOnClickListener(view -> showLog());
         assistantSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (rendering) return;
@@ -80,13 +84,41 @@ final class TimelineRecoveryUi {
 
     void onPermissionResult(int requestCode, int result) {
         boolean manual = requestCode == MANUAL_REQUEST_CODE;
+        boolean assistantRepair = requestCode == ASSISTANT_REPAIR_REQUEST_CODE;
         if (result == PackageManager.PERMISSION_GRANTED && ShizukuAutostartManager.hasPermission()) {
             if (manual) TimelineRecovery.runManual(activity);
+            else if (assistantRepair) runAssistantRepair();
             else setEnabled(true);
         } else {
             if (manual) TimelineRecovery.recordManualPermissionFailure(activity);
-            Toast.makeText(activity, R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
+            Toast.makeText(activity, assistantRepair ? R.string.timeline_assistant_repair_shizuku
+                    : R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
         }
+    }
+
+    private void requestAssistantRepair() {
+        if (TimelineRecovery.isRunning()) return;
+        ShizukuAutostartManager.RequestState state =
+                ShizukuAutostartManager.requestPermission(ASSISTANT_REPAIR_REQUEST_CODE);
+        if (state == ShizukuAutostartManager.RequestState.GRANTED) {
+            runAssistantRepair();
+        } else if (state != ShizukuAutostartManager.RequestState.REQUESTED) {
+            Toast.makeText(activity, R.string.timeline_assistant_repair_shizuku, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void runAssistantRepair() {
+        String packageName = TimelineRecovery.assistantPackage(activity);
+        String label = TimelineRecovery.resolveAssistantDisplayLabel(activity, packageName);
+        assistantRepairNow.setEnabled(false);
+        TimelineRecovery.runAssistantRepair(activity, result -> {
+            assistantRepairNow.setEnabled(true);
+            render();
+            Toast.makeText(activity, result == ShizukuTimelineService.COMPLETED
+                    ? activity.getString(R.string.timeline_assistant_repair_done, label)
+                    : activity.getString(R.string.timeline_assistant_repair_failed), Toast.LENGTH_LONG).show();
+        });
+        render();
     }
 
     private void requestManualRun() {
@@ -188,6 +220,7 @@ final class TimelineRecoveryUi {
         int result = prefs.getInt(TimelineRecovery.RESULT, TimelineRecovery.NO_RESULT);
         boolean running = TimelineRecovery.isRunning();
         runNow.setEnabled(!running);
+        assistantRepairNow.setEnabled(!running);
         int message = 0;
         switch (result) {
             case TimelineRecovery.RUNNING:

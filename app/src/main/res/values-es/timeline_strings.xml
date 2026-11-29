@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">El proceso no se completó. La densidad de pantalla se restauró o se mantuvo.</string>
     <string name="timeline_recovery_restore_failed">No se pudo confirmar que se restauró la densidad. Revisa los ajustes de pantalla.</string>
     <string name="timeline_recovery_run_now">Ejecutar ahora</string>
+    <string name="timeline_repair_assistant_run_now">Ejecutar el asistente de reparación ahora</string>
+    <string name="timeline_assistant_repair_shizuku">Inicia Shizuku y concede acceso para cambiar de asistente.</string>
+    <string name="timeline_assistant_repair_done">Se cambió a %1$s y se volvió al asistente de Google (Gemini).</string>
+    <string name="timeline_assistant_repair_failed">No se pudo cambiar de asistente. Comprueba el acceso de Shizuku y que ambas apps estén disponibles.</string>
     <string name="timeline_recovery_last_run">Última ejecución: %1$s · %2$s</string>
     <string name="timeline_recovery_no_run">Aún no hay ejecuciones registradas</string>
     <string name="timeline_recovery_log">Ver registro de errores</string>

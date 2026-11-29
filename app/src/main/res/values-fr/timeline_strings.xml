@@ -13,6 +13,10 @@
     <string name="timeline_recovery_failed">La procédure a échoué. La densité d’origine a été rétablie ou conservée.</string>
     <string name="timeline_recovery_restore_failed">Impossible de confirmer le rétablissement de la densité. Vérifiez les paramètres d’affichage.</string>
     <string name="timeline_recovery_run_now">Exécuter maintenant</string>
+    <string name="timeline_repair_assistant_run_now">Lancer l’assistant de réparation</string>
+    <string name="timeline_assistant_repair_shizuku">Démarrez Shizuku et accordez l’accès pour changer d’assistant.</string>
+    <string name="timeline_assistant_repair_done">Basculement vers %1$s puis retour à l’assistant Google (Gemini) effectué.</string>
+    <string name="timeline_assistant_repair_failed">Échec du changement. Vérifiez l’accès Shizuku et la disponibilité des deux assistants.</string>
     <string name="timeline_recovery_last_run">Dernière exécution : %1$s · %2$s</string>
     <string name="timeline_recovery_no_run">Aucune exécution enregistrée</string>
     <string name="timeline_recovery_log">Voir le journal d’erreur</string>

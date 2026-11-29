@@ -140,6 +140,42 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             exit 0
             """;
 
+    private static final String REPAIR_ASSISTANT = """
+            exec 3>&1
+            exec >/dev/null 2>&1
+            log() { printf '%s\\n' "$*" >&3; }
+            assistant_pkg=$1
+            case "$assistant_pkg" in ''|*[!a-zA-Z0-9_.]*) log "Invalid temporary assistant package"; exit 1;; esac
+            current_user=$(am get-current-user 2>/dev/null)
+            [ "$current_user" = 0 ] || { log "Primary Android user required"; exit 1; }
+            for pkg in "$assistant_pkg" com.google.android.googlequicksearchbox; do
+                pm path --user 0 "$pkg" 2>/dev/null | grep -q '^package:' || { log "Required assistant unavailable: $pkg"; exit 1; }
+            done
+            restore_google() {
+                cmd role add-role-holder --user 0 android.app.role.ASSISTANT com.google.android.googlequicksearchbox
+            }
+            switched=0
+            restore() {
+                result=$?
+                trap - EXIT
+                if [ "$switched" = 1 ]; then restore_google >/dev/null 2>&1; fi
+                exit "$result"
+            }
+            trap restore EXIT
+            log "Switching assistant to $assistant_pkg"
+            cmd role add-role-holder --user 0 android.app.role.ASSISTANT "$assistant_pkg" || exit 1
+            switched=1
+            temporary_holders=$(cmd role get-role-holders --user 0 android.app.role.ASSISTANT 2>/dev/null)
+            printf '%s\\n' "$temporary_holders" | grep -Fxq "$assistant_pkg" || { log "Temporary assistant switch could not be verified"; exit 1; }
+            log "Switching assistant back to Google"
+            restore_google || exit 1
+            google_holders=$(cmd role get-role-holders --user 0 android.app.role.ASSISTANT 2>/dev/null)
+            printf '%s\\n' "$google_holders" | grep -Fxq com.google.android.googlequicksearchbox || { log "Google assistant restore could not be verified"; exit 1; }
+            switched=0
+            log "Assistant switch completed"
+            exit 0
+            """;
+
     static boolean isValidAssistantPackage(String packageName) {
         return packageName != null
                 && !TimelineRecovery.GOOGLE_ASSISTANT_PACKAGE.equals(packageName)
@@ -187,6 +223,45 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             return RESTORE_FAILED + "\n" + log.text() + "\nExecution interrupted.";
         } catch (Exception e) {
             return RESTORE_FAILED + "\n" + log.text() + "\nExecution error: " + e.getClass().getSimpleName();
+        } finally {
+            if (process != null) process.destroy();
+        }
+    }
+
+    @Override public synchronized String repairAssistant(String assistantPackage) {
+        String resolvedAssistant = assistantPackage == null ? "" : assistantPackage.trim();
+        if (!isValidAssistantPackage(resolvedAssistant)) {
+            return FAILED + "\nInvalid temporary assistant package: " + resolvedAssistant;
+        }
+        Process process = null;
+        DiagnosticLog log = new DiagnosticLog();
+        try {
+            process = new ProcessBuilder("/system/bin/sh", "-c", REPAIR_ASSISTANT,
+                    "assistant-repair", resolvedAssistant).redirectErrorStream(true).start();
+            InputStream output = process.getInputStream();
+            FutureTask<Void> drain = new FutureTask<>(() -> {
+                try (InputStream stream = output) {
+                    byte[] buffer = new byte[1024];
+                    int count;
+                    while ((count = stream.read(buffer)) != -1) log.append(buffer, count);
+                }
+                return null;
+            });
+            Thread reader = new Thread(drain, "assistant-repair-diagnostics");
+            reader.setDaemon(true);
+            reader.start();
+            FutureTask<Integer> exit = new FutureTask<>(process::waitFor);
+            Thread waiter = new Thread(exit, "assistant-repair-process");
+            waiter.setDaemon(true);
+            waiter.start();
+            int result = exit.get(30, TimeUnit.SECONDS);
+            drain.get(2, TimeUnit.SECONDS);
+            return (result == 0 ? COMPLETED : FAILED) + "\n" + log.text() + "\nProcess exit: " + result;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return FAILED + "\n" + log.text() + "\nExecution interrupted.";
+        } catch (Exception e) {
+            return FAILED + "\n" + log.text() + "\nExecution error: " + e.getClass().getSimpleName();
         } finally {
             if (process != null) process.destroy();
         }
