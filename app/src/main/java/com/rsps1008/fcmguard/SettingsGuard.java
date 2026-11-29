@@ -13,7 +13,7 @@ public final class SettingsGuard {
     public static final String PREF_LOCATION_HISTORY = "location_history_whitelist";
     private static final String LAST_GOOD_PREFIX = "last_good_";
     private static final String LEGACY_REQUIRED_ITEM = "com.google.android.gms";
-    private static final String LOCATION_HISTORY_PACKAGE = "com.google.android.gms.location.history";
+    static final String LOCATION_HISTORY_PACKAGE = "com.google.android.gms.location.history";
 
     private SettingsGuard() {}
 

@@ -1215,7 +1215,10 @@ public class MainActivity extends Activity {
     }
 
     private int packageChipColor(String packageName) {
-        if ("com.google.android.gms".equals(packageName)) return R.color.status_value_blue_bg;
+        if ("com.google.android.gms".equals(packageName)
+                || SettingsGuard.LOCATION_HISTORY_PACKAGE.equals(packageName)) {
+            return R.color.status_value_blue_bg;
+        }
         if (getPackageName().equals(packageName)) return R.color.status_value_purple_bg;
         return 0;
     }
