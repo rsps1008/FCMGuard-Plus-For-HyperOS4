@@ -436,6 +436,16 @@ OS3、OS4 各自記錄完整 ROM build、Android API、PowerKeeper、SecurityCen
 - 使用者需授予 `WRITE_SETTINGS`。不需要 Shizuku。開關開啟時併入 GuardService 共用的 30 分鐘進程內兜底；另有手動同步和目前清單檢視。關閉開關不清除規則，與 Aurogon 自動同步卡行為一致。
 - 這只維護 Aurogon 暫存 Alarm 的清單；不解凍 App、不處理 WakePath，且未證明改善端到端 FCM 到達。同步結果文案統一為「另加入 FCM 與預設服務」。本次含「還原預設設定」按鈕與指定排列的 release APK 已用使用者提供的 stockify.jks、alias key 簽署，並成功更新安裝於 192.168.2.3:41237 的 OS4.0.4 裝置（versionName 1.6.1、versionCode 31；SHA-256 `69FD33C55374D431DF2E09DC21F986B0BC43BBA7E8D3CCC9387E912DFB31E46D`）。本次已在手機啟動主畫面，修正後未再出現啟動閃退；未實際點擊還原或觸發同步，也未做推播 A/B。
 
+## HyperOS 4.0.6.0 / 4.0.8.0（XPBCNXM）逆向比對與 SecurityCenter 確認
+
+針對 `4.0.6.0.XPBCNXM` 與 `4.0.8.0.XPBCNXM` 的 `SettingsProvider.apk`、`PowerKeeper.apk`、`Joyose.apk`、`miui-services.jar` 及 `4.0.8.0` 的 `SecurityCenter.apk`（`13.8.0-261020.0.1`）進行靜態比對（完整樣本雜湊、反編譯細節與調查過程見 [hyperos-4.0.6-vs-4.0.8-investigation.md](hyperos-4.0.6-vs-4.0.8-investigation.md)）：
+
+- **省電策略深層連結遷移**：`PowerKeeper.apk` 已移除 `com.miui.powerkeeper.ui.HiddenAppsConfigActivity` 與 `miui.intent.action.HIDDEN_APPS_CONFIG_ACTIVITY`。每 App 四選一省電策略頁改由 `com.miui.securitycenter` / `com.miui.powercenter.legacypowerrank.PowerDetailActivity` 提供（`android:exported="true"`、無權限限制，透過 `IPowerKeeper` 與 `PowerKeeperBackgroundService` 同步），讀取 `package_name`、`iconPackage`、`title`、`showMenus`。`HyperOsSettings.openBatterySettings()` 已補上該 fallback（排在 `HiddenAppsConfigActivity` 之後、`openAppDetails` 之前），不需新增權限或 `<queries>`。
+- **其他深層連結**：`AutoStartManagementActivity`（`miui.intent.action.OP_AUTO_START`）與 `PermissionsEditorActivity`（`extra_pkgname`）在 `4.0.8.0` 仍為 `exported="true"` 且無權限門檻；`WakePathManagerActivity`（`signatureOrSystem`）與 `AppBackgroundManagerActivity`（`exported="false"`）仍受系統保護。
+- **寫入保護白名單**：`SecurityCenter` 的 `SystemSettingsProtectedService`（`pushWriteSettingsWhiteList`）僅鎖定認證／應用鎖相關 9 個系統鍵值，未封鎖 `MILLET_NO_RESTRICT_APP`、`com.miui.game.allowlist` 或 `cloud_aurogon_alarm_allow_list`。
+- **`com.miui.game.allowlist` 第二個清空來源**：除 `Joyose` 外，`SecurityCenter` 內的 `com.xiaomi.game.predownload.workmanager.PreDownloadJobService` 亦會在任務結束時呼叫清空邏輯將 `com.miui.game.allowlist` 寫成空字串；現有 `GuardService` 的 `ContentObserver` + 30 分鐘進程內巡檢可持續覆蓋。
+- **自啟動雙層觀察（含未驗證邊界）**：`miui-services.jar` 的 `AutoStartManagerServiceStubImpl` 仍以 AppOps `10008`（`OP_AUTO_START`）作為攔截依據，與 `AutostartStatusReader` / `ShizukuAutostartService` 一致；`SecurityCenter` 自啟動清單 UI 則查詢 `content://com.lbe.security.miui.permmgr/active`。因樣本未含 `com.lbe.security.miui` APK，Shizuku 改寫 AppOps 後系統 UI 開關是否反向同步仍屬待實機驗證項目。
+
 ## 來源
 
 - [Xiaomi HyperOS GMS／FCM screen-off disconnection investigation](https://github.com/dingwen07/hyperos-fcm-fix/blob/main/docs/xiaomi-hyperos-gms-fcm-greezer-investigation.md)
