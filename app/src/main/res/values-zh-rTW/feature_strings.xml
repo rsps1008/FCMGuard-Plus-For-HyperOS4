@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">掃描 FCM 應用程式</string>
     <string name="scanning_fcm_apps">正在掃描 FCM 應用程式…</string>
     <string name="location_history_whitelist">保護 Google 定位記錄</string>
-    <string name="location_history_whitelist_summary">將 Google 定位記錄加入小米省電白名單。關閉此選項不會移除已存在的項目。</string>
+    <string name="location_history_whitelist_summary">將 Google 定位記錄加入小米省電白名單。關閉此選項不會移除已存在的項目。套件：com.google.android.gms.location.history。</string>
     <string name="collapse_fcm_apps">收起應用程式清單</string>
     <string name="open_autostart_manager">在 HyperOS 中統一設定</string>
     <string name="fcm_apps_not_scanned">點選「掃描 FCM 應用程式」建立本機清單。</string>
@@ -59,4 +59,8 @@
     <string name="about_project">我的 GitHub 專案\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">原作者 ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">專案研究貢獻人 dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_cards">排序卡片</string>
+    <string name="sort_cards_title">排序首頁功能卡片</string>
+    <string name="sort_cards_hint">長按卡片並拖曳到新位置。</string>
+    <string name="sort_helper_card">一般說明</string>
 </resources>

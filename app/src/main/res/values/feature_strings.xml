@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">Scan FCM apps</string>
     <string name="scanning_fcm_apps">Scanning FCM apps…</string>
     <string name="location_history_whitelist">Protect Google Location History</string>
-    <string name="location_history_whitelist_summary">Adds Google Location History to Xiaomi’s battery restriction allowlist. Turning this off does not remove an existing entry.</string>
+    <string name="location_history_whitelist_summary">Adds Google Location History to Xiaomi’s battery restriction allowlist. Turning this off does not remove an existing entry. Package: com.google.android.gms.location.history.</string>
     <string name="collapse_fcm_apps">Collapse app list</string>
     <string name="open_autostart_manager">Configure all in HyperOS</string>
     <string name="fcm_apps_not_scanned">Tap Scan FCM apps to build the local list.</string>
@@ -60,4 +60,5 @@
     <string name="about_project">My GitHub project\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">Original author: ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">Research contributor: dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_helper_card">General guidance</string>
 </resources>

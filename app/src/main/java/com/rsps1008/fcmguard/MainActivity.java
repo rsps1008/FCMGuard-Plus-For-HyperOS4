@@ -63,6 +63,7 @@ public class MainActivity extends Activity {
     private TextView fcmAppsStatusText;
     private LinearLayout fcmAppsContainer;
     private ImageButton languageButton;
+    private ImageButton sortButton;
     private Button scanFcmAppsBtn;
     private Button shizukuAccessBtn;
     private TextView shizukuAccessText;
@@ -149,6 +150,7 @@ public class MainActivity extends Activity {
         LocaleHelper.migrateLegacyPreference(this);
         configureFullEdgeToEdge();
         setContentView(R.layout.activity_main);
+        DashboardCardOrder.apply(this);
         applySystemBarInsets();
         bindViews();
         loadConfigIntoFields();
@@ -229,6 +231,7 @@ public class MainActivity extends Activity {
         fcmAppsStatusText = findViewById(R.id.fcmAppsStatusText);
         fcmAppsContainer = findViewById(R.id.fcmAppsContainer);
         languageButton = findViewById(R.id.languageButton);
+        sortButton = findViewById(R.id.sortButton);
         scanFcmAppsBtn = findViewById(R.id.scanFcmAppsBtn);
         shizukuAccessBtn = findViewById(R.id.shizukuAccessBtn);
         shizukuAccessText = findViewById(R.id.shizukuAccessText);
@@ -249,6 +252,7 @@ public class MainActivity extends Activity {
     }
 
     private void setupLanguagePicker() {
+        sortButton.setOnClickListener(v -> DashboardCardOrder.show(this));
         languageButton.setOnClickListener(v -> {
             if (Build.VERSION.SDK_INT >= 33) {
                 try {
@@ -1126,7 +1130,10 @@ public class MainActivity extends Activity {
             currentValueText.setText(whitelistValue);
         }
         permissionBtn.setVisibility(canWrite ? View.GONE : View.VISIBLE);
-        findViewById(R.id.permissionCard).setVisibility(canWrite ? View.GONE : View.VISIBLE);
+        TextView permissionStatusText = findViewById(R.id.permissionStatusText);
+        permissionStatusText.setText(getString(canWrite ? R.string.status_granted : R.string.status_not_granted));
+        permissionStatusText.setVisibility(canWrite ? View.VISIBLE : View.GONE);
+        findViewById(R.id.permissionCard).setVisibility(View.VISIBLE);
     }
 
     void refreshProtectionStatusCard() { refreshStatus(); }

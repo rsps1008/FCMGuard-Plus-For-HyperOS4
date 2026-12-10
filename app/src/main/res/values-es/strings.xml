@@ -23,7 +23,7 @@
     <string name="automatic_protection_summary">Supervisa solo la clave de la lista de FCM mediante eventos. La comprobación de respaldo cada 30 minutos no despierta deliberadamente el teléfono.</string>
     <string name="persistent_notification">Notificación permanente</string>
     <string name="persistent_notification_summary">Recomendado activado para máxima fiabilidad. Desactívalo para ocultar la notificación y usar solo el modo en segundo plano.</string>
-    <string name="actions_title">Herramientas</string>
+    <string name="actions_title">Gestión de permisos</string>
     <string name="advanced_title">Configuración avanzada</string>
 
     <string name="helper_text">Diseño de bajo consumo: sin sondeo cada 30 segundos, sin observar ajustes no relacionados y con reconexión FCM solo tras una reparación real.</string>

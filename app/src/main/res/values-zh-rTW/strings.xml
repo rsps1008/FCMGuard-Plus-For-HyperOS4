@@ -23,7 +23,7 @@
     <string name="automatic_protection_summary">僅監聽 FCM 白名單這一項的變化，主要採用事件觸發；30 分鐘兜底檢查不會主動喚醒休眠中的手機。</string>
     <string name="persistent_notification">常駐通知</string>
     <string name="persistent_notification_summary">建議開啟以獲得最高可靠性。關閉後會移除通知並切換為純背景模式，但 HyperOS 更容易終止此服務。</string>
-    <string name="actions_title">工具</string>
+    <string name="actions_title">權限管理</string>
     <string name="advanced_title">進階設定</string>
 
     <string name="helper_text">低功耗最佳化：不再每 30 秒輪詢，不再監聽無關系統設定，僅在真正修復白名單後才送出一次 FCM 重連請求。</string>

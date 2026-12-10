@@ -23,7 +23,7 @@
     <string name="automatic_protection_summary">Отслеживается только ключ списка FCM по событиям. Резервная проверка раз в 30 минут специально не будит устройство.</string>
     <string name="persistent_notification">Постоянное уведомление</string>
     <string name="persistent_notification_summary">Рекомендуется для максимальной надёжности. Отключите, чтобы скрыть уведомление и использовать только фоновый режим.</string>
-    <string name="actions_title">Инструменты</string>
+    <string name="actions_title">Управление разрешениями</string>
     <string name="advanced_title">Расширенные настройки</string>
 
     <string name="helper_text">Энергоэффективная схема: без опроса каждые 30 секунд, без слежения за посторонними настройками и с переподключением FCM только после реального исправления.</string>

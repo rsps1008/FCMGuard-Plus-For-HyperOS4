@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">FCM-Apps scannen</string>
     <string name="scanning_fcm_apps">FCM-Apps werden gescannt…</string>
     <string name="location_history_whitelist">Google-Standortverlauf schützen</string>
-    <string name="location_history_whitelist_summary">Fügt den Google-Standortverlauf zur Xiaomi-Ausnahmeliste für Energiesparbeschränkungen hinzu. Beim Ausschalten bleibt ein vorhandener Eintrag erhalten.</string>
+    <string name="location_history_whitelist_summary">Fügt den Google-Standortverlauf zur Xiaomi-Ausnahmeliste für Energiesparbeschränkungen hinzu. Beim Ausschalten bleibt ein vorhandener Eintrag erhalten. Paket: com.google.android.gms.location.history.</string>
     <string name="collapse_fcm_apps">App-Liste einklappen</string>
     <string name="open_autostart_manager">Alle in HyperOS konfigurieren</string>
     <string name="fcm_apps_not_scanned">Tippe auf „FCM-Apps scannen“, um die lokale Liste zu erstellen.</string>
@@ -46,4 +46,8 @@
     <string name="about_project">Mein GitHub-Projekt\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">Originalautor: ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">Forschungsbeitrag: dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_cards">Karten sortieren</string>
+    <string name="sort_cards_title">Dashboard-Karten neu anordnen</string>
+    <string name="sort_cards_hint">Halte eine Karte gedrückt und ziehe sie an die neue Position.</string>
+    <string name="sort_helper_card">Allgemeine Hinweise</string>
 </resources>

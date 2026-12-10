@@ -54,6 +54,19 @@
                 </LinearLayout>
 
                 <ImageButton
+                    android:id="@+id/sortButton"
+                    android:layout_width="@dimen/language_button_width"
+                    android:layout_height="@dimen/language_button_height"
+                    android:layout_marginLeft="@dimen/language_button_margin_start"
+                    android:background="@drawable/hero_pill_bg"
+                    android:contentDescription="@string/sort_cards"
+                    android:src="@drawable/ic_sort"
+                    android:scaleType="center"
+                    android:padding="0dp"
+                    android:elevation="0dp"
+                    android:stateListAnimator="@null" />
+
+                <ImageButton
                     android:id="@+id/languageButton"
                     android:layout_width="@dimen/language_button_width"
                     android:layout_height="@dimen/language_button_height"

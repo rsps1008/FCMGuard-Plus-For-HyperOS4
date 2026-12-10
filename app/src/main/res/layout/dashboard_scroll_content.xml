@@ -44,10 +44,10 @@
         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/persistent_notification_summary" android:textColor="@color/text_secondary" android:textSize="12sp" android:lineSpacingExtra="2dp" />
     </LinearLayout>
 
-    <include layout="@layout/aurogon_protection_card" />
-    <include layout="@layout/alarm_allowlist_card" />
-    <include layout="@layout/night_protection_card" />
-    <include layout="@layout/timeline_recovery_card" />
+    <include android:id="@+id/aurogonCard" layout="@layout/aurogon_protection_card" />
+    <include android:id="@+id/alarmCard" layout="@layout/alarm_allowlist_card" />
+    <include android:id="@+id/nightCard" layout="@layout/night_protection_card" />
+    <include android:id="@+id/timelineCard" layout="@layout/timeline_recovery_card" />
 
     <LinearLayout android:id="@+id/permissionCard"
         android:layout_width="match_parent"
@@ -56,10 +56,12 @@
         android:background="@drawable/card_bg"
         android:layout_marginTop="@dimen/card_gap">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/actions_title" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" android:paddingBottom="9dp" />
+        <TextView android:id="@+id/permissionStatusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/status_granted" android:textColor="@color/text_secondary" android:textSize="12sp" android:visibility="gone" />
         <Button android:id="@+id/permissionBtn" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" android:text="@string/grant_modify" android:textAllCaps="false" android:textColor="@color/blue" android:textStyle="bold" android:background="@drawable/secondary_button_bg" android:elevation="0dp" android:stateListAnimator="@null" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/fcmAppsCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -82,6 +84,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/advancedCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -92,12 +95,11 @@
         <EditText android:id="@+id/keyEdit" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="5dp" android:singleLine="true" android:text="@string/default_key" android:textSize="14sp" android:textColor="@color/text_primary" android:background="@drawable/input_bg" android:paddingLeft="12dp" android:paddingRight="12dp" />
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/label_item" android:textColor="@color/text_secondary" android:textSize="10sp" android:textStyle="bold" android:paddingTop="10dp" />
         <EditText android:id="@+id/itemEdit" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="5dp" android:singleLine="true" android:text="@string/default_required_item" android:textSize="14sp" android:textColor="@color/text_primary" android:background="@drawable/input_bg" android:paddingLeft="12dp" android:paddingRight="12dp" />
-        <Switch android:id="@+id/locationHistorySwitch" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:text="@string/location_history_whitelist" android:textColor="@color/text_primary" android:textSize="14sp" />
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/location_history_whitelist_summary" android:textColor="@color/text_secondary" android:textSize="12sp" android:lineSpacingExtra="2dp" />
         <Button android:id="@+id/saveBtn" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="10dp" android:text="@string/save_configuration" android:textAllCaps="false" android:textColor="@color/text_primary" android:background="@drawable/secondary_button_bg" android:elevation="0dp" android:stateListAnimator="@null" />
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/helperCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -108,6 +110,7 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/appearanceCard"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"

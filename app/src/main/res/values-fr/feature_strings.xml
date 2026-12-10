@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">Analyser les apps FCM</string>
     <string name="scanning_fcm_apps">Analyse des apps FCM…</string>
     <string name="location_history_whitelist">Protéger l’historique de position Google</string>
-    <string name="location_history_whitelist_summary">Ajoute l’historique des positions Google à la liste Xiaomi des exceptions aux restrictions de batterie. La désactivation ne supprime pas une entrée existante.</string>
+    <string name="location_history_whitelist_summary">Ajoute l’historique des positions Google à la liste Xiaomi des exceptions aux restrictions de batterie. La désactivation ne supprime pas une entrée existante. Paquet : com.google.android.gms.location.history.</string>
     <string name="collapse_fcm_apps">Masquer la liste des apps</string>
     <string name="open_autostart_manager">Tout configurer dans HyperOS</string>
     <string name="fcm_apps_not_scanned">Touchez « Analyser les apps FCM » pour créer la liste locale.</string>
@@ -46,4 +46,8 @@
     <string name="about_project">Mon projet GitHub\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">Auteur d’origine : ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">Contribution à la recherche : dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_cards">Trier les cartes</string>
+    <string name="sort_cards_title">Réorganiser les cartes du tableau de bord</string>
+    <string name="sort_cards_hint">Maintenez une carte appuyée puis faites-la glisser à sa nouvelle position.</string>
+    <string name="sort_helper_card">Informations générales</string>
 </resources>

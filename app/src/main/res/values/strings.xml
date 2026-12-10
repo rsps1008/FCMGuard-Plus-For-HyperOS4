@@ -12,6 +12,10 @@
     <string name="status_title">Status</string>
     <string name="current_value_title">Apps exempt from Xiaomi battery restrictions</string>
     <string name="language">Language</string>
+    <string name="sort_cards">Sort cards</string>
+    <string name="sort_cards_title">Reorder dashboard cards</string>
+    <string name="sort_cards_hint">Touch and hold a card, then drag it to the new position.</string>
+    <string name="sort_drag_handle">☰</string>
     <string name="follow_system">Follow system</string>
     <string name="english">English</string>
     <string name="simplified_chinese">简体中文</string>
@@ -23,7 +27,7 @@
     <string name="automatic_protection_summary">Event-driven monitoring of only the FCM whitelist key. A non-waking 30-minute fallback check is used only as insurance.</string>
     <string name="persistent_notification">Persistent notification</string>
     <string name="persistent_notification_summary">Recommended ON for maximum reliability. Turn it OFF to remove the ongoing notification and use background-only mode; HyperOS may then stop the service more easily.</string>
-    <string name="actions_title">Tools</string>
+    <string name="actions_title">Permission management</string>
     <string name="advanced_title">Advanced configuration</string>
 
     <string name="helper_text">Low-power design: the service no longer polls every 30 seconds, no longer watches unrelated system settings, and only sends an FCM reconnect request after an actual whitelist repair.</string>

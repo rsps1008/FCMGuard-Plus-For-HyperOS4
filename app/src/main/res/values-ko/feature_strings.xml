@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">FCM 앱 검색</string>
     <string name="scanning_fcm_apps">FCM 앱 검색 중…</string>
     <string name="location_history_whitelist">Google 위치 기록 보호</string>
-    <string name="location_history_whitelist_summary">Google 위치 기록을 Xiaomi 배터리 제한 예외 목록에 추가합니다. 이 옵션을 꺼도 이미 있는 항목은 삭제되지 않습니다.</string>
+    <string name="location_history_whitelist_summary">Google 위치 기록을 Xiaomi 배터리 제한 예외 목록에 추가합니다. 이 옵션을 꺼도 이미 있는 항목은 삭제되지 않습니다. 패키지: com.google.android.gms.location.history.</string>
     <string name="collapse_fcm_apps">앱 목록 접기</string>
     <string name="open_autostart_manager">HyperOS에서 일괄 설정</string>
     <string name="fcm_apps_not_scanned">‘FCM 앱 검색’을 눌러 로컬 목록을 만드세요.</string>
@@ -46,4 +46,8 @@
     <string name="about_project">개발자 GitHub 프로젝트\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">원작자: ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">연구 기여자: dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_cards">카드 정렬</string>
+    <string name="sort_cards_title">대시보드 카드 순서 변경</string>
+    <string name="sort_cards_hint">카드를 길게 누른 뒤 새 위치로 드래그하세요.</string>
+    <string name="sort_helper_card">일반 안내</string>
 </resources>

@@ -7,7 +7,7 @@
     <string name="scan_fcm_apps">FCM アプリをスキャン</string>
     <string name="scanning_fcm_apps">FCM アプリをスキャン中…</string>
     <string name="location_history_whitelist">Google ロケーション履歴を保護</string>
-    <string name="location_history_whitelist_summary">Google ロケーション履歴を Xiaomi の省電力制限の例外リストに追加します。オフにしても既存の項目は削除されません。</string>
+    <string name="location_history_whitelist_summary">Google ロケーション履歴を Xiaomi の省電力制限の例外リストに追加します。オフにしても既存の項目は削除されません。パッケージ: com.google.android.gms.location.history。</string>
     <string name="collapse_fcm_apps">アプリ一覧を閉じる</string>
     <string name="open_autostart_manager">HyperOS でまとめて設定</string>
     <string name="fcm_apps_not_scanned">「FCM アプリをスキャン」をタップして端末内リストを作成します。</string>
@@ -46,4 +46,8 @@
     <string name="about_project">開発者の GitHub プロジェクト\nhttps://github.com/rsps1008/FCMGuard-Plus-For-HyperOS4</string>
     <string name="about_original_author">原作者：ReedGAOOO\nhttps://github.com/ReedGAOOO/FCMGuard-HyperOS</string>
     <string name="about_research_contributor">研究協力者：dingwen07\nhttps://github.com/dingwen07/hyperos-fcm-fix</string>
+    <string name="sort_cards">カードを並べ替え</string>
+    <string name="sort_cards_title">ダッシュボードのカードを並べ替え</string>
+    <string name="sort_cards_hint">カードを長押しして新しい位置までドラッグします。</string>
+    <string name="sort_helper_card">一般的な説明</string>
 </resources>
