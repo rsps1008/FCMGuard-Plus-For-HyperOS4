@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">恢复 Google 地图时间轴（需 Shizuku）</string>
     <string name="timeline_recovery_summary">WorkManager 以所选时分为排程起点，每 24 小时运行一次。通过 Shizuku 暂时将屏幕切换为 640 dp、重启 Google Play 服务并打开地图，最后恢复原来的显示密度；也可选择性切换数字助理（先切至所选助理再切回 Google）以一并修复 Gemini 助理。重启期间推送可能短暂中断。</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">暂无运行记录</string>
     <string name="timeline_recovery_log">查看失败日志</string>
     <string name="timeline_recovery_no_log">这次运行没有留下诊断日志。</string>
+    <string name="timeline_restart_title">GMS 重启后自动修复时间轴</string>
+    <string name="timeline_restart_summary">保护服务运行时约每 30 分钟检查一次。检测到 GMS 重启时通过 Shizuku 尝试修复时间轴；GMS 重启不代表时间轴一定失效。</string>
+    <string name="timeline_restart_channel">时间轴自动修复</string>
+    <string name="timeline_restart_success">检测到 GMS 重启，时间轴修复流程已完成。</string>
+    <string name="timeline_restart_failed">检测到 GMS 重启，时间轴修复失败或无法执行。</string>
+    <string name="timeline_restart_process_unknown">GMS 主进程启动时间：尚未扫描</string>
+    <string name="timeline_restart_process_start">GMS 主进程启动时间：%s</string>
+    <string name="timeline_restart_last_run_unknown">最近自动修复时间：尚未执行</string>
+    <string name="timeline_restart_last_run">最近自动修复时间：%1$s</string>
 </resources>

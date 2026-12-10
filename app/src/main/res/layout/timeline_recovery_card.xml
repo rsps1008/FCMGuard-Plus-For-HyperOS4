@@ -33,23 +33,14 @@
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
 
-    <Switch
-        android:id="@+id/timelineAssistantSwitch"
+    <Button
+        android:id="@+id/timelineRecoveryRunNow"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:minHeight="48dp"
-        android:text="@string/timeline_assistant_switch_title"
-        android:textColor="@color/text_primary"
-        android:textSize="14sp" />
-
-    <Button
-        android:id="@+id/timelineAssistantPicker"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:minHeight="48dp"
         android:background="@drawable/secondary_button_bg"
+        android:text="@string/timeline_recovery_run_now"
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
 
@@ -81,14 +72,23 @@
         android:textColor="@color/text_primary"
         android:visibility="gone" />
 
-    <Button
-        android:id="@+id/timelineRecoveryRunNow"
+    <Switch
+        android:id="@+id/timelineAssistantSwitch"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
         android:minHeight="48dp"
+        android:text="@string/timeline_assistant_switch_title"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/timelineAssistantPicker"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:minHeight="48dp"
         android:background="@drawable/secondary_button_bg"
-        android:text="@string/timeline_recovery_run_now"
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
 
@@ -102,4 +102,36 @@
         android:text="@string/timeline_repair_assistant_run_now"
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
+
+    <Switch
+        android:id="@+id/timelineRestartSwitch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/timeline_restart_title"
+        android:textColor="@color/text_primary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/timelineRestartProcessStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/timelineRestartLastRun"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/timeline_restart_summary"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
 </LinearLayout>

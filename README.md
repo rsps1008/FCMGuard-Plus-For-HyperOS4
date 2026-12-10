@@ -110,3 +110,5 @@ python tools/check_layout_profiles.py
 ## 授權
 
 本專案採 MIT License，詳見 [LICENSE](LICENSE)。
+
+The optional Timeline auto-repair switch samples the GMS main process about every 30 minutes while the protection service runs. A newly observed restart can trigger a Shizuku repair and a separate Timeline notification. A GMS restart does not prove Timeline was broken. The first sample, a device reboot, an unavailable reading, and restarts caused by this app are used to establish a baseline rather than trigger repair. Shizuku permission and a running service are required; deep sleep and process termination can delay or prevent checks. The notification channel can be controlled separately from the persistent notification.

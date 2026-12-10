@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Восстановить хронологию Google Карт (требуется Shizuku)</string>
     <string name="timeline_recovery_summary">WorkManager запускает задачу каждые 24 часа около выбранного времени. Shizuku ненадолго переключает экран на 640 dp, перезапускает сервисы Google Play, открывает Карты и возвращает исходную плотность. Дополнительно можно переключить цифрового помощника на выбранное приложение и обратно на Google для восстановления Gemini.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">Запусков ещё не было</string>
     <string name="timeline_recovery_log">Открыть журнал ошибки</string>
     <string name="timeline_recovery_no_log">Для этого запуска журнал диагностики не сохранён.</string>
+    <string name="timeline_restart_title">Автовосстановление хронологии после перезапуска GMS</string>
+    <string name="timeline_restart_summary">Проверка примерно каждые 30 минут во время работы защиты. Перезапуск GMS запускает попытку восстановления через Shizuku, но не доказывает сбой хронологии.</string>
+    <string name="timeline_restart_channel">Автовосстановление хронологии</string>
+    <string name="timeline_restart_success">GMS перезапущен; процедура восстановления завершена.</string>
+    <string name="timeline_restart_failed">GMS перезапущен; восстановление не удалось или недоступно.</string>
+    <string name="timeline_restart_process_unknown">Время запуска процесса GMS: ещё не проверено</string>
+    <string name="timeline_restart_process_start">Время запуска основного процесса GMS: %s</string>
+    <string name="timeline_restart_last_run_unknown">Последнее автовосстановление: ещё не выполнялось</string>
+    <string name="timeline_restart_last_run">Последнее автовосстановление: %1$s</string>
 </resources>

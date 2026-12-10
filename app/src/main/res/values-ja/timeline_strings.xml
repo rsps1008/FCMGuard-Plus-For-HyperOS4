@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Google マップのタイムラインを復旧（Shizuku 必須）</string>
     <string name="timeline_recovery_summary">設定時刻を目安に WorkManager で 24 時間ごとに実行します。Shizuku で画面を一時的に 640 dp に変更して Google Play 開発者サービスを再起動し、マップを開いて元の表示密度に戻します。任意でデジタル アシスタントを選択したアプリから Google に切り替え、Gemini アシスタントも修復できます。</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">実行履歴はまだありません</string>
     <string name="timeline_recovery_log">失敗ログを表示</string>
     <string name="timeline_recovery_no_log">この実行の診断ログは保存されていません。</string>
+    <string name="timeline_restart_title">GMS 再起動後にタイムラインを自動修復</string>
+    <string name="timeline_restart_summary">保護サービスの動作中、約 30 分ごとに確認します。GMS の再起動時に Shizuku で修復を試みます。再起動はタイムラインの異常を証明するものではありません。</string>
+    <string name="timeline_restart_channel">タイムラインの自動修復</string>
+    <string name="timeline_restart_success">GMS の再起動を検出し、修復処理が完了しました。</string>
+    <string name="timeline_restart_failed">GMS の再起動を検出しましたが、修復に失敗したか利用できません。</string>
+    <string name="timeline_restart_process_unknown">GMS メインプロセスの起動時刻：未スキャン</string>
+    <string name="timeline_restart_process_start">GMS メインプロセス起動時刻：%s</string>
+    <string name="timeline_restart_last_run_unknown">最終自動修復：未実行</string>
+    <string name="timeline_restart_last_run">最終自動修復：%1$s</string>
 </resources>

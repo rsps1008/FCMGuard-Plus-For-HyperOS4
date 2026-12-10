@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Restaurar a Linha cronológica do Google Maps (requer Shizuku)</string>
     <string name="timeline_recovery_summary">O WorkManager executa a tarefa a cada 24 horas por volta da hora selecionada. O Shizuku muda brevemente o ecrã para 640 dp, reinicia os Serviços do Google Play, abre o Maps e repõe a densidade original. Opcionalmente alterna o assistente digital para uma app escolhida e de volta para a Google para reparar o Gemini.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">Ainda não há execuções registadas</string>
     <string name="timeline_recovery_log">Ver registo de falha</string>
     <string name="timeline_recovery_no_log">Não foi guardado um registo de diagnóstico para esta execução.</string>
+    <string name="timeline_restart_title">Reparar cronologia após reinício do GMS</string>
+    <string name="timeline_restart_summary">Verifica aproximadamente a cada 30 minutos enquanto a proteção estiver ativa. Um reinício do GMS inicia uma tentativa via Shizuku, mas não prova falha na cronologia.</string>
+    <string name="timeline_restart_channel">Reparação automática da cronologia</string>
+    <string name="timeline_restart_success">O GMS reiniciou; o processo de reparação terminou.</string>
+    <string name="timeline_restart_failed">O GMS reiniciou; a reparação falhou ou estava indisponível.</string>
+    <string name="timeline_restart_process_unknown">Início do processo GMS: ainda não verificado</string>
+    <string name="timeline_restart_process_start">Início do processo principal do GMS: %s</string>
+    <string name="timeline_restart_last_run_unknown">Última reparação automática: ainda não realizada</string>
+    <string name="timeline_restart_last_run">Última reparação automática: %1$s</string>
 </resources>

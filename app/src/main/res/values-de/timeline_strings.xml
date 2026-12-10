@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Google Maps-Zeitachse wiederherstellen (Shizuku erforderlich)</string>
     <string name="timeline_recovery_summary">WorkManager führt den Vorgang alle 24 Stunden ab der gewählten Uhrzeit aus. Shizuku wechselt das Display kurz zu 640 dp, startet die Google Play-Dienste neu, öffnet Maps und stellt die ursprüngliche Dichte wieder her. Optional wird der digitale Assistent kurz auf eine gewählte App und zurück zu Google gestellt, um Gemini wiederherzustellen.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">Noch keine Ausführung erfasst</string>
     <string name="timeline_recovery_log">Fehlerprotokoll anzeigen</string>
     <string name="timeline_recovery_no_log">Für diese Ausführung wurde kein Diagnoseprotokoll gespeichert.</string>
+    <string name="timeline_restart_title">Zeitachse nach GMS-Neustart automatisch reparieren</string>
+    <string name="timeline_restart_summary">Prüfung etwa alle 30 Minuten während des Schutzes. Ein GMS-Neustart löst einen Reparaturversuch über Shizuku aus und beweist keinen Fehler der Zeitachse.</string>
+    <string name="timeline_restart_channel">Automatische Zeitachsen-Reparatur</string>
+    <string name="timeline_restart_success">GMS wurde neu gestartet; der Reparaturablauf ist abgeschlossen.</string>
+    <string name="timeline_restart_failed">GMS wurde neu gestartet; die Reparatur ist fehlgeschlagen oder nicht verfügbar.</string>
+    <string name="timeline_restart_process_unknown">GMS-Prozessstart: noch nicht erfasst</string>
+    <string name="timeline_restart_process_start">Start des GMS-Hauptprozesses: %s</string>
+    <string name="timeline_restart_last_run_unknown">Letzte automatische Reparatur: noch keine</string>
+    <string name="timeline_restart_last_run">Letzte automatische Reparatur: %1$s</string>
 </resources>

@@ -8,6 +8,28 @@ import java.util.concurrent.TimeUnit;
 
 /** Runs only the fixed Timeline recovery sequence in the consented Shizuku process. */
 public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
+    @Override public String readGmsProcess() {
+        try {
+            Process p = new ProcessBuilder("/system/bin/sh", "-c",
+                    "pid=$(pidof com.google.android.gms) || exit 1; "
+                    + "case $pid in *' '*) exit 1;; esac; "
+                    + "cat /proc/sys/kernel/random/boot_id; awk '$1==\"btime\" {print $2}' /proc/stat; cat /proc/$pid/stat")
+                    .redirectErrorStream(true).start();
+            try (InputStream in = p.getInputStream()) {
+                ByteArrayOutputStream output = new ByteArrayOutputStream();
+                byte[] data = new byte[4096];
+                int n;
+                while ((n = in.read(data)) != -1) {
+                    if (output.size() + n > 8192) { p.destroy(); return ""; }
+                    output.write(data, 0, n);
+                }
+                if (p.waitFor() != 0) return "";
+                return new String(output.toByteArray(), StandardCharsets.UTF_8);
+            }
+        } catch (Exception e) {
+            return "";
+        }
+    }
     static final int COMPLETED = 0;
     static final int FAILED = 1;
     static final int RESTORE_FAILED = 2;

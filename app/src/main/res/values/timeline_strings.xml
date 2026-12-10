@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Restore Google Maps Timeline (Requires Shizuku)</string>
     <string name="timeline_recovery_summary">WorkManager runs this every 24 hours, starting around the selected time. Shizuku briefly switches the display to 640 dp, restarts Google Play services, opens Maps, and restores the original density. Optionally switches the digital assistant to a chosen app and back to Google to also restore Gemini assistant. Push notifications may pause briefly while Play services restarts.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">No run recorded yet</string>
     <string name="timeline_recovery_log">View failure log</string>
     <string name="timeline_recovery_no_log">No diagnostic log was saved for this run.</string>
+    <string name="timeline_restart_title">Auto-repair Timeline after GMS restarts</string>
+    <string name="timeline_restart_summary">Checks about every 30 minutes while protection runs. A GMS restart triggers a best-effort Timeline repair using Shizuku; this does not prove Timeline was broken.</string>
+    <string name="timeline_restart_channel">Timeline auto-repair</string>
+    <string name="timeline_restart_success">GMS restarted; Timeline repair completed.</string>
+    <string name="timeline_restart_failed">GMS restarted; Timeline repair failed or was unavailable.</string>
+    <string name="timeline_restart_process_unknown">GMS process start time: not scanned yet</string>
+    <string name="timeline_restart_process_start">GMS main process start time: %s</string>
+    <string name="timeline_restart_last_run_unknown">Last automatic repair: not run yet</string>
+    <string name="timeline_restart_last_run">Last automatic repair: %1$s</string>
 </resources>

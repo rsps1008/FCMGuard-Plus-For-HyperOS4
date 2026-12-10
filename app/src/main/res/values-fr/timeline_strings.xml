@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Restaurer la chronologie Google Maps (Shizuku requis)</string>
     <string name="timeline_recovery_summary">WorkManager exécute la tâche toutes les 24 heures vers l’heure choisie. Shizuku passe brièvement l’écran à 640 dp, relance les services Google Play, ouvre Maps et rétablit la densité d’origine. Permet aussi en option de basculer l’assistant numérique vers une app choisie puis Google pour réparer Gemini.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">Aucune exécution enregistrée</string>
     <string name="timeline_recovery_log">Voir le journal d’erreur</string>
     <string name="timeline_recovery_no_log">Aucun journal de diagnostic n’a été enregistré pour cette exécution.</string>
+    <string name="timeline_restart_title">Réparer la chronologie après un redémarrage de GMS</string>
+    <string name="timeline_restart_summary">Vérification environ toutes les 30 minutes pendant la protection. Un redémarrage de GMS déclenche une tentative via Shizuku sans prouver une panne de la chronologie.</string>
+    <string name="timeline_restart_channel">Réparation automatique de la chronologie</string>
+    <string name="timeline_restart_success">GMS a redémarré ; la procédure est terminée.</string>
+    <string name="timeline_restart_failed">GMS a redémarré ; la réparation a échoué ou est indisponible.</string>
+    <string name="timeline_restart_process_unknown">Démarrage du processus GMS : pas encore analysé</string>
+    <string name="timeline_restart_process_start">Démarrage du processus principal GMS : %s</string>
+    <string name="timeline_restart_last_run_unknown">Dernière réparation automatique : jamais</string>
+    <string name="timeline_restart_last_run">Dernière réparation automatique : %1$s</string>
 </resources>

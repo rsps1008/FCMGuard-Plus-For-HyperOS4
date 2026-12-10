@@ -255,6 +255,10 @@ final class TimelineRecovery {
         get(context).startAttempt(true, false, 0, result -> {});
     }
 
+    static void runDetected(Context context, Completion completion) {
+        get(context).startAttempt(true, false, 0, completion);
+    }
+
     static void runAssistantRepair(Context context, Completion completion) {
         get(context).startAttempt(true, true, 0, completion);
     }

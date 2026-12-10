@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="timeline_recovery_title">Google 지도 타임라인 복원 (Shizuku 필수)</string>
     <string name="timeline_recovery_summary">선택한 시간을 기준으로 WorkManager가 24시간마다 실행합니다. Shizuku로 화면을 잠시 640 dp로 바꾸고 Google Play 서비스를 재시작한 뒤 지도를 열고 원래 밀도로 복원합니다. 선택적으로 디지털 어시스턴트를 선택한 앱으로 바꿨다가 Google로 되돌려 Gemini 어시스턴트도 함께 복구할 수 있습니다.</string>
@@ -21,4 +21,13 @@
     <string name="timeline_recovery_no_run">아직 실행 기록이 없습니다</string>
     <string name="timeline_recovery_log">실패 로그 보기</string>
     <string name="timeline_recovery_no_log">이번 실행의 진단 로그가 저장되지 않았습니다.</string>
+    <string name="timeline_restart_title">GMS 재시작 후 타임라인 자동 복구</string>
+    <string name="timeline_restart_summary">보호 서비스 실행 중 약 30분마다 확인합니다. GMS가 재시작되면 Shizuku로 복구를 시도하며, 재시작이 타임라인 오류를 증명하지는 않습니다.</string>
+    <string name="timeline_restart_channel">타임라인 자동 복구</string>
+    <string name="timeline_restart_success">GMS 재시작을 감지하여 복구 절차를 완료했습니다.</string>
+    <string name="timeline_restart_failed">GMS 재시작을 감지했지만 복구에 실패했거나 사용할 수 없습니다.</string>
+    <string name="timeline_restart_process_unknown">GMS 기본 프로세스 시작 시간: 아직 확인 안 됨</string>
+    <string name="timeline_restart_process_start">GMS 기본 프로세스 시작 시간: %s</string>
+    <string name="timeline_restart_last_run_unknown">마지막 자동 복구: 아직 실행 안 됨</string>
+    <string name="timeline_restart_last_run">마지막 자동 복구: %1$s</string>
 </resources>

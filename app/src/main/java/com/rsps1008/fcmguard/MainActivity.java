@@ -98,7 +98,8 @@ public class MainActivity extends Activity {
             (requestCode, grantResult) -> {
                 if (requestCode == TimelineRecoveryUi.REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE
-                        || requestCode == TimelineRecoveryUi.ASSISTANT_REPAIR_REQUEST_CODE) {
+                        || requestCode == TimelineRecoveryUi.ASSISTANT_REPAIR_REQUEST_CODE
+                        || requestCode == TimelineRecoveryUi.RESTART_REQUEST_CODE) {
                     if (timelineUi != null) timelineUi.onPermissionResult(requestCode, grantResult);
                     updateShizukuAccessUi();
                     if (grantResult == PackageManager.PERMISSION_GRANTED) {

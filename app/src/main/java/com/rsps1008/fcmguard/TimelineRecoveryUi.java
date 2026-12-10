@@ -13,17 +13,21 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
+import java.util.Date;
+import java.text.SimpleDateFormat;
+import java.util.Locale;
 
 final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
     static final int MANUAL_REQUEST_CODE = 42603;
     static final int ASSISTANT_REPAIR_REQUEST_CODE = 42604;
+    static final int RESTART_REQUEST_CODE = 42605;
 
     private final Activity activity;
     private final SharedPreferences prefs;
     private final Switch toggle;
+    private final Switch restartToggle;
     private final Button time;
     private final Switch assistantSwitch;
     private final Button assistantPicker;
@@ -32,6 +36,8 @@ final class TimelineRecoveryUi {
     private final Button runNow;
     private final Button assistantRepairNow;
     private final Button log;
+    private final TextView restartProcessStart;
+    private final TextView restartLastRun;
     private boolean rendering;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> render();
 
@@ -39,6 +45,7 @@ final class TimelineRecoveryUi {
         this.activity = activity;
         prefs = TimelineRecovery.preferences(activity);
         toggle = activity.findViewById(R.id.timelineRecoverySwitch);
+        restartToggle = activity.findViewById(R.id.timelineRestartSwitch);
         time = activity.findViewById(R.id.timelineRecoveryTime);
         assistantSwitch = activity.findViewById(R.id.timelineAssistantSwitch);
         assistantPicker = activity.findViewById(R.id.timelineAssistantPicker);
@@ -47,9 +54,27 @@ final class TimelineRecoveryUi {
         runNow = activity.findViewById(R.id.timelineRecoveryRunNow);
         assistantRepairNow = activity.findViewById(R.id.timelineRepairAssistantRunNow);
         log = activity.findViewById(R.id.timelineRecoveryLog);
+        restartProcessStart = activity.findViewById(R.id.timelineRestartProcessStart);
+        restartLastRun = activity.findViewById(R.id.timelineRestartLastRun);
         runNow.setOnClickListener(view -> requestManualRun());
         assistantRepairNow.setOnClickListener(view -> requestAssistantRepair());
         log.setOnClickListener(view -> showLog());
+        restartToggle.setOnCheckedChangeListener((button, checked) -> {
+            if (rendering) return;
+            if (!checked) {
+                TimelineRestartMonitor.setEnabled(activity, false);
+                try { GuardService.start(activity); } catch (Throwable ignored) { }
+                render();
+                return;
+            }
+            ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(RESTART_REQUEST_CODE);
+            if (state == ShizukuAutostartManager.RequestState.GRANTED) enableRestartMonitor();
+            else {
+                render();
+                if (state != ShizukuAutostartManager.RequestState.REQUESTED)
+                    Toast.makeText(activity, R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
+            }
+        });
         assistantSwitch.setOnCheckedChangeListener((button, checked) -> {
             if (rendering) return;
             TimelineRecovery.setAssistantSwitchEnabled(activity, checked);
@@ -86,7 +111,8 @@ final class TimelineRecoveryUi {
         boolean manual = requestCode == MANUAL_REQUEST_CODE;
         boolean assistantRepair = requestCode == ASSISTANT_REPAIR_REQUEST_CODE;
         if (result == PackageManager.PERMISSION_GRANTED && ShizukuAutostartManager.hasPermission()) {
-            if (manual) TimelineRecovery.runManual(activity);
+            if (requestCode == RESTART_REQUEST_CODE) enableRestartMonitor();
+            else if (manual) TimelineRecovery.runManual(activity);
             else if (assistantRepair) runAssistantRepair();
             else setEnabled(true);
         } else {
@@ -177,6 +203,13 @@ final class TimelineRecoveryUi {
         render();
     }
 
+    private void enableRestartMonitor() {
+        TimelineRestartMonitor.setEnabled(activity, true);
+        try { GuardService.start(activity); TimelineRestartMonitor.check(activity); }
+        catch (Throwable error) { TimelineRestartMonitor.setEnabled(activity, false); }
+        render();
+    }
+
     void resume() {
         TimelineRecovery.ensureScheduled(activity);
         prefs.registerOnSharedPreferenceChangeListener(listener);
@@ -192,6 +225,17 @@ final class TimelineRecoveryUi {
         boolean enabled = TimelineRecovery.isEnabled(activity);
         boolean assistantEnabled = TimelineRecovery.isAssistantSwitchEnabled(activity);
         toggle.setChecked(enabled);
+        restartToggle.setChecked(TimelineRestartMonitor.isEnabled(activity));
+        String processStart = TimelineRestartMonitor.lastProcessStart(activity);
+        restartProcessStart.setText(processStart.isEmpty()
+                ? activity.getString(R.string.timeline_restart_process_unknown)
+                : activity.getString(R.string.timeline_restart_process_start,
+                    processStart));
+        long restartRun = prefs.getLong("restart_monitor_last_run", 0);
+        restartLastRun.setText(restartRun == 0
+                ? activity.getString(R.string.timeline_restart_last_run_unknown)
+                : activity.getString(R.string.timeline_restart_last_run,
+                    new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date(restartRun))));
         assistantSwitch.setChecked(assistantEnabled);
         rendering = false;
 
