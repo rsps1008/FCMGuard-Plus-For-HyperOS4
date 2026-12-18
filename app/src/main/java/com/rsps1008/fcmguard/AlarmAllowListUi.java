@@ -57,7 +57,7 @@ final class AlarmAllowListUi {
         boolean enabled = Settings.System.canWrite(activity);
         for (int id : new int[] {R.id.alarmListSyncNow, R.id.alarmListRestoreBuiltIns}) {
             View button = activity.findViewById(id);
-            button.setEnabled(enabled);
+            button.setEnabled(enabled && !running);
             button.setClickable(enabled && !running);
             button.setAlpha(running ? 0.5f : 1f);
         }

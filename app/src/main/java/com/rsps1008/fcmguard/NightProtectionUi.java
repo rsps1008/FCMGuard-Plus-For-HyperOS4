@@ -158,7 +158,7 @@ final class NightProtectionUi {
         boolean enabled = AurogonProtection.hasSecureSettingsPermission(activity);
         for (int id : new int[] {R.id.aurogonClearSetting, R.id.aurogonSyncNow}) {
             View button = activity.findViewById(id);
-            button.setEnabled(enabled);
+            button.setEnabled(enabled && !aurogonActionRunning);
             button.setClickable(enabled && !aurogonActionRunning);
             button.setAlpha(aurogonActionRunning ? 0.5f : 1f);
         }
