@@ -25,6 +25,7 @@ public class GuardService extends Service {
     private static final String CHANNEL_ID = "fcm_guard_persistent_v2";
     private static final int NOTIFICATION_ID = 426;
     private static final long FALLBACK_INTERVAL_MS = 30L * 60L * 1000L;
+    private static final long LIST_SYNC_COOLDOWN_MS = 5L * 60L * 1000L;
     private static final String EXTRA_FOREGROUND_START = "foreground_start";
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ContentObserver observer;
@@ -41,7 +42,10 @@ public class GuardService extends Service {
     private volatile boolean alarmAllowListInFlight;
     private HandlerThread repairThread;
     private Handler repairHandler;
-    private boolean destroyed;
+    private volatile boolean destroyed;
+    private long lastListSyncAt = -1;
+    private boolean lastAurogonReady;
+    private boolean lastAlarmReady;
     private final Runnable nightRepair = () -> night.maintain();
     private final Runnable nightChanged = () -> {
         if (!destroyed) reconcileNightObserver();
@@ -50,8 +54,7 @@ public class GuardService extends Service {
     private final Runnable fallbackCheck = new Runnable() {
         @Override public void run() {
             repair(false);
-            maintainAurogon();
-            maintainAlarmAllowList();
+            maintainListsIfDue();
             TimelineRestartMonitor.check(GuardService.this);
             handler.postDelayed(this, FALLBACK_INTERVAL_MS);
         }
@@ -95,6 +98,13 @@ public class GuardService extends Service {
         }
     }
 
+    /** Boot may arrive while Android disallows starting a background service. */
+    static void startFromBoot(Context context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) { start(context); return; }
+        Intent intent = new Intent(context, GuardService.class).putExtra(EXTRA_FOREGROUND_START, true);
+        context.startForegroundService(intent);
+    }
+
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         boolean foregroundRequested = intent != null && intent.getBooleanExtra(EXTRA_FOREGROUND_START, false);
         applyExecutionMode(foregroundRequested);
@@ -108,15 +118,16 @@ public class GuardService extends Service {
             handler.post(fallbackCheck);
             fallbackScheduled = true;
         } else {
-            maintainAurogon();
-            maintainAlarmAllowList();
+            maintainListsIfDue();
         }
         return START_STICKY;
     }
 
     private void repair(boolean notifyFailure) {
+        if (destroyed) return;
         night.maintain();
         repairHandler.post(() -> {
+            if (destroyed) return;
             if (!SettingsGuard.isProtectionEnabled(this)) return;
             try {
                 SettingsGuard.Result result = SettingsGuard.repair(this);
@@ -128,6 +139,20 @@ public class GuardService extends Service {
                 });
             } catch (Throwable error) { night.serviceFailure(error); }
         });
+    }
+
+    private void maintainListsIfDue() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        boolean aurogonReady = AurogonProtection.isAutoSyncEnabled(this)
+                && AurogonProtection.hasSecureSettingsPermission(this);
+        boolean alarmReady = AlarmAllowListProtection.isAutoSyncEnabled(this) && Settings.System.canWrite(this);
+        boolean newlyReady = (aurogonReady && !lastAurogonReady) || (alarmReady && !lastAlarmReady);
+        lastAurogonReady = aurogonReady;
+        lastAlarmReady = alarmReady;
+        if (!newlyReady && lastListSyncAt >= 0 && now - lastListSyncAt < LIST_SYNC_COOLDOWN_MS) return;
+        lastListSyncAt = now;
+        maintainAurogon();
+        maintainAlarmAllowList();
     }
 
     private void maintainAurogon() {
@@ -296,6 +321,7 @@ public class GuardService extends Service {
             night.unlisten(nightChanged);
             night.observer(false);
         }
+        if (repairHandler != null) repairHandler.removeCallbacksAndMessages(null);
         if (repairThread != null) repairThread.quitSafely();
         try { if (nightObserver != null) getContentResolver().unregisterContentObserver(nightObserver); }
         catch (Throwable ignored) {}

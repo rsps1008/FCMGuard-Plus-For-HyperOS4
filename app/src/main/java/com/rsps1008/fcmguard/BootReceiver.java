@@ -13,7 +13,7 @@ public class BootReceiver extends BroadcastReceiver {
                 if (intent != null && Intent.ACTION_MY_PACKAGE_REPLACED.equals(intent.getAction())) {
                     TimelineRecovery.ensureScheduled(context);
                 }
-                if (GuardService.hasEnabledProtection(context)) GuardService.start(context);
+                if (GuardService.hasEnabledProtection(context)) GuardService.startFromBoot(context);
             } catch (Throwable error) {
                 night.serviceFailure(error);
             } finally {

@@ -22,7 +22,7 @@
     <string name="automatic_protection">Protección automática</string>
     <string name="automatic_protection_summary">Supervisa solo la clave de la lista de FCM mediante eventos. La comprobación de respaldo cada 30 minutos no despierta deliberadamente el teléfono.</string>
     <string name="persistent_notification">Notificación permanente</string>
-    <string name="persistent_notification_summary">Recomendado activado para máxima fiabilidad. Desactívalo para ocultar la notificación y usar solo el modo en segundo plano.</string>
+    <string name="persistent_notification_summary">Se recomienda activarlo. Android 8 y posteriores pueden restringir los inicios en segundo plano y al arrancar en modo silencioso. HyperOS puede detener el servicio.</string>
     <string name="actions_title">Gestión de permisos</string>
     <string name="advanced_title">Configuración avanzada</string>
 

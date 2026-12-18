@@ -26,7 +26,7 @@
     <string name="automatic_protection">Automatic protection</string>
     <string name="automatic_protection_summary">Event-driven monitoring of only the FCM whitelist key. A non-waking 30-minute fallback check is used only as insurance.</string>
     <string name="persistent_notification">Persistent notification</string>
-    <string name="persistent_notification_summary">Recommended ON for maximum reliability. Turn it OFF to remove the ongoing notification and use background-only mode; HyperOS may then stop the service more easily.</string>
+    <string name="persistent_notification_summary">Keep this on for reliability. Android 8 and later may restrict background and boot starts in quiet mode; HyperOS may stop the service.</string>
     <string name="actions_title">Permission management</string>
     <string name="advanced_title">Advanced configuration</string>
 

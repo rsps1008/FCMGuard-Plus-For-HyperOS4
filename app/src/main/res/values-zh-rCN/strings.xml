@@ -22,7 +22,7 @@
     <string name="automatic_protection">自动保护</string>
     <string name="automatic_protection_summary">仅监听 FCM 白名单这一项的变化，主要采用事件触发；30 分钟兜底检查不会主动唤醒休眠中的手机。</string>
     <string name="persistent_notification">常驻通知</string>
-    <string name="persistent_notification_summary">建议开启以获得最高可靠性。关闭后会移除通知并切换为纯后台模式，但 HyperOS 更容易终止该服务。</string>
+    <string name="persistent_notification_summary">建议保持开启以提高稳定性。Android 8 及以上可能限制静默模式的后台和开机启动，HyperOS 也可能停止服务。</string>
     <string name="actions_title">权限管理</string>
     <string name="advanced_title">高级配置</string>
 

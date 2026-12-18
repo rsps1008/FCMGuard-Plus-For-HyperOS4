@@ -22,7 +22,7 @@
     <string name="automatic_protection">Автоматическая защита</string>
     <string name="automatic_protection_summary">Отслеживается только ключ списка FCM по событиям. Резервная проверка раз в 30 минут специально не будит устройство.</string>
     <string name="persistent_notification">Постоянное уведомление</string>
-    <string name="persistent_notification_summary">Рекомендуется для максимальной надёжности. Отключите, чтобы скрыть уведомление и использовать только фоновый режим.</string>
+    <string name="persistent_notification_summary">Для надёжности оставьте включённым. Android 8 и новее может ограничивать фоновый запуск и запуск при загрузке в тихом режиме. HyperOS может остановить службу.</string>
     <string name="actions_title">Управление разрешениями</string>
     <string name="advanced_title">Расширенные настройки</string>
 

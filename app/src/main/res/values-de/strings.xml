@@ -22,7 +22,7 @@
     <string name="automatic_protection">Automatischer Schutz</string>
     <string name="automatic_protection_summary">Überwacht ereignisgesteuert nur den FCM-Listenwert. Die 30-minütige Sicherheitsprüfung weckt das Telefon nicht absichtlich auf.</string>
     <string name="persistent_notification">Dauerhafte Benachrichtigung</string>
-    <string name="persistent_notification_summary">Für maximale Zuverlässigkeit empfohlen. Ausschalten, um die Benachrichtigung zu entfernen und nur den Hintergrundmodus zu verwenden.</string>
+    <string name="persistent_notification_summary">Für höhere Zuverlässigkeit eingeschaltet lassen. Android 8 und neuer kann Hintergrund- und Startvorgänge im stillen Modus beschränken. HyperOS kann den Dienst beenden.</string>
     <string name="actions_title">Berechtigungsverwaltung</string>
     <string name="advanced_title">Erweiterte Konfiguration</string>
 
