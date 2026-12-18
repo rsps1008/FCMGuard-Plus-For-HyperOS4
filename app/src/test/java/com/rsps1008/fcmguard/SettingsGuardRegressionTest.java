@@ -58,6 +58,22 @@ public class SettingsGuardRegressionTest {
             system.verify(()->Settings.System.putString(any(),anyString(),anyString()),never());
         }
     }
+    @Test public void configurationNormalizesItemsAndFallsBackForEmptyLists() {
+        SettingsGuard.saveConfig(context, " key ", " , , ");
+        verify(editor).putString("settings_key", "key");
+        verify(editor).putString("required_item", "com.google.android.gms");
+        SettingsGuard.saveConfig(context, "key", " a, b, a, , ");
+        verify(editor).putString("required_item", "a,b");
+    }
+    @Test public void deniedPermissionToleratesUnreadableSetting() {
+        try (MockedStatic<Settings.System> system = mockStatic(Settings.System.class)) {
+            system.when(() -> Settings.System.canWrite(context)).thenReturn(false);
+            system.when(() -> Settings.System.getString(null, "MILLET_NO_RESTRICT_APP"))
+                    .thenThrow(new SecurityException());
+            assertFalse(SettingsGuard.repair(context).success);
+            system.verify(() -> Settings.System.putString(any(), anyString(), anyString()), never());
+        }
+    }
     @Test public void fcmReconnectKickDispatchesThawHeartbeatsAndGcmReconnect() {
         java.util.List<String> sent = new java.util.ArrayList<>();
         assertTrue(FcmReconnect.kick((action, pkg, thaw) -> sent.add(action + "@" + pkg + ":" + thaw)));

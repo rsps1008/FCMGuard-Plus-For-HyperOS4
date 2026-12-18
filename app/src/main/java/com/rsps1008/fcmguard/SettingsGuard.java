@@ -63,10 +63,12 @@ public final class SettingsGuard {
     }
 
     public static void saveConfig(Context context, String key, String requiredItem) {
+        String normalizedItems = join(parse(requiredItem));
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
                 .edit()
                 .putString("settings_key", safe(key, context.getString(R.string.default_key)))
-                .putString("required_item", safe(requiredItem, context.getString(R.string.default_required_item)))
+                .putString("required_item", normalizedItems.isEmpty()
+                        ? context.getString(R.string.default_required_item) : normalizedItems)
                 .apply();
     }
 
@@ -106,12 +108,20 @@ public final class SettingsGuard {
      */
     public static synchronized Result repair(Context context) {
         if (!Settings.System.canWrite(context)) {
-            return new Result(false, false, read(context), context.getString(R.string.permission_missing));
+            String current = null;
+            try { current = read(context); } catch (Throwable ignored) { }
+            return new Result(false, false, current, context.getString(R.string.permission_missing));
         }
 
         String key = getConfiguredKey(context);
         LinkedHashSet<String> requiredItems = getRequiredItems(context);
-        String current = read(context);
+        String current;
+        try {
+            current = read(context);
+        } catch (Throwable error) {
+            return new Result(false, false, null,
+                    context.getString(R.string.write_failed, error.getClass().getSimpleName()));
+        }
 
         if (hasRequiredItem(context, current)) {
             rememberIfUseful(context, current);
