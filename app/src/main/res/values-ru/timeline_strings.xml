@@ -44,4 +44,5 @@
     <string name="timeline_accessibility_secure_required">Требуется WRITE_SECURE_SETTINGS. Предоставьте разрешение, пока Shizuku запущен.</string>
     <string name="timeline_recovery_binding_failed">Ошибка операции Shizuku (%1$s).</string>
     <string name="timeline_recovery_record_failed">Не удалось сохранить запись восстановления. Команды не запускались.</string>
+    <string name="timeline_restore_density">Восстановить плотность экрана</string>
 </resources>

@@ -44,4 +44,5 @@
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS wird benötigt. Erteile die Berechtigung, während Shizuku läuft.</string>
     <string name="timeline_recovery_binding_failed">Shizuku-Vorgang fehlgeschlagen (%1$s).</string>
     <string name="timeline_recovery_record_failed">Der Wiederherstellungsbericht konnte nicht gespeichert werden. Es wurden keine Befehle gestartet.</string>
+    <string name="timeline_restore_density">Anzeigedichte wiederherstellen</string>
 </resources>

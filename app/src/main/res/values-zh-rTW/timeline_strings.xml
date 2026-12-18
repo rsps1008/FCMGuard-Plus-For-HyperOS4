@@ -45,4 +45,5 @@
     <string name="timeline_accessibility_secure_required">需要 WRITE_SECURE_SETTINGS。請在 Shizuku 運行時先授權。</string>
     <string name="timeline_recovery_binding_failed">Shizuku 操作失敗（%1$s）。</string>
     <string name="timeline_recovery_record_failed">無法儲存復原記錄，未執行指令。</string>
+    <string name="timeline_restore_density">還原顯示密度</string>
 </resources>

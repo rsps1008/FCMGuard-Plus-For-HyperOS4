@@ -25,6 +25,17 @@
         android:textSize="12sp" />
 
     <Button
+        android:id="@+id/timelineRestoreDensity"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="48dp"
+        android:background="@drawable/secondary_button_bg"
+        android:text="@string/timeline_restore_density"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary"
+        android:visibility="gone" />
+
+    <Button
         android:id="@+id/timelineRecoveryTime"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

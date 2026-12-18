@@ -17,7 +17,7 @@ import android.widget.Toast;
 public final class TimelineAccessibilityService extends AccessibilityService {
     static volatile TimelineAccessibilityService instance;
     private static final String[] PACKAGES = {"com.google.android.apps.maps", "com.google.android.gms"};
-    private static final String[] STOP = {"強制停止", "強行停止", "强制停止", "强行停止", "Force stop", "結束運行", "结束运行", "結束執行", "结束执行", "停止運行", "停止运行", "Forcer l’arrêt", "Forcer l\'arrêt", "強制停止", "강제 종료", "Forzar detención", "Forzar cierre", "Forçar paragem", "Forçar parada", "Stopp erzwingen", "Остановить", "Принудительно остановить"};
+    private static final String[] STOP = {"強制停止", "強行停止", "强制停止", "强行停止", "Force stop", "結束運行", "结束运行", "結束執行", "结束执行", "停止運行", "停止运行", "Forcer l’arrêt", "Forcer l\'arrêt", "강제 종료", "Forzar detención", "Forzar cierre", "Forçar paragem", "Forçar parada", "Stopp erzwingen", "Остановить", "Принудительно остановить"};
     private final Handler handler = new Handler(Looper.getMainLooper());
     private int step = -1;
     private boolean notificationRequest;
@@ -36,6 +36,7 @@ public final class TimelineAccessibilityService extends AccessibilityService {
     @Override protected void onServiceConnected() {
         instance = this;
         if (!TimelineDisplayDensity.restore(this)) {
+            TimelineDisplayDensity.notifyRestoreRequired(this);
             Toast.makeText(this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
         }
     }
@@ -48,7 +49,10 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
         PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
         if (keyguard == null || keyguard.isKeyguardLocked() || power == null || !power.isInteractive()) return false;
-        if (!TimelineDisplayDensity.restore(this) || !TimelineDisplayDensity.begin(this)) return false;
+        if (!TimelineDisplayDensity.restore(this) || !TimelineDisplayDensity.begin(this)) {
+            TimelineDisplayDensity.notifyRestoreRequired(this);
+            return false;
+        }
         notificationRequest = fromNotification;
         step = 0;
         try { openTarget(); return true; } catch (Throwable error) { abort(); return false; }
@@ -81,6 +85,7 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         @Override public void run() {
             if (step < 0) return;
             try {
+                if (!screenAvailable()) { abort(); return; }
                 if (android.os.SystemClock.elapsedRealtime() > deadline) { abort(); return; }
                 if (confirmedAt != 0 && android.os.SystemClock.elapsedRealtime() - confirmedAt >= 1800) { next(); return; }
                 int flags = getPackageManager().getApplicationInfo(PACKAGES[step], 0).flags;
@@ -92,14 +97,15 @@ public final class TimelineAccessibilityService extends AccessibilityService {
                         if (confirming) {
                             AccessibilityNodeInfo ok = findId(root, "android:id/button1");
                             if (ok != null && ok.isEnabled() && click(ok)) confirmedAt = android.os.SystemClock.elapsedRealtime();
-                        } else if (findText(root, new String[]{label}) != null) {
-                            AccessibilityNodeInfo stop = findText(root, STOP);
-                            if (stop != null && !stop.isEnabled()) {
+                        } else if (findLabel(root, label)) {
+                            AccessibilityNodeInfo stop = findAction(root, STOP);
+                            AccessibilityNodeInfo action = clickableContainer(stop);
+                            if (action != null && !action.isEnabled()) {
                                 if (disabledSince == 0) disabledSince = android.os.SystemClock.elapsedRealtime();
                                 else if (android.os.SystemClock.elapsedRealtime() - disabledSince >= 6000) { next(); return; }
                             } else {
                                 disabledSince = 0;
-                                if (stop != null && click(stop)) confirming = true;
+                                if (action != null && click(action)) confirming = true;
                             }
                         }
                     }
@@ -120,10 +126,32 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         }
         return false;
     }
-    private AccessibilityNodeInfo findText(AccessibilityNodeInfo root, String[] words) {
+    private boolean screenAvailable() {
+        KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
+        PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
+        return keyguard != null && !keyguard.isKeyguardLocked() && power != null && power.isInteractive();
+    }
+    private boolean findLabel(AccessibilityNodeInfo root, String expected) {
+        for (AccessibilityNodeInfo node : root.findAccessibilityNodeInfosByText(expected)) {
+            if (node.isVisibleToUser() && !node.isEditable() && node.getText() != null
+                    && expected.contentEquals(node.getText().toString().trim())) return true;
+        }
+        return false;
+    }
+    private AccessibilityNodeInfo findAction(AccessibilityNodeInfo root, String[] words) {
         for (String word : words) {
             java.util.List<AccessibilityNodeInfo> nodes = root.findAccessibilityNodeInfosByText(word);
-            for (AccessibilityNodeInfo node : nodes) if (node.isVisibleToUser()) return node;
+            for (AccessibilityNodeInfo node : nodes) {
+                if (node.isVisibleToUser() && node.getText() != null
+                        && word.contentEquals(node.getText().toString().trim())
+                        && clickableContainer(node) != null) return node;
+            }
+        }
+        return null;
+    }
+    private AccessibilityNodeInfo clickableContainer(AccessibilityNodeInfo node) {
+        for (int depth = 0; node != null && depth < 5; depth++, node = node.getParent()) {
+            if (node.isClickable()) return node;
         }
         return null;
     }
@@ -136,15 +164,31 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         Intent maps = getPackageManager().getLaunchIntentForPackage(PACKAGES[0]);
         if (maps == null) { abort(); return; }
         startActivity(maps.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        restoreAfterLaunch = () -> {
-            if (step < 0) return;
-            boolean restored = TimelineDisplayDensity.restore(this);
-            step = -1;
-            if (!restored) { Toast.makeText(this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show(); return; }
-            TimelineRestartMonitor.accessibilityCompleted(this, notificationRequest);
-            restoreAfterLaunch = null;
+        long launchedAt = android.os.SystemClock.elapsedRealtime();
+        restoreAfterLaunch = new Runnable() {
+            @Override public void run() {
+                if (step < 0) { restoreAfterLaunch = null; return; }
+                long elapsed = android.os.SystemClock.elapsedRealtime() - launchedAt;
+                AccessibilityNodeInfo root = screenAvailable() ? getRootInActiveWindow() : null;
+                if (!screenAvailable() || (elapsed >= 2000 && (root == null
+                        || !PACKAGES[0].contentEquals(String.valueOf(root.getPackageName()))))) {
+                    restoreAfterLaunch = null;
+                    abort();
+                    return;
+                }
+                if (elapsed < 20000) { handler.postDelayed(this, 700); return; }
+                restoreAfterLaunch = null;
+                boolean restored = TimelineDisplayDensity.restore(TimelineAccessibilityService.this);
+                step = -1;
+                if (!restored) {
+                    TimelineDisplayDensity.notifyRestoreRequired(TimelineAccessibilityService.this);
+                    Toast.makeText(TimelineAccessibilityService.this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                TimelineRestartMonitor.accessibilityCompleted(TimelineAccessibilityService.this, notificationRequest);
+            }
         };
-        handler.postDelayed(restoreAfterLaunch, 20000);
+        handler.post(restoreAfterLaunch);
     }
     private void abort() {
         if (step < 0) return;
@@ -156,6 +200,7 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         }
         TimelineRecovery.preferences(this).edit().putLong(TimelineRecovery.LAST_FINISHED_AT, System.currentTimeMillis()).apply();
         boolean restored = TimelineDisplayDensity.restore(this);
+        if (!restored) TimelineDisplayDensity.notifyRestoreRequired(this);
         Toast.makeText(this, restored ? R.string.timeline_recovery_failed : R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
     }
 }

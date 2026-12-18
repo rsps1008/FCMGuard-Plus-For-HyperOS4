@@ -2,6 +2,12 @@ package com.rsps1008.fcmguard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Intent;
+import android.os.Build;
 import android.graphics.Point;
 import android.hardware.display.DisplayManager;
 import android.provider.Settings;
@@ -14,6 +20,38 @@ final class TimelineDisplayDensity {
     private static final String ORIGINAL = "original";
     private static final String ORIGINAL_BASE = "original_base";
     private static final String SNAPSHOT_VERSION = "snapshot_version";
+    private static final int RESTORE_NOTIFICATION = 430;
+    static final String ACTION_RESTORE = "com.rsps1008.fcmguard.RESTORE_DENSITY";
+
+    static boolean hasPending(Context context) {
+        return context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(SAVED, false);
+    }
+
+    static void notifyRestoreRequired(Context context) {
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null || !hasPending(context)) return;
+        try {
+            String channel = "timeline_density_restore";
+            if (Build.VERSION.SDK_INT >= 26) {
+                manager.createNotificationChannel(new NotificationChannel(channel,
+                        context.getString(R.string.timeline_restore_density), NotificationManager.IMPORTANCE_DEFAULT));
+            }
+            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(context, channel) : new Notification.Builder(context);
+            PendingIntent retry = PendingIntent.getBroadcast(context, RESTORE_NOTIFICATION,
+                    new Intent(context, TimelineNotificationReceiver.class).setAction(ACTION_RESTORE),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            manager.notify(RESTORE_NOTIFICATION, builder.setSmallIcon(R.drawable.app_icon)
+                    .setContentTitle(context.getString(R.string.timeline_recovery_restore_failed))
+                    .setContentIntent(retry).addAction(0, context.getString(R.string.timeline_restore_density), retry)
+                    .setOngoing(true).build());
+        } catch (Throwable ignored) { }
+    }
+
+    private static void cancelNotification(Context context) {
+        NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(RESTORE_NOTIFICATION);
+    }
 
     static boolean begin(Context context) {
         if (context.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS")
@@ -61,7 +99,7 @@ final class TimelineDisplayDensity {
 
     static boolean restore(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
-        if (!prefs.getBoolean(SAVED, false)) return true;
+        if (!prefs.getBoolean(SAVED, false)) { cancelNotification(context); return true; }
         try {
             int original = prefs.getInt(ORIGINAL, 0);
             // A legacy zero did not record the actual density. Never reset it blindly.
@@ -78,7 +116,9 @@ final class TimelineDisplayDensity {
             String actual = Settings.Secure.getString(context.getContentResolver(), "display_density_forced");
             if (original > 0 ? !Integer.toString(original).equals(actual) : actual != null && !actual.isEmpty()) return false;
             if (readDensity(wm, "getBaseDisplayDensity") != expected) return false;
-            return prefs.edit().clear().commit();
+            boolean cleared = prefs.edit().clear().commit();
+            if (cleared) cancelNotification(context);
+            return cleared;
         } catch (Throwable error) {
             return false;
         }

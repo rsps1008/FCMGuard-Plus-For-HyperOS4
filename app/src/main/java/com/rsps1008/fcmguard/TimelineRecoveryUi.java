@@ -60,6 +60,13 @@ final class TimelineRecoveryUi {
         log = activity.findViewById(R.id.timelineRecoveryLog);
         restartProcessStart = activity.findViewById(R.id.timelineRestartProcessStart);
         restartLastRun = activity.findViewById(R.id.timelineRestartLastRun);
+        activity.findViewById(R.id.timelineRestoreDensity).setOnClickListener(view -> {
+            if (!TimelineDisplayDensity.restore(activity)) {
+                TimelineDisplayDensity.notifyRestoreRequired(activity);
+                Toast.makeText(activity, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+            }
+            render();
+        });
         runNow.setOnClickListener(view -> requestManualRun());
         activity.findViewById(R.id.timelineAccessibilityRunNow).setOnClickListener(view -> requestAccessibilityRun());
         assistantRepairNow.setOnClickListener(view -> requestAssistantRepair());
@@ -302,6 +309,9 @@ final class TimelineRecoveryUi {
     }
 
     private void render() {
+        activity.findViewById(R.id.timelineRestoreDensity).setVisibility(
+                TimelineDisplayDensity.hasPending(activity) && !TimelineAccessibilityService.isRepairRunning()
+                        ? View.VISIBLE : View.GONE);
         rendering = true;
         boolean enabled = TimelineRecovery.isEnabled(activity);
         boolean assistantEnabled = TimelineRecovery.isAssistantSwitchEnabled(activity);

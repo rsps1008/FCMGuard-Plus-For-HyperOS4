@@ -44,4 +44,5 @@
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS 권한이 필요합니다. Shizuku 실행 중에 권한을 부여하세요.</string>
     <string name="timeline_recovery_binding_failed">Shizuku 작업 실패 (%1$s).</string>
     <string name="timeline_recovery_record_failed">복구 기록을 저장하지 못했습니다. 명령을 실행하지 않았습니다.</string>
+    <string name="timeline_restore_density">화면 밀도 복원</string>
 </resources>

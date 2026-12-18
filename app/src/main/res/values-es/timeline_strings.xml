@@ -44,4 +44,5 @@
     <string name="timeline_accessibility_secure_required">Se necesita WRITE_SECURE_SETTINGS. Concédelo mientras Shizuku esté activo.</string>
     <string name="timeline_recovery_binding_failed">Falló la operación de Shizuku (%1$s).</string>
     <string name="timeline_recovery_record_failed">No se pudo guardar el registro de recuperación. No se iniciaron comandos.</string>
+    <string name="timeline_restore_density">Restaurar densidad de pantalla</string>
 </resources>
