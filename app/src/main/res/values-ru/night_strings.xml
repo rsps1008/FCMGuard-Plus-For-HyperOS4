@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurogon_clear_confirm">Это удалит всю настройку aurogon_enable, включая правила других приложений. Автосинхронизация останется включённой, если была выбрана, и может добавить правила снова. Продолжить?</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurogon_clear_confirm">Se borrará toda la configuración aurogon_enable, incluidas las reglas de otras apps. La sincronización automática seguirá activa si estaba habilitada y podrá añadir reglas de nuevo. ¿Continuar?</string>
+</resources>

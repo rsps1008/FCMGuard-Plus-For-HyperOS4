@@ -84,7 +84,7 @@
     <string name="aurogon_secure_settings_failed">无法取得或验证 WRITE_SECURE_SETTINGS：%1$s</string>
     <string name="aurogon_clear_setting">清空设置</string>
     <string name="aurogon_sync_now">同步自启动 App</string>
-    <string name="aurogon_clear_confirm">这会清空整个 aurogon_enable 设置，包括其他 App 的规则。如果保护服务仍在运行，下次同步可能会重新加入自启动 App。要继续吗？</string>
+    <string name="aurogon_clear_confirm">这会清空整个 aurogon_enable 设置，包括其他 App 的规则。已开启的自动同步会保留，之后可能重新加入规则。要继续吗？</string>
     <string name="aurogon_clear_done">Aurogon 设置已清空。</string>
     <string name="aurogon_sync_done">已同步 %1$s 个自启动 App。</string>
     <string name="aurogon_action_failed">操作失败：%1$s</string>

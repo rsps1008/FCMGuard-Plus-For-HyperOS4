@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurogon_clear_confirm">Isto limpa toda a definição aurogon_enable, incluindo regras de outras aplicações. A sincronização automática permanece ativa se estiver selecionada e pode adicionar regras novamente. Continuar?</string>
+</resources>

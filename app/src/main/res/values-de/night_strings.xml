@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurogon_clear_confirm">Dies löscht die gesamte Einstellung aurogon_enable einschließlich der Regeln anderer Apps. Die automatische Synchronisierung bleibt bei Aktivierung eingeschaltet und kann Regeln erneut hinzufügen. Fortfahren?</string>
+</resources>

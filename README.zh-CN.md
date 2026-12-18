@@ -26,7 +26,7 @@ FCM Guard+ 是独立的 Android App，重点是使用普通 App 可用的系统�
 - **自动保护**：监听目标设置变化，并提供 30 分钟的进程内检查。服务停止或手机重启后能否恢复，仍取决于 Android／HyperOS 调度与用户设置。
 - **Aurogon FCM 防护**：选择性管理 `Settings.Global.aurogon_enable` 中的 FCM 广播规则，扫描符合条件的 FCM App，保留非本功能管理的已有规则，并在系统已设置 `broadcastctrl:false`（全局停用广播限制）时不覆盖该标志。需要另外取得 `WRITE_SECURE_SETTINGS`；自动授权设置会在 App 内清楚引导。
 - **Aurogon 闹钟防护**：管理 `Settings.System.cloud_aurogon_alarm_allow_list`。同步时加入 GMS、符合条件的 FCM App，并保留 ROM 内置的三个套件及其他已有项目；可还原为仅含内置项目的默认清单。
-- 手动同步 Aurogon 规则或闹钟清单时，程序不会主动将页面滚回先前位置。
+- 手动同步 Aurogon 规则或闹钟清单时，程序不会主动将页面滚回先前位置。 清除规则会保留自动同步开关，后续同步可能重新加入规则。
 - 保存、修复和唤醒结果会以提示消息显示，不再增减上方状态卡的内容行数。
 - **HyperOS 4 夜间防护（实验性）**：管理 `com.miui.game.allowlist` 中与 GMS 有关的项目，降低特定中国版 HyperOS 4 夜间冻结路径的影响机会。此设置可能全天有效并增加后台活动；停用时会根据记录的项目所有权清理。
 - **FCM App 助手**：根据 FCM/GCM manifest 接收组件寻找可能使用 FCM 的 App，只读标示处于 `FLAG_STOPPED`（强行停止，FCM 无法唤醒）的应用，并在 ROM 允许时只读显示 Xiaomi 自启动状态。无法确认时会显示未知，不会猜测。

@@ -98,7 +98,7 @@ public final class AurogonProtection {
                 String readBack = Settings.Global.getString(context.getContentResolver(), AurogonConfig.KEY);
                 result.verified = wrote && readBack == null;
                 if (result.verified) {
-                    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().commit();
+                    clearSyncHistory(context);
                 } else {
                     result.error = "putString returned " + wrote + "; read-back=" + String.valueOf(readBack);
                 }
@@ -124,7 +124,9 @@ public final class AurogonProtection {
     }
 
     public static void clearSyncHistory(Context context) {
-        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().clear().commit();
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                .remove(MANAGED).remove("last_sync").remove("package_count")
+                .remove("success").remove("error").remove("notice").commit();
     }
 
     public static List<String> cachedPackages(Context context) {

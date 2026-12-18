@@ -85,7 +85,7 @@
     <string name="aurogon_secure_settings_failed">Could not obtain or verify WRITE_SECURE_SETTINGS: %1$s</string>
     <string name="aurogon_clear_setting">Clear setting</string>
     <string name="aurogon_sync_now">Sync Autostart apps</string>
-    <string name="aurogon_clear_confirm">This clears the entire aurogon_enable setting, including rules from other apps. If protection is running, the next sync may add Autostart apps again. Continue?</string>
+    <string name="aurogon_clear_confirm">This clears the entire aurogon_enable setting, including other apps’ rules. Automatic sync stays enabled if selected and may add rules again. Continue?</string>
     <string name="aurogon_clear_done">Aurogon setting cleared.</string>
     <string name="aurogon_sync_done">Synced %1$s Autostart apps.</string>
     <string name="aurogon_action_failed">Action failed: %1$s</string>

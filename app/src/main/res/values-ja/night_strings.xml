@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="aurogon_clear_confirm">他のアプリのルールを含む aurogon_enable 設定全体を消去します。自動同期が有効の場合は維持され、後でルールが再追加されることがあります。続行しますか？</string>
+</resources>
