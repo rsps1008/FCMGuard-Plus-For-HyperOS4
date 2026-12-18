@@ -30,4 +30,16 @@
     <string name="timeline_restart_process_start">GMS メインプロセス起動時刻：%s</string>
     <string name="timeline_restart_last_run_unknown">最終自動修復：未実行</string>
     <string name="timeline_restart_last_run">最終自動修復：%1$s</string>
+    <string name="timeline_monitor_android_required">再起動の検出には Android 11 以降が必要です。</string>
+    <string name="timeline_dump_grant_failed">DUMP 権限を付与できませんでした：%1$s</string>
+    <string name="timeline_restart_shizuku_unavailable">Google Play 開発者サービスが停止し、Shizuku を利用できません。修復待ちです。</string>
+    <string name="timeline_notification_repair">修復</string>
+    <string name="timeline_notification_ignore">無視</string>
+    <string name="timeline_accessibility_description">要求されたタイムライン修復時にユーザー補助でマップと Google Play 開発者サービスを停止します。</string>
+    <string name="timeline_accessibility_enable">FCM Guard のユーザー補助を有効にし、修復をもう一度押してください。画面を点灯してロックを解除してください。</string>
+    <string name="timeline_accessibility_start_failed">修復を開始できません。ロックを解除し、WRITE_SECURE_SETTINGS を付与してください。</string>
+    <string name="timeline_accessibility_run_now">今すぐ修復（ユーザー補助）</string>
+    <string name="timeline_accessibility_done">ユーザー補助による修復が完了しました。</string>
+    <string name="timeline_permission_failed">%1$s を付与できませんでした：%2$s</string>
+    <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS が必要です。Shizuku の実行中に権限を付与してください。</string>
 </resources>

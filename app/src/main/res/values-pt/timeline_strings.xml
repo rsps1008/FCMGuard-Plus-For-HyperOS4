@@ -30,4 +30,16 @@
     <string name="timeline_restart_process_start">Início do processo principal do GMS: %s</string>
     <string name="timeline_restart_last_run_unknown">Última reparação automática: ainda não realizada</string>
     <string name="timeline_restart_last_run">Última reparação automática: %1$s</string>
+    <string name="timeline_monitor_android_required">O Android 11 ou posterior é necessário para detetar reinícios.</string>
+    <string name="timeline_dump_grant_failed">Não foi possível conceder a permissão DUMP: %1$s</string>
+    <string name="timeline_restart_shizuku_unavailable">O Google Play Services parou e o Shizuku está indisponível. Reparação pendente.</string>
+    <string name="timeline_notification_repair">Reparar</string>
+    <string name="timeline_notification_ignore">Ignorar</string>
+    <string name="timeline_accessibility_description">Usa a acessibilidade para parar o Maps e o Google Play Services durante uma reparação solicitada.</string>
+    <string name="timeline_accessibility_enable">Ative o serviço de acessibilidade do FCM Guard e toque novamente em Reparar. Mantenha o ecrã ligado e desbloqueado.</string>
+    <string name="timeline_accessibility_start_failed">Não foi possível iniciar a reparação. Desbloqueie o telefone e conceda WRITE_SECURE_SETTINGS.</string>
+    <string name="timeline_accessibility_run_now">Reparar agora (acessibilidade)</string>
+    <string name="timeline_accessibility_done">Reparação por acessibilidade concluída.</string>
+    <string name="timeline_permission_failed">Não foi possível conceder %1$s: %2$s</string>
+    <string name="timeline_accessibility_secure_required">É necessário WRITE_SECURE_SETTINGS. Conceda-o enquanto o Shizuku estiver ativo.</string>
 </resources>

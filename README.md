@@ -112,4 +112,12 @@ python tools/check_layout_profiles.py
 
 本專案採 MIT License，詳見 [LICENSE](LICENSE)。
 
-The optional Timeline auto-repair switch samples the GMS main process about every 30 minutes while the protection service runs. A newly observed restart can trigger a Shizuku repair and a separate Timeline notification. A GMS restart does not prove Timeline was broken. The first sample, a device reboot, an unavailable reading, and restarts caused by this app are used to establish a baseline rather than trigger repair. Shizuku permission and a running service are required; deep sleep and process termination can delay or prevent checks. The notification channel can be controlled separately from the persistent notification.
+選用的時間軸自動修復會在保護服務執行時約每 30 分鐘檢查 GMS 主程序。偵測到重啟時會嘗試透過 Shizuku 修復。首次檢查、手機重新啟動和本 App 執行的修復會用於建立基準。休眠或程序結束可能延遲檢查。通知渠道可獨立於常駐通知設定。
+
+### GMS 重啟偵測與手動備援
+
+可選的 GMS 重啟監控約每 30 分鐘於保護服務執行期間檢查。首次啟用時可透過 Shizuku 授予 `DUMP`，讓 Shizuku 不可用時讀取 GMS 主程序的結束紀錄。Shizuku 可用時仍使用原有程序偵測與修復方式，綁定失敗時會改讀結束紀錄。自動修復失敗後會等待六小時再嘗試。紀錄有限且程序結束不一定代表時間軸失效。
+
+Shizuku 不可用時通知提供「修復」及「忽略」。修復需要已授予 `WRITE_SECURE_SETTINGS`、啟用 FCM Guard 無障礙服務，並保持螢幕亮起及解鎖。流程會暫時變更顯示密度，在系統設定中停止地圖與 Google Play 服務，再開啟地圖並嘗試還原密度。系統頁面因 ROM、語言及版本而異，可能失敗。無障礙模式會先讀取並交叉確認目前密度與覆寫值，無法確認時不會修改密度，完成後會驗證原值已還原。若還原失敗，請檢查顯示設定。
+
+時間軸卡片也提供「立即執行修復（無障礙）」按鈕，可手動啟動相同的備援流程。首次使用須啟用無障礙服務，並保持手機亮屏及解鎖。

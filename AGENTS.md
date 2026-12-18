@@ -18,13 +18,20 @@ The app's primary job is deliberately narrow:
    after a real repair or an explicit user action.
 
 This is not a generic battery-management app and must stay low privilege. Do
-not add root, persistent ADB, Accessibility, VPN, overlay, device-admin,
+not add root, persistent ADB, VPN, overlay, device-admin,
 traffic inspection, account access, `QUERY_ALL_PACKAGES`,
 `AlarmManager`, repeating exact alarms, or a `WakeLock` merely to make a change
 easier. Treat Xiaomi/HyperOS internals as vendor-specific and best-effort.
 Never promise push delivery for every receiving app: protecting the shared GMS
 transport does not override per-app battery, process, network, or notification
 policies.
+
+The optional Timeline accessibility service is authorized as a manual fallback.
+It runs only after an explicit user action from the repair button or notification,
+requires a lit, unlocked screen, and operates on Maps and Google Play services
+settings pages. Never start it automatically from a background check. Preserve
+and verify the original display density, and stop safely if it cannot be read or
+restored. Read accessibility window content only while that repair is active.
 
 ## Repository map
 
@@ -54,8 +61,7 @@ tools/check_layout_profiles.py          static compact-width layout guard
 README.md / README.zh-CN.md             user-facing contract (keep in sync)
 ```
 
-There are no unit/instrumentation test sources at present. The meaningful
-automated checks are the layout script and an Android debug build. Device
+Automated checks include the layout script, unit tests, and an Android debug build. Device
 validation remains required for HyperOS-specific behavior.
 
 ## Runtime architecture
@@ -113,6 +119,12 @@ validation remains required for HyperOS-specific behavior.
   expected state. It must never enable USB debugging or start Shizuku itself.
 - `HyperOsSettings` and diagnostics launches must retain safe Android fallbacks
   because component names vary by ROM.
+- Timeline restart monitoring uses Shizuku when available. If Shizuku binding
+  fails or is unavailable, an already granted DUMP permission permits best-effort
+  process-exit checks. Grant DUMP and WRITE_SECURE_SETTINGS sequentially with
+  read-back when enabling the feature. Retain pending repairs and enforce a
+  cooldown after failed automatic attempts. Accessibility recovery is explicit
+  user-action only and must not be started by background monitoring.
 - `FcmReconnect` broadcasts are best effort, not a delivery guarantee. Preserve
   the condition that limits them to real repair/manual use.
 
@@ -226,8 +238,9 @@ Before handing off a change, verify:
   missing Xiaomi activities degrade clearly and safely.
 - Normal healthy monitoring remains idle: no write/reconnect on a no-op repair.
 - `UNKNOWN` remains distinct from disabled/partial Autostart status.
-- No broad-package-discovery capability was added, and optional Shizuku use is
-  limited to user-requested per-app Autostart changes with read-back reporting.
+- No broad-package-discovery capability was added. Shizuku permission grants,
+  per-app Autostart changes, and Timeline repair remain scoped to their explicit
+  user-enabled features and report failures without overstating success.
 - Relevant static layout and APK-build checks passed, plus device evidence if
   the requested behavior needs it.
 - README claims and all affected translations match the implementation.

@@ -23,6 +23,10 @@ final class TimelineRecoveryUi {
     static final int MANUAL_REQUEST_CODE = 42603;
     static final int ASSISTANT_REPAIR_REQUEST_CODE = 42604;
     static final int RESTART_REQUEST_CODE = 42605;
+    static final int ACCESSIBILITY_REQUEST_CODE = 42606;
+    private static final int ENABLE_SCHEDULE = 0;
+    private static final int ENABLE_MONITOR = 1;
+    private static final int START_ACCESSIBILITY = 2;
 
     private final Activity activity;
     private final SharedPreferences prefs;
@@ -57,6 +61,7 @@ final class TimelineRecoveryUi {
         restartProcessStart = activity.findViewById(R.id.timelineRestartProcessStart);
         restartLastRun = activity.findViewById(R.id.timelineRestartLastRun);
         runNow.setOnClickListener(view -> requestManualRun());
+        activity.findViewById(R.id.timelineAccessibilityRunNow).setOnClickListener(view -> requestAccessibilityRun());
         assistantRepairNow.setOnClickListener(view -> requestAssistantRepair());
         log.setOnClickListener(view -> showLog());
         restartToggle.setOnCheckedChangeListener((button, checked) -> {
@@ -65,6 +70,10 @@ final class TimelineRecoveryUi {
                 TimelineRestartMonitor.setEnabled(activity, false);
                 try { GuardService.start(activity); } catch (Throwable ignored) { }
                 render();
+                return;
+            }
+            if (hasPermission("android.permission.DUMP") && hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
+                enableRestartMonitor();
                 return;
             }
             ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(RESTART_REQUEST_CODE);
@@ -89,7 +98,7 @@ final class TimelineRecoveryUi {
             }
             ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(REQUEST_CODE);
             if (state == ShizukuAutostartManager.RequestState.GRANTED) {
-                setEnabled(true);
+                preparePermissions(ENABLE_SCHEDULE);
             } else {
                 render();
                 if (state != ShizukuAutostartManager.RequestState.REQUESTED) {
@@ -114,7 +123,8 @@ final class TimelineRecoveryUi {
             if (requestCode == RESTART_REQUEST_CODE) enableRestartMonitor();
             else if (manual) TimelineRecovery.runManual(activity);
             else if (assistantRepair) runAssistantRepair();
-            else setEnabled(true);
+            else if (requestCode == ACCESSIBILITY_REQUEST_CODE) preparePermissions(START_ACCESSIBILITY);
+            else preparePermissions(ENABLE_SCHEDULE);
         } else {
             if (manual) TimelineRecovery.recordManualPermissionFailure(activity);
             Toast.makeText(activity, assistantRepair ? R.string.timeline_assistant_repair_shizuku
@@ -203,7 +213,78 @@ final class TimelineRecoveryUi {
         render();
     }
 
+    private boolean hasPermission(String permission) {
+        return activity.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED;
+    }
+
     private void enableRestartMonitor() {
+        if (android.os.Build.VERSION.SDK_INT < 30) {
+            Toast.makeText(activity, R.string.timeline_monitor_android_required, Toast.LENGTH_LONG).show();
+            render();
+            return;
+        }
+        preparePermissions(ENABLE_MONITOR);
+    }
+
+    private void requestAccessibilityRun() {
+        if (hasPermission("android.permission.WRITE_SECURE_SETTINGS")
+                && (hasPermission("android.permission.DUMP") || !ShizukuAutostartManager.hasPermission())) {
+            permissionsReady(START_ACCESSIBILITY);
+            return;
+        }
+        ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(ACCESSIBILITY_REQUEST_CODE);
+        if (state == ShizukuAutostartManager.RequestState.GRANTED) preparePermissions(START_ACCESSIBILITY);
+        else if (state != ShizukuAutostartManager.RequestState.REQUESTED)
+            Toast.makeText(activity, R.string.timeline_accessibility_secure_required, Toast.LENGTH_LONG).show();
+    }
+
+    private void permissionsReady(int action) {
+        if (action == ENABLE_MONITOR) finishEnableRestartMonitor();
+        else if (action == ENABLE_SCHEDULE) setEnabled(true);
+        else try {
+            activity.startActivity(new android.content.Intent(activity, TimelineAccessibilityActivity.class));
+        } catch (Throwable error) {
+            Toast.makeText(activity, R.string.timeline_accessibility_start_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private void preparePermissions(int action) {
+        boolean dumpNeeded = !hasPermission("android.permission.DUMP");
+        boolean secureNeeded = !hasPermission("android.permission.WRITE_SECURE_SETTINGS");
+        if (!dumpNeeded && !secureNeeded) {
+            permissionsReady(action);
+            return;
+        }
+        ShizukuAutostartManager manager = new ShizukuAutostartManager(activity);
+        Runnable grantSecure = () -> {
+            if (hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
+                manager.close();
+                permissionsReady(action);
+                return;
+            }
+            manager.grantSecureSettings(activity.getPackageName(), (success, detail) -> {
+                manager.close();
+                if (success && hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
+                    permissionsReady(action);
+                } else {
+                    Toast.makeText(activity, activity.getString(R.string.timeline_permission_failed, "WRITE_SECURE_SETTINGS", detail), Toast.LENGTH_LONG).show();
+                    render();
+                }
+            });
+        };
+        if (!dumpNeeded) { grantSecure.run(); return; }
+        manager.grantDump(activity.getPackageName(), (success, detail) -> {
+            if (!success || !hasPermission("android.permission.DUMP")) {
+                manager.close();
+                Toast.makeText(activity, activity.getString(R.string.timeline_permission_failed, "DUMP", detail), Toast.LENGTH_LONG).show();
+                render();
+                return;
+            }
+            grantSecure.run();
+        });
+    }
+
+    private void finishEnableRestartMonitor() {
         TimelineRestartMonitor.setEnabled(activity, true);
         try { GuardService.start(activity); TimelineRestartMonitor.check(activity); }
         catch (Throwable error) { TimelineRestartMonitor.setEnabled(activity, false); }

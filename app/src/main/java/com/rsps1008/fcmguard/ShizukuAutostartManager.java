@@ -43,8 +43,8 @@ public final class ShizukuAutostartManager {
 
     public ShizukuAutostartManager(Context context) {
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuAutostartService.class))
-                .tag("fcmguard-autostart-v3")
-                .version(3)
+                .tag("fcmguard-autostart-v4")
+                .version(4)
                 .daemon(false)
                 .processNameSuffix("fcmguard-autostart");
     }
@@ -126,6 +126,15 @@ public final class ShizukuAutostartManager {
         bindIfNeeded();
     }
 
+    public void grantDump(String packageName, Callback callback) {
+        if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
+        if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
+        pendingPackage = packageName;
+        pendingCallback = callback;
+        pendingOperation = 4;
+        bindIfNeeded();
+    }
+
     public void unstopPackage(String packageName, Callback callback) {
         if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
         if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
@@ -159,6 +168,7 @@ public final class ShizukuAutostartManager {
                 if (operation == 1) result = active.setAutostart(packageName, enabled);
                 else if (operation == 2) result = active.grantSecureSettings(packageName);
                 else if (operation == 3) result = active.unstopPackage(packageName);
+                else if (operation == 4) result = active.grantDump(packageName);
                 else result = active.grantSecureSettings(packageName);
                 boolean success = "OK".equals(result);
                 completePending(success, result);

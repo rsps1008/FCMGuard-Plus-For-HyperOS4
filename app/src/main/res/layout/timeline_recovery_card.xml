@@ -45,6 +45,17 @@
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
 
+    <Button
+        android:id="@+id/timelineAccessibilityRunNow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:minHeight="48dp"
+        android:background="@drawable/secondary_button_bg"
+        android:text="@string/timeline_accessibility_run_now"
+        android:textAllCaps="false"
+        android:textColor="@color/text_primary" />
+
     <TextView
         android:id="@+id/timelineRecoveryLastRun"
         android:layout_width="match_parent"

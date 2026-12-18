@@ -30,4 +30,16 @@
     <string name="timeline_restart_process_start">GMS 기본 프로세스 시작 시간: %s</string>
     <string name="timeline_restart_last_run_unknown">마지막 자동 복구: 아직 실행 안 됨</string>
     <string name="timeline_restart_last_run">마지막 자동 복구: %1$s</string>
+    <string name="timeline_monitor_android_required">재시작 감지에는 Android 11 이상이 필요합니다.</string>
+    <string name="timeline_dump_grant_failed">DUMP 권한을 부여할 수 없습니다: %1$s</string>
+    <string name="timeline_restart_shizuku_unavailable">Google Play 서비스가 중지되었고 Shizuku를 사용할 수 없습니다. 복구를 기다리는 중입니다.</string>
+    <string name="timeline_notification_repair">복구</string>
+    <string name="timeline_notification_ignore">무시</string>
+    <string name="timeline_accessibility_description">요청한 타임라인 복구 중 접근성 기능을 사용하여 지도와 Google Play 서비스를 중지합니다.</string>
+    <string name="timeline_accessibility_enable">FCM Guard 접근성 서비스를 켠 다음 복구를 다시 누르세요. 화면을 켜고 잠금을 해제해야 합니다.</string>
+    <string name="timeline_accessibility_start_failed">복구를 시작할 수 없습니다. 잠금을 해제하고 WRITE_SECURE_SETTINGS 권한을 부여하세요.</string>
+    <string name="timeline_accessibility_run_now">지금 복구 (접근성)</string>
+    <string name="timeline_accessibility_done">접근성 복구가 완료되었습니다.</string>
+    <string name="timeline_permission_failed">%1$s 권한을 부여할 수 없습니다: %2$s</string>
+    <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS 권한이 필요합니다. Shizuku 실행 중에 권한을 부여하세요.</string>
 </resources>

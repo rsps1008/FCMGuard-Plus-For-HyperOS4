@@ -35,6 +35,12 @@ public final class ShizukuAutostartService extends IShizukuAutostartService.Stub
         return result.startsWith("OK\n") ? "OK" : "GRANT_" + result;
     }
 
+    @Override public String grantDump(String packageName) throws RemoteException {
+        if (!isValidPackageName(packageName)) return "INVALID_PACKAGE";
+        String result = runCommand("pm", "grant", packageName, "android.permission.DUMP");
+        return result.startsWith("OK\n") ? "OK" : "GRANT_" + result;
+    }
+
     @Override public String unstopPackage(String packageName) throws RemoteException {
         if (!isValidPackageName(packageName))
             return "INVALID_PACKAGE";

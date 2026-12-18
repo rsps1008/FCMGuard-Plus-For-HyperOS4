@@ -30,4 +30,16 @@
     <string name="timeline_restart_process_start">Время запуска основного процесса GMS: %s</string>
     <string name="timeline_restart_last_run_unknown">Последнее автовосстановление: ещё не выполнялось</string>
     <string name="timeline_restart_last_run">Последнее автовосстановление: %1$s</string>
+    <string name="timeline_monitor_android_required">Для обнаружения перезапуска требуется Android 11 или новее.</string>
+    <string name="timeline_dump_grant_failed">Не удалось предоставить разрешение DUMP: %1$s</string>
+    <string name="timeline_restart_shizuku_unavailable">Сервисы Google Play остановлены, а Shizuku недоступен. Ожидается исправление.</string>
+    <string name="timeline_notification_repair">Исправить</string>
+    <string name="timeline_notification_ignore">Игнорировать</string>
+    <string name="timeline_accessibility_description">Использует специальные возможности для остановки Карт и сервисов Google Play при запрошенном исправлении.</string>
+    <string name="timeline_accessibility_enable">Включите специальные возможности FCM Guard и снова нажмите «Исправить». Экран должен быть включён и разблокирован.</string>
+    <string name="timeline_accessibility_start_failed">Не удалось запустить исправление. Разблокируйте телефон и предоставьте WRITE_SECURE_SETTINGS.</string>
+    <string name="timeline_accessibility_run_now">Исправить сейчас (спецвозможности)</string>
+    <string name="timeline_accessibility_done">Исправление с помощью спецвозможностей завершено.</string>
+    <string name="timeline_permission_failed">Не удалось предоставить %1$s: %2$s</string>
+    <string name="timeline_accessibility_secure_required">Требуется WRITE_SECURE_SETTINGS. Предоставьте разрешение, пока Shizuku запущен.</string>
 </resources>

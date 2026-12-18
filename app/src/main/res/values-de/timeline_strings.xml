@@ -30,4 +30,16 @@
     <string name="timeline_restart_process_start">Start des GMS-Hauptprozesses: %s</string>
     <string name="timeline_restart_last_run_unknown">Letzte automatische Reparatur: noch keine</string>
     <string name="timeline_restart_last_run">Letzte automatische Reparatur: %1$s</string>
+    <string name="timeline_monitor_android_required">Für die Erkennung von Neustarts ist Android 11 oder höher erforderlich.</string>
+    <string name="timeline_dump_grant_failed">DUMP-Berechtigung konnte nicht erteilt werden: %1$s</string>
+    <string name="timeline_restart_shizuku_unavailable">Google Play-Dienste wurde gestoppt und Shizuku ist nicht verfügbar. Reparatur ausstehend.</string>
+    <string name="timeline_notification_repair">Reparieren</string>
+    <string name="timeline_notification_ignore">Ignorieren</string>
+    <string name="timeline_accessibility_description">Verwendet die Bedienungshilfe, um Maps und Google Play-Dienste bei einer angeforderten Reparatur zu stoppen.</string>
+    <string name="timeline_accessibility_enable">Aktiviere die Bedienungshilfe von FCM Guard und tippe erneut auf Reparieren. Das Display muss eingeschaltet und entsperrt sein.</string>
+    <string name="timeline_accessibility_start_failed">Reparatur konnte nicht gestartet werden. Entsperre das Telefon und erteile WRITE_SECURE_SETTINGS.</string>
+    <string name="timeline_accessibility_run_now">Jetzt reparieren (Bedienungshilfe)</string>
+    <string name="timeline_accessibility_done">Reparatur über Bedienungshilfe abgeschlossen.</string>
+    <string name="timeline_permission_failed">%1$s konnte nicht erteilt werden: %2$s</string>
+    <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS wird benötigt. Erteile die Berechtigung, während Shizuku läuft.</string>
 </resources>

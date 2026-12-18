@@ -33,16 +33,84 @@ final class TimelineRestartMonitor {
 
     static void setEnabled(Context c, boolean enabled) {
         TimelineRecovery.preferences(c).edit().putBoolean(ENABLED, enabled)
-                .remove(BASELINE).remove(BASELINE_RUN).apply();
+                .remove(BASELINE).remove(BASELINE_RUN).remove(BASELINE_TIME).remove(SCANNED_AT).remove(PENDING).remove(LAST_AUTO_FAILURE).apply();
         if (enabled) ensureChannel(c);
     }
 
+    private static final String BASELINE_TIME = "restart_monitor_exit_baseline";
+    private static final String PENDING = "restart_monitor_pending";
+    private static final String LAST_AUTO_FAILURE = "restart_monitor_auto_failure";
+
     static void check(Context context) {
+        Context c = context.getApplicationContext();
+        if (!isEnabled(c) || checking || TimelineRecovery.isRunning() || TimelineAccessibilityService.isRepairRunning()) return;
+        if (ShizukuAutostartManager.hasPermission()) {
+            if (TimelineRecovery.preferences(c).getBoolean(PENDING, false)) attemptPending(c);
+            else checkWithShizuku(c);
+            return;
+        }
+        checkExitRecords(c);
+    }
+
+    private static void checkExitRecords(Context c) {
+        if (!isEnabled(c) || checking || TimelineRecovery.isRunning() || TimelineAccessibilityService.isRepairRunning()) return;
+        if (Build.VERSION.SDK_INT < 30 || c.checkSelfPermission("android.permission.DUMP")
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+        checking = true;
+        final long scanStarted = System.currentTimeMillis();
+        new Thread(() -> {
+            long latest = 0;
+            boolean read = false;
+            try {
+                android.app.ActivityManager am = (android.app.ActivityManager) c.getSystemService(Context.ACTIVITY_SERVICE);
+                for (android.app.ApplicationExitInfo info : am.getHistoricalProcessExitReasons("com.google.android.gms", 0, 0)) {
+                    if ("com.google.android.gms".equals(info.getProcessName())) latest = Math.max(latest, info.getTimestamp());
+                }
+                read = true;
+            } catch (Throwable ignored) { }
+            final long found = latest;
+            final boolean success = read;
+            MAIN.post(() -> {
+                checking = false;
+                if (!success || !isEnabled(c) || TimelineRecovery.isRunning() || TimelineAccessibilityService.isRepairRunning()) return;
+                SharedPreferences prefs = TimelineRecovery.preferences(c);
+                long baseline = prefs.contains(BASELINE_TIME)
+                        ? prefs.getLong(BASELINE_TIME, 0) : prefs.getLong(SCANNED_AT, 0);
+                long ownRun = Math.max(prefs.getLong(TimelineRecovery.LAST_RUN_AT, 0),
+                        prefs.getLong(TimelineRecovery.LAST_FINISHED_AT, 0));
+                boolean pending = TimelineMonitorPolicy.shouldMarkPending(prefs.getBoolean(PENDING, false), baseline, found, ownRun);
+                prefs.edit().putLong(BASELINE_TIME, scanStarted).putBoolean(PENDING, pending).apply();
+                if (pending) notifyUnavailable(c);
+            });
+        }, "gms-exit-monitor").start();
+    }
+
+    private static void attemptPending(Context c) {
+        long failedAt = TimelineRecovery.preferences(c).getLong(LAST_AUTO_FAILURE, 0);
+        long now = System.currentTimeMillis();
+        if (TimelineMonitorPolicy.inRetryCooldown(failedAt, now)) return;
+        TimelineRecovery.runDetected(c, result -> {
+            if (result == ShizukuTimelineService.COMPLETED) {
+                TimelineRecovery.preferences(c).edit().putBoolean(PENDING, false).remove(LAST_AUTO_FAILURE)
+                        .remove(BASELINE).remove(BASELINE_RUN)
+                        .putLong(BASELINE_TIME, System.currentTimeMillis())
+                        .putLong(SCANNED_AT, System.currentTimeMillis())
+                        .putLong("restart_monitor_last_run", System.currentTimeMillis()).apply();
+            } else {
+                TimelineRecovery.preferences(c).edit().putLong(LAST_AUTO_FAILURE, System.currentTimeMillis()).apply();
+                if (result == TimelineRecovery.UNAVAILABLE) { checkExitRecords(c); return; }
+            }
+            notifyResult(c, result);
+        });
+    }
+
+    private static void checkWithShizuku(Context context) {
         Context c = context.getApplicationContext();
         if (isEnabled(c)) ensureChannel(c);
         if (!isEnabled(c) || checking || TimelineRecovery.isRunning()
                 || !ShizukuAutostartManager.hasPermission()) return;
         checking = true;
+        final long scanStarted = System.currentTimeMillis();
         Shizuku.UserServiceArgs args = new Shizuku.UserServiceArgs(
                 new ComponentName(c, ShizukuTimelineService.class))
                 .tag("fcmguard-gms-monitor-v1").version(1).daemon(false)
@@ -56,22 +124,19 @@ final class TimelineRestartMonitor {
                 MAIN.removeCallbacks(timeout);
                 checking = false;
                 try { Shizuku.unbindUserService(args, this, true); } catch (Throwable ignored) {}
-                if (identity == null || !isEnabled(c) || TimelineRecovery.isRunning()) return;
+                if (!isEnabled(c) || TimelineRecovery.isRunning()) return;
+                if (identity == null) { checkExitRecords(c); return; }
                 SharedPreferences prefs = TimelineRecovery.preferences(c);
                 String old = prefs.getString(BASELINE, "");
                 long run = prefs.getLong(TimelineRecovery.LAST_RUN_AT, 0);
                 long oldRun = prefs.getLong(BASELINE_RUN, -1);
                 if (!prefs.edit().putString(BASELINE, identity).putLong(BASELINE_RUN, run)
-                        .putLong(SCANNED_AT, System.currentTimeMillis()).commit()) return;
+                        .putLong(SCANNED_AT, scanStarted).putLong(BASELINE_TIME, scanStarted).commit()) return;
                 int separator = identity.indexOf(':');
                 if (old.isEmpty() || separator < 0 || !old.startsWith(identity.substring(0, separator + 1))
                         || old.equals(identity) || oldRun != run) return;
-                TimelineRecovery.runDetected(c, result -> {
-                    // The recovery itself restarts GMS. Establish a fresh baseline next time.
-                    prefs.edit().remove(BASELINE).remove(BASELINE_RUN)
-                            .putLong("restart_monitor_last_run", System.currentTimeMillis()).apply();
-                    notifyResult(c, result);
-                });
+                prefs.edit().putBoolean(PENDING, true).apply();
+                attemptPending(c);
             }
             @Override public void onServiceConnected(ComponentName name, IBinder binder) {
                 if (done) return;
@@ -116,6 +181,56 @@ final class TimelineRestartMonitor {
         if (!boot.matches("[0-9a-fA-F-]{36}") || !bootEpoch.matches("[0-9]+") || fields.length < 20
                 || !fields[19].matches("[0-9]+")) return null;
         return boot + ":" + bootEpoch + ":" + fields[19];
+    }
+
+    static final String ACTION_REPAIR = "com.rsps1008.fcmguard.TIMELINE_REPAIR";
+    static final String ACTION_IGNORE = "com.rsps1008.fcmguard.TIMELINE_IGNORE";
+
+    static void ignore(Context c) {
+        TimelineRecovery.preferences(c).edit().putBoolean(PENDING, false)
+                .remove(LAST_AUTO_FAILURE).remove(BASELINE).remove(BASELINE_RUN).apply();
+        NotificationManager manager = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(427);
+    }
+
+    static void accessibilityCompleted(Context c, boolean fromNotification) {
+        TimelineRecovery.preferences(c).edit().putBoolean(PENDING, false)
+                .remove(LAST_AUTO_FAILURE).remove(BASELINE).remove(BASELINE_RUN)
+                .putLong(BASELINE_TIME, System.currentTimeMillis())
+                .putLong(TimelineRecovery.LAST_FINISHED_AT, System.currentTimeMillis())
+                .putLong(SCANNED_AT, System.currentTimeMillis())
+                .putLong("restart_monitor_last_run", System.currentTimeMillis()).apply();
+        if (fromNotification) notifyResult(c, ShizukuTimelineService.COMPLETED);
+        else {
+            NotificationManager manager = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+            if (manager != null) manager.cancel(427);
+            android.widget.Toast.makeText(c, R.string.timeline_accessibility_done, android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    private static void notifyUnavailable(Context c) {
+        NotificationManager manager = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
+        try {
+            ensureChannel(c);
+            Intent intent = new Intent(c, MainActivity.class);
+            PendingIntent pending = PendingIntent.getActivity(c, 0, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(c, CHANNEL) : new Notification.Builder(c);
+            Intent repairIntent = new Intent(c, TimelineAccessibilityActivity.class).setAction(ACTION_REPAIR);
+            PendingIntent repair = PendingIntent.getActivity(c, 428, repairIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            Intent ignoreIntent = new Intent(c, TimelineNotificationReceiver.class).setAction(ACTION_IGNORE);
+            PendingIntent ignore = PendingIntent.getBroadcast(c, 429, ignoreIntent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            manager.notify(427, builder.setSmallIcon(R.drawable.app_icon)
+                    .setContentTitle(c.getString(R.string.timeline_restart_channel))
+                    .setContentText(c.getString(R.string.timeline_restart_shizuku_unavailable))
+                    .addAction(0, c.getString(R.string.timeline_notification_repair), repair)
+                    .addAction(0, c.getString(R.string.timeline_notification_ignore), ignore)
+                    .setAutoCancel(true).setContentIntent(pending).build());
+        } catch (Throwable ignored) { }
     }
 
     private static void notifyResult(Context c, int result) {

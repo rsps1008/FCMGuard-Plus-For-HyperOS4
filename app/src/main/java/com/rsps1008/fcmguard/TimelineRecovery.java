@@ -46,6 +46,7 @@ final class TimelineRecovery {
     static final String LAST_DAY = "last_attempt_day";
     static final String RESULT = "last_result";
     static final String LAST_RUN_AT = "last_run_at";
+    static final String LAST_FINISHED_AT = "last_finished_at";
     static final String LAST_LOG = "last_log";
     static final int NO_RESULT = -1;
     static final int RUNNING = -2;
@@ -324,6 +325,9 @@ final class TimelineRecovery {
         active = null;
         handler.removeCallbacks(attempt.timeout);
         handler.removeCallbacks(attempt.executionTimeout);
+        if (attempt.started && !attempt.assistantOnly && result != NO_RESULT) {
+            prefs.edit().putLong(LAST_FINISHED_AT, System.currentTimeMillis()).apply();
+        }
         if (result != NO_RESULT && !attempt.assistantOnly) {
             record(attempt.requestedAt, attempt.manual && result == UNAVAILABLE
                     ? ShizukuTimelineService.FAILED : result, log);
