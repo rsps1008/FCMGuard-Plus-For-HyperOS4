@@ -17,6 +17,8 @@ import android.widget.Toast;
 public final class TimelineAccessibilityService extends AccessibilityService {
     static volatile TimelineAccessibilityService instance;
     private static final String[] PACKAGES = {"com.google.android.apps.maps", "com.google.android.gms"};
+    private static final long MAPS_START_TIMEOUT_MS = 5000;
+    private static final long MAPS_FOREGROUND_MS = 20000;
     private static final String[] STOP = {"強制停止", "強行停止", "强制停止", "强行停止", "Force stop", "結束運行", "结束运行", "結束執行", "结束执行", "停止運行", "停止运行", "Forcer l’arrêt", "Forcer l\'arrêt", "강제 종료", "Forzar detención", "Forzar cierre", "Forçar paragem", "Forçar parada", "Stopp erzwingen", "Остановить", "Принудительно остановить"};
     private final Handler handler = new Handler(Looper.getMainLooper());
     private int step = -1;
@@ -166,26 +168,39 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         startActivity(maps.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
         long launchedAt = android.os.SystemClock.elapsedRealtime();
         restoreAfterLaunch = new Runnable() {
+            private long mapsSeenAt = -1;
             @Override public void run() {
                 if (step < 0) { restoreAfterLaunch = null; return; }
-                long elapsed = android.os.SystemClock.elapsedRealtime() - launchedAt;
-                AccessibilityNodeInfo root = screenAvailable() ? getRootInActiveWindow() : null;
-                if (!screenAvailable() || (elapsed >= 2000 && (root == null
-                        || !PACKAGES[0].contentEquals(String.valueOf(root.getPackageName()))))) {
+                try {
+                    long now = android.os.SystemClock.elapsedRealtime();
+                    if (!screenAvailable()) { restoreAfterLaunch = null; abort(); return; }
+                    AccessibilityNodeInfo root = getRootInActiveWindow();
+                    boolean mapsForeground = root != null
+                            && PACKAGES[0].contentEquals(String.valueOf(root.getPackageName()));
+                    if (mapsForeground && mapsSeenAt < 0) mapsSeenAt = now;
+                    if ((mapsSeenAt < 0 && now - launchedAt >= MAPS_START_TIMEOUT_MS)
+                            || (mapsSeenAt >= 0 && !mapsForeground)) {
+                        restoreAfterLaunch = null;
+                        abort();
+                        return;
+                    }
+                    if (mapsSeenAt < 0 || now - mapsSeenAt < MAPS_FOREGROUND_MS) {
+                        handler.postDelayed(this, 700);
+                        return;
+                    }
+                    restoreAfterLaunch = null;
+                    boolean restored = TimelineDisplayDensity.restore(TimelineAccessibilityService.this);
+                    step = -1;
+                    if (!restored) {
+                        TimelineDisplayDensity.notifyRestoreRequired(TimelineAccessibilityService.this);
+                        Toast.makeText(TimelineAccessibilityService.this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+                        return;
+                    }
+                    TimelineRestartMonitor.accessibilityCompleted(TimelineAccessibilityService.this, notificationRequest);
+                } catch (Throwable error) {
                     restoreAfterLaunch = null;
                     abort();
-                    return;
                 }
-                if (elapsed < 20000) { handler.postDelayed(this, 700); return; }
-                restoreAfterLaunch = null;
-                boolean restored = TimelineDisplayDensity.restore(TimelineAccessibilityService.this);
-                step = -1;
-                if (!restored) {
-                    TimelineDisplayDensity.notifyRestoreRequired(TimelineAccessibilityService.this);
-                    Toast.makeText(TimelineAccessibilityService.this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
-                    return;
-                }
-                TimelineRestartMonitor.accessibilityCompleted(TimelineAccessibilityService.this, notificationRequest);
             }
         };
         handler.post(restoreAfterLaunch);
