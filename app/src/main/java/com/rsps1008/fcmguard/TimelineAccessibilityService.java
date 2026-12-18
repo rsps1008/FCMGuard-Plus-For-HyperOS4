@@ -194,9 +194,11 @@ public final class TimelineAccessibilityService extends AccessibilityService {
                     if (!restored) {
                         TimelineDisplayDensity.notifyRestoreRequired(TimelineAccessibilityService.this);
                         Toast.makeText(TimelineAccessibilityService.this, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+                        disableAccessibilityAfterUse();
                         return;
                     }
                     TimelineRestartMonitor.accessibilityCompleted(TimelineAccessibilityService.this, notificationRequest);
+                    disableAccessibilityAfterUse();
                 } catch (Throwable error) {
                     restoreAfterLaunch = null;
                     abort();
@@ -217,5 +219,10 @@ public final class TimelineAccessibilityService extends AccessibilityService {
         boolean restored = TimelineDisplayDensity.restore(this);
         if (!restored) TimelineDisplayDensity.notifyRestoreRequired(this);
         Toast.makeText(this, restored ? R.string.timeline_recovery_failed : R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+        disableAccessibilityAfterUse();
+    }
+
+    private void disableAccessibilityAfterUse() {
+        if (TimelineRecovery.shouldDisableAccessibilityAfterUse(this)) disableSelf();
     }
 }

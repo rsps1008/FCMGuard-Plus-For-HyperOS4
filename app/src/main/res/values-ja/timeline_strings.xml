@@ -53,4 +53,5 @@
     <string name="timeline_section_restart">GMS 再起動の監視</string>
     <string name="timeline_density_restored">表示密度を復元しました。</string>
     <string name="timeline_recovery_busy">別の修復を実行中です。しばらくしてから再試行してください。</string>
+    <string name="timeline_accessibility_disable_after_use">修復後にユーザー補助をオフにする</string>
 </resources>

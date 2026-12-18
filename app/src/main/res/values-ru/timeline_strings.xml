@@ -53,4 +53,5 @@
     <string name="timeline_section_restart">Наблюдение за перезапуском GMS</string>
     <string name="timeline_density_restored">Плотность экрана восстановлена.</string>
     <string name="timeline_recovery_busy">Выполняется другое исправление. Повторите попытку позже.</string>
+    <string name="timeline_accessibility_disable_after_use">Отключать специальные возможности после исправления</string>
 </resources>

@@ -54,4 +54,5 @@
     <string name="timeline_section_restart">GMS restart monitoring</string>
     <string name="timeline_density_restored">Display density restored.</string>
     <string name="timeline_recovery_busy">Another repair is in progress. Please try again later.</string>
+    <string name="timeline_accessibility_disable_after_use">Turn off accessibility after repair</string>
 </resources>

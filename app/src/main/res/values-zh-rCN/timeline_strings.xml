@@ -54,4 +54,5 @@
     <string name="timeline_section_restart">GMS 重启监控</string>
     <string name="timeline_density_restored">显示密度已恢复。</string>
     <string name="timeline_recovery_busy">另一项修复仍在执行，请稍后重试。</string>
+    <string name="timeline_accessibility_disable_after_use">修复后自动关闭无障碍服务</string>
 </resources>

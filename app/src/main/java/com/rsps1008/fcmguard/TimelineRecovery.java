@@ -43,6 +43,7 @@ final class TimelineRecovery {
     private static final String ENABLED = "enabled";
     private static final String MINUTE = "minute_of_day";
     private static final String ASSISTANT_SWITCH_ENABLED = "assistant_switch_enabled";
+    private static final String ACCESSIBILITY_DISABLE_AFTER_USE = "accessibility_disable_after_use";
     private static final String ASSISTANT_PACKAGE = "assistant_package";
     static final String DEFAULT_ASSISTANT_PACKAGE = "com.openai.chatgpt";
     static final String GOOGLE_ASSISTANT_PACKAGE = "com.google.android.googlequicksearchbox";
@@ -103,6 +104,14 @@ final class TimelineRecovery {
 
     static boolean isAssistantSwitchEnabled(Context context) {
         return preferences(context).getBoolean(ASSISTANT_SWITCH_ENABLED, true);
+    }
+
+    static boolean shouldDisableAccessibilityAfterUse(Context context) {
+        return preferences(context).getBoolean(ACCESSIBILITY_DISABLE_AFTER_USE, false);
+    }
+
+    static void setDisableAccessibilityAfterUse(Context context, boolean enabled) {
+        preferences(context).edit().putBoolean(ACCESSIBILITY_DISABLE_AFTER_USE, enabled).apply();
     }
 
     static void setAssistantSwitchEnabled(Context context, boolean enabled) {

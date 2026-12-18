@@ -53,4 +53,5 @@
     <string name="timeline_section_restart">GMS-Neustartüberwachung</string>
     <string name="timeline_density_restored">Anzeigedichte wiederhergestellt.</string>
     <string name="timeline_recovery_busy">Eine andere Reparatur läuft noch. Bitte später erneut versuchen.</string>
+    <string name="timeline_accessibility_disable_after_use">Bedienungshilfe nach der Reparatur deaktivieren</string>
 </resources>

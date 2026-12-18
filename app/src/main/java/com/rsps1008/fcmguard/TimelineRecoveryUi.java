@@ -33,6 +33,7 @@ final class TimelineRecoveryUi {
     private final Switch restartToggle;
     private final Button time;
     private final Switch assistantSwitch;
+    private final Switch accessibilityDisableAfterUse;
     private final Button assistantPicker;
     private final TextView status;
     private final TextView lastRun;
@@ -51,6 +52,10 @@ final class TimelineRecoveryUi {
         restartToggle = activity.findViewById(R.id.timelineRestartSwitch);
         time = activity.findViewById(R.id.timelineRecoveryTime);
         assistantSwitch = activity.findViewById(R.id.timelineAssistantSwitch);
+        accessibilityDisableAfterUse = activity.findViewById(R.id.timelineAccessibilityDisableAfterUse);
+        accessibilityDisableAfterUse.setOnCheckedChangeListener((button, checked) -> {
+            if (!rendering) TimelineRecovery.setDisableAccessibilityAfterUse(activity, checked);
+        });
         assistantPicker = activity.findViewById(R.id.timelineAssistantPicker);
         status = activity.findViewById(R.id.timelineRecoveryStatus);
         lastRun = activity.findViewById(R.id.timelineRecoveryLastRun);
@@ -352,6 +357,7 @@ final class TimelineRecoveryUi {
                 : activity.getString(R.string.timeline_restart_last_run,
                     formatDateTime(activity, restartRun)));
         assistantSwitch.setChecked(assistantEnabled);
+        accessibilityDisableAfterUse.setChecked(TimelineRecovery.shouldDisableAccessibilityAfterUse(activity));
         rendering = false;
 
         String selectedPkg = TimelineRecovery.assistantPackage(activity);
