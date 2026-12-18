@@ -190,8 +190,9 @@ final class TimelineRestartMonitor {
             long bootEpoch = Long.parseLong(parts[1]);
             long ticks = Long.parseLong(parts[2]);
             long startEpoch = bootEpoch + ticks / 100L;
-            return new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.getDefault())
-                    .format(new java.util.Date(startEpoch * 1000L));
+            java.util.Date date = new java.util.Date(startEpoch * 1000L);
+            return android.text.format.DateFormat.getDateFormat(c).format(date) + " "
+                    + android.text.format.DateFormat.getTimeFormat(c).format(date);
         } catch (NumberFormatException ignored) { return ""; }
     }
 

@@ -15,8 +15,6 @@ import android.widget.Toast;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
 
 final class TimelineRecoveryUi {
     static final int REQUEST_CODE = 42602;
@@ -326,7 +324,7 @@ final class TimelineRecoveryUi {
         restartLastRun.setText(restartRun == 0
                 ? activity.getString(R.string.timeline_restart_last_run_unknown)
                 : activity.getString(R.string.timeline_restart_last_run,
-                    new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date(restartRun))));
+                    formatDateTime(activity, restartRun)));
         assistantSwitch.setChecked(assistantEnabled);
         rendering = false;
 
@@ -377,5 +375,10 @@ final class TimelineRecoveryUi {
                 || result == TimelineRecovery.UNAVAILABLE
                 || (result == TimelineRecovery.RUNNING && !running);
         log.setVisibility(failed ? View.VISIBLE : View.GONE);
+    }
+
+    static String formatDateTime(Activity activity, long millis) {
+        Date date = new Date(millis);
+        return DateFormat.getDateFormat(activity).format(date) + " " + DateFormat.getTimeFormat(activity).format(date);
     }
 }
