@@ -143,8 +143,11 @@ final class TimelineRecoveryUi {
             else preparePermissions(ENABLE_SCHEDULE);
         } else {
             if (manual) TimelineRecovery.recordManualPermissionFailure(activity);
-            Toast.makeText(activity, assistantRepair ? R.string.timeline_assistant_repair_shizuku
-                    : R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
+            int message = requestCode == ACCESSIBILITY_REQUEST_CODE
+                    ? R.string.shizuku_access_denied
+                    : assistantRepair ? R.string.timeline_assistant_repair_shizuku
+                    : R.string.timeline_recovery_shizuku;
+            Toast.makeText(activity, message, Toast.LENGTH_LONG).show();
         }
     }
 
@@ -269,8 +272,19 @@ final class TimelineRecoveryUi {
         }
         ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(ACCESSIBILITY_REQUEST_CODE);
         if (state == ShizukuAutostartManager.RequestState.GRANTED) preparePermissions(START_ACCESSIBILITY);
-        else if (state != ShizukuAutostartManager.RequestState.REQUESTED)
-            Toast.makeText(activity, R.string.timeline_accessibility_secure_required, Toast.LENGTH_LONG).show();
+        else if (state != ShizukuAutostartManager.RequestState.REQUESTED) {
+            int message;
+            if (state == ShizukuAutostartManager.RequestState.NOT_RUNNING) {
+                message = R.string.timeline_recovery_shizuku;
+            } else if (state == ShizukuAutostartManager.RequestState.DENIED) {
+                message = R.string.shizuku_access_denied;
+            } else if (state == ShizukuAutostartManager.RequestState.UNSUPPORTED) {
+                message = R.string.shizuku_not_supported;
+            } else {
+                message = R.string.timeline_accessibility_secure_required;
+            }
+            Toast.makeText(activity, message, Toast.LENGTH_LONG).show();
+        }
     }
 
     private void permissionsReady(int action) {
