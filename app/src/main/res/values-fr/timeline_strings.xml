@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">Voir le journal d’erreur</string>
     <string name="timeline_recovery_no_log">Aucun journal de diagnostic n’a été enregistré pour cette exécution.</string>
     <string name="timeline_restart_title">Réparer la chronologie après un redémarrage de GMS</string>
-    <string name="timeline_restart_summary">Vérification environ toutes les 30 minutes pendant la protection. Un redémarrage de GMS déclenche une tentative via Shizuku sans prouver une panne de la chronologie.</string>
+    <string name="timeline_restart_summary">Vérifie environ toutes les 30 minutes pendant la protection. Shizuku peut réparer lorsque l’écran est éteint ou verrouillé. Sinon, une réparation manuelle est proposée. Un redémarrage ne prouve pas une panne de la chronologie.</string>
     <string name="timeline_restart_channel">Réparation automatique de la chronologie</string>
     <string name="timeline_restart_success">GMS a redémarré ; la procédure est terminée.</string>
     <string name="timeline_restart_failed">GMS a redémarré ; la réparation a échoué ou est indisponible.</string>
@@ -45,4 +45,5 @@
     <string name="timeline_recovery_binding_failed">Échec de l’opération Shizuku (%1$s).</string>
     <string name="timeline_recovery_record_failed">Impossible d’enregistrer le suivi de récupération. Aucune commande n’a été lancée.</string>
     <string name="timeline_restore_density">Restaurer la densité d’affichage</string>
+    <string name="timeline_restart_pending">GMS a redémarré. La réparation attend que l’écran soit éteint ou verrouillé. Vous pouvez aussi choisir Réparer.</string>
 </resources>

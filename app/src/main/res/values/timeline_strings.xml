@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">View failure log</string>
     <string name="timeline_recovery_no_log">No diagnostic log was saved for this run.</string>
     <string name="timeline_restart_title">Auto-repair Timeline after GMS restarts</string>
-    <string name="timeline_restart_summary">Checks about every 30 minutes while protection runs. A GMS restart triggers a best-effort Timeline repair using Shizuku; this does not prove Timeline was broken.</string>
+    <string name="timeline_restart_summary">Checks about every 30 minutes while protection runs. Shizuku can repair when the screen is off or locked. Otherwise a notification offers manual repair. A restart does not prove Timeline was broken.</string>
     <string name="timeline_restart_channel">Timeline auto-repair</string>
     <string name="timeline_restart_success">GMS restarted; Timeline repair completed.</string>
     <string name="timeline_restart_failed">GMS restarted; Timeline repair failed or was unavailable.</string>
@@ -46,4 +46,5 @@
     <string name="timeline_recovery_binding_failed">Shizuku operation failed (%1$s).</string>
     <string name="timeline_recovery_record_failed">Could not save the recovery record. No commands were started.</string>
     <string name="timeline_restore_density">Restore display density</string>
+    <string name="timeline_restart_pending">GMS restarted. Repair is pending until the screen is off or locked, or you choose Repair.</string>
 </resources>

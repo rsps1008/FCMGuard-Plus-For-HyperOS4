@@ -249,19 +249,22 @@ final class TimelineRecovery {
     }
 
     static Runnable runScheduled(Context context, long configuredAt, Completion completion) {
-        return get(context).startAttempt(false, false, configuredAt, completion);
+        return get(context).startAttempt(false, false, false, configuredAt, completion);
     }
 
     static void runManual(Context context) {
-        get(context).startAttempt(true, false, 0, result -> {});
+        Context app = context.getApplicationContext();
+        get(context).startAttempt(true, false, false, 0, result -> {
+            if (result == ShizukuTimelineService.COMPLETED) TimelineRestartMonitor.manualCompleted(app);
+        });
     }
 
     static void runDetected(Context context, Completion completion) {
-        get(context).startAttempt(true, false, 0, completion);
+        get(context).startAttempt(true, false, true, 0, completion);
     }
 
     static void runAssistantRepair(Context context, Completion completion) {
-        get(context).startAttempt(true, true, 0, completion);
+        get(context).startAttempt(true, true, false, 0, completion);
     }
 
     static void recordManualPermissionFailure(Context context) {
@@ -289,7 +292,7 @@ final class TimelineRecovery {
         return prefs.getLong(LAST_DAY, 0) == day ? 0 : day;
     }
 
-    private synchronized Runnable startAttempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
+    private synchronized Runnable startAttempt(boolean manual, boolean assistantOnly, boolean requireIdle, long configuredAt, Completion completion) {
         if (!manual && eligibleDay(configuredAt) == 0) {
             completion.finish(NO_RESULT);
             return () -> {};
@@ -302,9 +305,13 @@ final class TimelineRecovery {
             completion.finish(UNAVAILABLE);
             return () -> {};
         }
-        Attempt attempt = new Attempt(manual, assistantOnly, configuredAt, completion);
+        if (requireIdle && !TimelineRestartMonitor.isIdle(appContext)) {
+            completion.finish(NO_RESULT);
+            return () -> {};
+        }
+        Attempt attempt = new Attempt(manual, assistantOnly, requireIdle, configuredAt, completion);
         active = attempt;
-        if (manual && !assistantOnly) record(attempt.requestedAt, RUNNING, "");
+        if (manual && !assistantOnly && !requireIdle) record(attempt.requestedAt, RUNNING, "");
         handler.postDelayed(attempt.timeout, BIND_TIMEOUT_MS);
         try {
             Shizuku.bindUserService(args, attempt);
@@ -360,6 +367,7 @@ final class TimelineRecovery {
     private final class Attempt implements ServiceConnection {
         private final boolean manual;
         private final boolean assistantOnly;
+        private final boolean requireIdle;
         private final long configuredAt;
         private final Completion completion;
         private final long requestedAt = System.currentTimeMillis();
@@ -368,9 +376,10 @@ final class TimelineRecovery {
         private volatile boolean started;
         private boolean timedOut;
 
-        Attempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
+        Attempt(boolean manual, boolean assistantOnly, boolean requireIdle, long configuredAt, Completion completion) {
             this.manual = manual;
             this.assistantOnly = assistantOnly;
+            this.requireIdle = requireIdle;
             this.configuredAt = configuredAt;
             this.completion = completion;
         }
@@ -378,6 +387,10 @@ final class TimelineRecovery {
         @Override public void onServiceConnected(ComponentName name, IBinder binder) {
             if (active != this || started) return;
             handler.removeCallbacks(timeout);
+            if (requireIdle && !TimelineRestartMonitor.isIdle(appContext)) {
+                finish(this, NO_RESULT, "");
+                return;
+            }
             long day = manual ? 0 : eligibleDay(configuredAt);
             if (!manual && day == 0) {
                 finish(this, NO_RESULT, "");
@@ -388,6 +401,7 @@ final class TimelineRecovery {
                 return;
             }
             started = true;
+            if (requireIdle) record(requestedAt, RUNNING, "");
             handler.postDelayed(executionTimeout, ShizukuTimelineService.BINDER_TIMEOUT_MS);
             IShizukuTimelineService service = IShizukuTimelineService.Stub.asInterface(binder);
             new Thread(() -> {

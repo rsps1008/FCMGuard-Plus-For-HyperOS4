@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">Fehlerprotokoll anzeigen</string>
     <string name="timeline_recovery_no_log">Für diese Ausführung wurde kein Diagnoseprotokoll gespeichert.</string>
     <string name="timeline_restart_title">Zeitachse nach GMS-Neustart automatisch reparieren</string>
-    <string name="timeline_restart_summary">Prüfung etwa alle 30 Minuten während des Schutzes. Ein GMS-Neustart löst einen Reparaturversuch über Shizuku aus und beweist keinen Fehler der Zeitachse.</string>
+    <string name="timeline_restart_summary">Prüft während des Schutzes etwa alle 30 Minuten. Shizuku kann bei ausgeschaltetem oder gesperrtem Bildschirm reparieren. Sonst wird eine manuelle Reparatur angeboten. Ein Neustart belegt keinen Zeitachsenfehler.</string>
     <string name="timeline_restart_channel">Automatische Zeitachsen-Reparatur</string>
     <string name="timeline_restart_success">GMS wurde neu gestartet; der Reparaturablauf ist abgeschlossen.</string>
     <string name="timeline_restart_failed">GMS wurde neu gestartet; die Reparatur ist fehlgeschlagen oder nicht verfügbar.</string>
@@ -45,4 +45,5 @@
     <string name="timeline_recovery_binding_failed">Shizuku-Vorgang fehlgeschlagen (%1$s).</string>
     <string name="timeline_recovery_record_failed">Der Wiederherstellungsbericht konnte nicht gespeichert werden. Es wurden keine Befehle gestartet.</string>
     <string name="timeline_restore_density">Anzeigedichte wiederherstellen</string>
+    <string name="timeline_restart_pending">GMS wurde neu gestartet. Die Reparatur wartet auf einen ausgeschalteten oder gesperrten Bildschirm. Du kannst auch „Reparieren“ wählen.</string>
 </resources>

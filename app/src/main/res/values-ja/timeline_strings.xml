@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">失敗ログを表示</string>
     <string name="timeline_recovery_no_log">この実行の診断ログは保存されていません。</string>
     <string name="timeline_restart_title">GMS 再起動後にタイムラインを自動修復</string>
-    <string name="timeline_restart_summary">保護サービスの動作中、約 30 分ごとに確認します。GMS の再起動時に Shizuku で修復を試みます。再起動はタイムラインの異常を証明するものではありません。</string>
+    <string name="timeline_restart_summary">保護中は約 30 分ごとに確認します。画面の消灯またはロック時に Shizuku で修復できます。それ以外は手動修復を通知します。再起動だけではタイムラインの不具合は確定しません。</string>
     <string name="timeline_restart_channel">タイムラインの自動修復</string>
     <string name="timeline_restart_success">GMS の再起動を検出し、修復処理が完了しました。</string>
     <string name="timeline_restart_failed">GMS の再起動を検出しましたが、修復に失敗したか利用できません。</string>
@@ -45,4 +45,5 @@
     <string name="timeline_recovery_binding_failed">Shizuku の操作に失敗しました（%1$s）。</string>
     <string name="timeline_recovery_record_failed">復旧記録を保存できませんでした。コマンドは実行されていません。</string>
     <string name="timeline_restore_density">表示密度を復元</string>
+    <string name="timeline_restart_pending">GMS が再起動しました。画面の消灯またはロック時に修復を試みます。「修復」から手動実行もできます。</string>
 </resources>

@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">查看失敗紀錄</string>
     <string name="timeline_recovery_no_log">這次執行沒有留下診斷紀錄。</string>
     <string name="timeline_restart_title">GMS 重啟後自動修復時間軸</string>
-    <string name="timeline_restart_summary">保護服務運作時約每 30 分鐘檢查一次。偵測到 GMS 重啟時透過 Shizuku 嘗試修復時間軸；GMS 重啟不代表時間軸一定失效。</string>
+    <string name="timeline_restart_summary">保護執行期間約每 30 分鐘檢查一次。螢幕關閉或鎖定時可透過 Shizuku 修復，其他時候會通知手動修復。重新啟動不代表時間軸一定異常。</string>
     <string name="timeline_restart_channel">時間軸自動修復</string>
     <string name="timeline_restart_success">偵測到 GMS 重啟，時間軸修復流程已完成。</string>
     <string name="timeline_restart_failed">偵測到 GMS 重啟，時間軸修復失敗或無法執行。</string>
@@ -46,4 +46,5 @@
     <string name="timeline_recovery_binding_failed">Shizuku 操作失敗（%1$s）。</string>
     <string name="timeline_recovery_record_failed">無法儲存復原記錄，未執行指令。</string>
     <string name="timeline_restore_density">還原顯示密度</string>
+    <string name="timeline_restart_pending">GMS 已重新啟動。螢幕關閉或鎖定時將嘗試修復，也可手動選擇修復。</string>
 </resources>

@@ -164,7 +164,7 @@ final class TimelineRecoveryUi {
         render();
     }
 
-    private void requestManualRun() {
+    void requestManualRun() {
         if (TimelineRecovery.isRunning()) return;
         ShizukuAutostartManager.RequestState state =
                 ShizukuAutostartManager.requestPermission(MANUAL_REQUEST_CODE);
@@ -369,6 +369,7 @@ final class TimelineRecoveryUi {
             case ShizukuTimelineService.FAILED: message = R.string.timeline_recovery_failed; break;
             case ShizukuTimelineService.RESTORE_FAILED: message = R.string.timeline_recovery_restore_failed; break;
         }
+        if (!running && TimelineRestartMonitor.isPending(activity)) message = R.string.timeline_restart_pending;
         status.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
         if (message != 0) status.setText(message);
         boolean failed = result == ShizukuTimelineService.FAILED

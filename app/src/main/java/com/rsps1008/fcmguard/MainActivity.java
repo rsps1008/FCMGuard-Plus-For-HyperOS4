@@ -167,6 +167,10 @@ public class MainActivity extends Activity {
             Shizuku.addRequestPermissionResultListener(shizukuPermissionListener);
         }
         updateShizukuAccessUi();
+        if (TimelineRestartMonitor.ACTION_REPAIR.equals(getIntent().getAction()) && savedInstanceState == null) {
+            getIntent().setAction(null);
+            timelineUi.requestManualRun();
+        }
     }
 
     @Override protected void onResume() {

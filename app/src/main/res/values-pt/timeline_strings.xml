@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">Ver registo de falha</string>
     <string name="timeline_recovery_no_log">Não foi guardado um registo de diagnóstico para esta execução.</string>
     <string name="timeline_restart_title">Reparar cronologia após reinício do GMS</string>
-    <string name="timeline_restart_summary">Verifica aproximadamente a cada 30 minutos enquanto a proteção estiver ativa. Um reinício do GMS inicia uma tentativa via Shizuku, mas não prova falha na cronologia.</string>
+    <string name="timeline_restart_summary">Verifica cerca de cada 30 minutos durante a proteção. O Shizuku pode reparar com o ecrã desligado ou bloqueado. Caso contrário, oferece reparação manual. Um reinício não comprova falha da Linha cronológica.</string>
     <string name="timeline_restart_channel">Reparação automática da cronologia</string>
     <string name="timeline_restart_success">O GMS reiniciou; o processo de reparação terminou.</string>
     <string name="timeline_restart_failed">O GMS reiniciou; a reparação falhou ou estava indisponível.</string>
@@ -45,4 +45,5 @@
     <string name="timeline_recovery_binding_failed">A operação Shizuku falhou (%1$s).</string>
     <string name="timeline_recovery_record_failed">Não foi possível guardar o registo de recuperação. Nenhum comando foi iniciado.</string>
     <string name="timeline_restore_density">Restaurar densidade do ecrã</string>
+    <string name="timeline_restart_pending">O GMS reiniciou. A reparação aguarda que o ecrã esteja desligado ou bloqueado. Também pode selecionar Reparar.</string>
 </resources>

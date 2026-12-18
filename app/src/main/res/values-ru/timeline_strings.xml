@@ -22,7 +22,7 @@
     <string name="timeline_recovery_log">Открыть журнал ошибки</string>
     <string name="timeline_recovery_no_log">Для этого запуска журнал диагностики не сохранён.</string>
     <string name="timeline_restart_title">Автовосстановление хронологии после перезапуска GMS</string>
-    <string name="timeline_restart_summary">Проверка примерно каждые 30 минут во время работы защиты. Перезапуск GMS запускает попытку восстановления через Shizuku, но не доказывает сбой хронологии.</string>
+    <string name="timeline_restart_summary">Проверка выполняется примерно каждые 30 минут во время защиты. Shizuku может исправить проблему при выключенном или заблокированном экране. Иначе доступно уведомление для ручного исправления. Перезапуск не доказывает сбой хронологии.</string>
     <string name="timeline_restart_channel">Автовосстановление хронологии</string>
     <string name="timeline_restart_success">GMS перезапущен; процедура восстановления завершена.</string>
     <string name="timeline_restart_failed">GMS перезапущен; восстановление не удалось или недоступно.</string>
@@ -45,4 +45,5 @@
     <string name="timeline_recovery_binding_failed">Ошибка операции Shizuku (%1$s).</string>
     <string name="timeline_recovery_record_failed">Не удалось сохранить запись восстановления. Команды не запускались.</string>
     <string name="timeline_restore_density">Восстановить плотность экрана</string>
+    <string name="timeline_restart_pending">GMS перезапущен. Исправление ожидает выключения или блокировки экрана. Можно также нажать «Исправить».</string>
 </resources>
