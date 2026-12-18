@@ -53,4 +53,5 @@
     <string name="timeline_section_location">定位紀錄</string>
     <string name="timeline_section_restart">GMS 重啟監控</string>
     <string name="timeline_density_restored">顯示密度已還原。</string>
+    <string name="timeline_recovery_busy">另一項修復仍在執行，請稍候再試。</string>
 </resources>

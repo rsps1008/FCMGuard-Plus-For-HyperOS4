@@ -58,6 +58,7 @@ final class TimelineRecovery {
     static final int NO_RESULT = -1;
     static final int RUNNING = -2;
     static final int UNAVAILABLE = -3;
+    static final int BUSY = -4;
     private static final long BIND_TIMEOUT_MS = 15_000;
     private static volatile TimelineRecovery instance;
 
@@ -321,16 +322,19 @@ final class TimelineRecovery {
             completion.finish(NO_RESULT);
             return () -> {};
         }
-        if (!densityOnly && !assistantOnly && !isBusy() && (hasPendingDensity(appContext)
+        if (active != null || TimelineAccessibilityService.isRepairRunning()) {
+            completion.finish(BUSY);
+            return () -> {};
+        }
+        if (!densityOnly && !assistantOnly && (hasPendingDensity(appContext)
                 || TimelineDisplayDensity.hasPending(appContext))) {
             record(System.currentTimeMillis(), ShizukuTimelineService.RESTORE_FAILED,
                     appContext.getString(R.string.timeline_recovery_restore_failed));
             completion.finish(ShizukuTimelineService.RESTORE_FAILED);
             return () -> {};
         }
-        if (active != null || TimelineAccessibilityService.isRepairRunning()
-                || !ShizukuAutostartManager.hasPermission()) {
-            if (active == null && !assistantOnly && !densityOnly) {
+        if (!ShizukuAutostartManager.hasPermission()) {
+            if (!assistantOnly && !densityOnly) {
                 record(System.currentTimeMillis(), manual ? ShizukuTimelineService.FAILED : UNAVAILABLE,
                         appContext.getString(R.string.timeline_recovery_shizuku));
             }

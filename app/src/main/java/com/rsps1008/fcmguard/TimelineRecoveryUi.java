@@ -153,8 +153,10 @@ final class TimelineRecoveryUi {
     private void runDensityRestore() {
         TimelineRecovery.restoreDensity(activity, result -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
-            Toast.makeText(activity, result == ShizukuTimelineService.COMPLETED
-                    ? R.string.timeline_density_restored : R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+            int message = result == ShizukuTimelineService.COMPLETED ? R.string.timeline_density_restored
+                    : result == TimelineRecovery.BUSY ? R.string.timeline_recovery_busy
+                    : R.string.timeline_recovery_restore_failed;
+            Toast.makeText(activity, message, Toast.LENGTH_LONG).show();
             render();
         });
         render();

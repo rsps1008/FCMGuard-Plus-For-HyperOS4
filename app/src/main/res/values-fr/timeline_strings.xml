@@ -52,4 +52,5 @@
     <string name="timeline_section_location">Historique des positions</string>
     <string name="timeline_section_restart">Surveillance des redémarrages GMS</string>
     <string name="timeline_density_restored">Densité d’affichage restaurée.</string>
+    <string name="timeline_recovery_busy">Une autre réparation est en cours. Réessayez plus tard.</string>
 </resources>

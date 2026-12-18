@@ -53,4 +53,5 @@
     <string name="timeline_section_location">Location History</string>
     <string name="timeline_section_restart">GMS restart monitoring</string>
     <string name="timeline_density_restored">Display density restored.</string>
+    <string name="timeline_recovery_busy">Another repair is in progress. Please try again later.</string>
 </resources>

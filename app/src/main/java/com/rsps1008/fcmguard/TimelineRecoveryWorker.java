@@ -21,7 +21,8 @@ public final class TimelineRecoveryWorker extends ListenableWorker {
         return CallbackToFutureAdapter.getFuture(completer -> {
             long configuredAt = getInputData().getLong(TimelineRecovery.CONFIGURED_AT, 0);
             Runnable cancel = TimelineRecovery.runScheduled(getApplicationContext(), configuredAt, result ->
-                    completer.set(result == TimelineRecovery.UNAVAILABLE ? Result.retry() : Result.success()));
+                    completer.set(result == TimelineRecovery.UNAVAILABLE || result == TimelineRecovery.BUSY
+                            ? Result.retry() : Result.success()));
             completer.addCancellationListener(() -> main.post(cancel), Runnable::run);
             return "Timeline recovery";
         });

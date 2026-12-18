@@ -113,7 +113,10 @@ final class TimelineRestartMonitor {
         long now = System.currentTimeMillis();
         if (TimelineMonitorPolicy.inRetryCooldown(failedAt, now)) return;
         TimelineRecovery.runDetected(c, result -> {
-            if (result == TimelineRecovery.NO_RESULT) { notifyPending(c); return; }
+            if (result == TimelineRecovery.NO_RESULT || result == TimelineRecovery.BUSY) {
+                notifyPending(c);
+                return;
+            }
             if (result == ShizukuTimelineService.COMPLETED) {
                 TimelineRecovery.preferences(c).edit().putBoolean(PENDING, false).remove(LAST_AUTO_FAILURE)
                         .remove(BASELINE).remove(BASELINE_RUN).remove(NOTIFIED)

@@ -52,4 +52,5 @@
     <string name="timeline_section_location">Historial de ubicaciones</string>
     <string name="timeline_section_restart">Monitor de reinicios de GMS</string>
     <string name="timeline_density_restored">Densidad de pantalla restaurada.</string>
+    <string name="timeline_recovery_busy">Hay otra reparación en curso. Inténtalo de nuevo más tarde.</string>
 </resources>

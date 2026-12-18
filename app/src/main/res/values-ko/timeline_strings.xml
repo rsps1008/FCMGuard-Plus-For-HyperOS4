@@ -52,4 +52,5 @@
     <string name="timeline_section_location">위치 기록</string>
     <string name="timeline_section_restart">GMS 재시작 감시</string>
     <string name="timeline_density_restored">화면 밀도를 복원했습니다.</string>
+    <string name="timeline_recovery_busy">다른 복구가 진행 중입니다. 잠시 후 다시 시도하세요.</string>
 </resources>
