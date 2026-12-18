@@ -12,7 +12,7 @@
     <string name="timeline_recovery_done">復原程序已完成，請在 Google 地圖確認時間軸。</string>
     <string name="timeline_recovery_failed">復原程序未完成。顯示密度已還原或維持原設定。</string>
     <string name="timeline_recovery_restore_failed">無法確認顯示密度已還原，請檢查顯示設定。</string>
-    <string name="timeline_recovery_run_now">立即執行</string>
+    <string name="timeline_recovery_run_now">立即執行修復 (Shizuku)</string>
     <string name="timeline_repair_assistant_run_now">立即執行修復助理</string>
     <string name="timeline_assistant_repair_shizuku">請啟動 Shizuku 並授權，以執行助理切換。</string>
     <string name="timeline_assistant_repair_done">已切換至 %1$s，再切回 Google 助理（Gemini）。</string>

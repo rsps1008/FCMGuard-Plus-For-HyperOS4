@@ -12,7 +12,7 @@
     <string name="timeline_recovery_done">절차를 완료했습니다. Google 지도에서 타임라인을 확인하세요.</string>
     <string name="timeline_recovery_failed">절차가 완료되지 않았습니다. 원래 화면 밀도가 복원되었거나 유지되었습니다.</string>
     <string name="timeline_recovery_restore_failed">원래 화면 밀도가 복원되었는지 확인할 수 없습니다. 화면 설정을 확인하세요.</string>
-    <string name="timeline_recovery_run_now">지금 실행</string>
+    <string name="timeline_recovery_run_now">지금 복구 실행 (Shizuku)</string>
     <string name="timeline_repair_assistant_run_now">복구 도우미 지금 실행</string>
     <string name="timeline_assistant_repair_shizuku">어시스턴트를 전환하려면 Shizuku를 시작하고 액세스를 허용하세요.</string>
     <string name="timeline_assistant_repair_done">%1$s(으)로 전환한 뒤 Google 어시스턴트(Gemini)로 돌아왔습니다.</string>
