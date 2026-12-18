@@ -40,6 +40,8 @@ import android.widget.Toast;
 
 import java.util.List;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -86,6 +88,11 @@ public class MainActivity extends Activity {
     private AutostartStatusReader.Status[] scannedFcmStatuses;
     private boolean[] scannedFcmStopped;
     private ShizukuAutostartManager shizukuAutostartManager;
+    private final ExecutorService statusExecutor = Executors.newSingleThreadExecutor();
+    private final Map<String, String> labelCache = new HashMap<>();
+    private long labelCacheAt;
+    private volatile int statusGeneration;
+    private final Runnable loadStatus = () -> loadStatusInBackground(statusGeneration);
     ShizukuAutostartManager shizukuManager() {
         if (shizukuAutostartManager == null) shizukuAutostartManager = new ShizukuAutostartManager(this);
         return shizukuAutostartManager;
@@ -208,6 +215,7 @@ public class MainActivity extends Activity {
     @Override protected void onDestroy() {
         fcmScanGeneration++;
         backgroundExecutor.shutdownNow();
+        statusExecutor.shutdownNow();
         languageAnimationHandler.removeCallbacksAndMessages(null);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             try {
@@ -1059,14 +1067,41 @@ public class MainActivity extends Activity {
     }
 
     private void refreshStatus() {
-        boolean canWrite = Settings.System.canWrite(this);
+        if (isFinishing() || isDestroyed()) return;
+        statusGeneration++;
+        languageAnimationHandler.removeCallbacks(loadStatus);
+        languageAnimationHandler.post(loadStatus);
+    }
+
+    private void loadStatusInBackground(int generation) {
+        if (statusExecutor.isShutdown()) return;
+        statusExecutor.execute(() -> {
+            if (generation != statusGeneration) return;
+            boolean writable = false;
+            String value = null;
+            AutostartStatusReader.Status autostart = AutostartStatusReader.Status.UNKNOWN;
+            try { writable = Settings.System.canWrite(this); } catch (Throwable ignored) { }
+            try { value = SettingsGuard.read(this); } catch (Throwable ignored) { }
+            try { autostart = AutostartStatusReader.check(this, getPackageName()); } catch (Throwable ignored) { }
+            final boolean canWrite = writable;
+            final String current = value;
+            final AutostartStatusReader.Status selfAutostart = autostart;
+            final CharSequence whitelist = buildWhitelistValue(current);
+            languageAnimationHandler.post(() -> {
+                if (!isFinishing() && !isDestroyed() && generation == statusGeneration) {
+                    renderStatus(canWrite, current, selfAutostart, whitelist);
+                }
+            });
+        });
+    }
+
+    private void renderStatus(boolean canWrite, String current,
+            AutostartStatusReader.Status selfAutostart, CharSequence whitelistValue) {
         boolean enabled = SettingsGuard.isProtectionEnabled(this);
         boolean notification = SettingsGuard.usePersistentNotification(this);
-        String current = SettingsGuard.read(this);
         boolean present = SettingsGuard.hasRequiredItem(this, current);
         String ownPackage = getPackageName();
         boolean selfWhitelisted = SettingsGuard.containsPackage(current, ownPackage);
-        AutostartStatusReader.Status selfAutostart = AutostartStatusReader.check(this, ownPackage);
         boolean selfAutostartOff = selfAutostart == AutostartStatusReader.Status.DISABLED
                 || selfAutostart == AutostartStatusReader.Status.PARTIAL;
         boolean selfOk = selfWhitelisted && !selfAutostartOff;
@@ -1141,7 +1176,6 @@ public class MainActivity extends Activity {
                 nightEnabled ? R.color.status_value_green_bg : R.color.status_value_yellow_bg);
 
         statusText.setText(status);
-        CharSequence whitelistValue = buildWhitelistValue(current);
         if (!android.text.TextUtils.equals(currentValueText.getText(), whitelistValue)) {
             currentValueText.setText(whitelistValue);
         }
@@ -1229,12 +1263,21 @@ public class MainActivity extends Activity {
     }
 
     private CharSequence getApplicationLabel(String packageName) {
+        long now = android.os.SystemClock.elapsedRealtime();
+        if (now - labelCacheAt > 5 * 60_000L) { labelCache.clear(); labelCacheAt = now; }
+        String cached = labelCache.get(packageName);
+        if (cached != null) return cached;
         try {
             PackageInfo info = getPackageManager().getPackageInfo(packageName, 0);
             CharSequence label = getPackageManager().getApplicationLabel(info.applicationInfo);
-            if (label != null && !label.toString().trim().isEmpty()) return label.toString().trim();
+            if (label != null && !label.toString().trim().isEmpty()) {
+                String name = label.toString().trim();
+                labelCache.put(packageName, name);
+                return name;
+            }
         } catch (Throwable ignored) {}
         // Keep unknown or uninstalled entries identifiable when no app label exists.
+        labelCache.put(packageName, packageName);
         return packageName;
     }
 
