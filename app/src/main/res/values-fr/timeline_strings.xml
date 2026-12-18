@@ -42,4 +42,6 @@
     <string name="timeline_accessibility_done">Réparation par accessibilité terminée.</string>
     <string name="timeline_permission_failed">Impossible d’accorder %1$s : %2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS est requis. Accordez cette autorisation lorsque Shizuku est actif.</string>
+    <string name="timeline_recovery_binding_failed">Échec de l’opération Shizuku (%1$s).</string>
+    <string name="timeline_recovery_record_failed">Impossible d’enregistrer le suivi de récupération. Aucune commande n’a été lancée.</string>
 </resources>

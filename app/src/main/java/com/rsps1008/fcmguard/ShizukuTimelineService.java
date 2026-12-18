@@ -245,9 +245,9 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
             return RESTORE_FAILED + "\n" + log.text() + "\nExecution interrupted.";
         } catch (Exception e) {
             return RESTORE_FAILED + "\n" + log.text() + "\nExecution error: " + e.getClass().getSimpleName();
-        } finally {
-            if (process != null) process.destroy();
         }
+        // The outer timeout owns termination. On an exceptional wait, leave it alive
+        // so the script can finish its density restoration trap.
     }
 
     @Override public synchronized String repairAssistant(String assistantPackage) {

@@ -365,6 +365,6 @@ final class TimelineRecoveryUi {
                 || result == ShizukuTimelineService.RESTORE_FAILED
                 || result == TimelineRecovery.UNAVAILABLE
                 || (result == TimelineRecovery.RUNNING && !running);
-        log.setVisibility(failed && !running ? View.VISIBLE : View.GONE);
+        log.setVisibility(failed ? View.VISIBLE : View.GONE);
     }
 }

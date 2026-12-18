@@ -42,4 +42,6 @@
     <string name="timeline_accessibility_done">ユーザー補助による修復が完了しました。</string>
     <string name="timeline_permission_failed">%1$s を付与できませんでした：%2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS が必要です。Shizuku の実行中に権限を付与してください。</string>
+    <string name="timeline_recovery_binding_failed">Shizuku の操作に失敗しました（%1$s）。</string>
+    <string name="timeline_recovery_record_failed">復旧記録を保存できませんでした。コマンドは実行されていません。</string>
 </resources>

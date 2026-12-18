@@ -42,4 +42,6 @@
     <string name="timeline_accessibility_done">Reparatur über Bedienungshilfe abgeschlossen.</string>
     <string name="timeline_permission_failed">%1$s konnte nicht erteilt werden: %2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS wird benötigt. Erteile die Berechtigung, während Shizuku läuft.</string>
+    <string name="timeline_recovery_binding_failed">Shizuku-Vorgang fehlgeschlagen (%1$s).</string>
+    <string name="timeline_recovery_record_failed">Der Wiederherstellungsbericht konnte nicht gespeichert werden. Es wurden keine Befehle gestartet.</string>
 </resources>

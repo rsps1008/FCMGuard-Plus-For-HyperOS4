@@ -52,7 +52,7 @@ final class TimelineRecovery {
     static final int RUNNING = -2;
     static final int UNAVAILABLE = -3;
     private static final long BIND_TIMEOUT_MS = 15_000;
-    private static TimelineRecovery instance;
+    private static volatile TimelineRecovery instance;
 
     static final class AssistantOption {
         final String packageName;
@@ -72,7 +72,7 @@ final class TimelineRecovery {
     private final SharedPreferences prefs;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Shizuku.UserServiceArgs args;
-    private Attempt active;
+    private volatile Attempt active;
 
     private TimelineRecovery(Context context) {
         appContext = context;
@@ -268,11 +268,11 @@ final class TimelineRecovery {
         TimelineRecovery recovery = get(context);
         if (recovery.active == null) {
             recovery.record(System.currentTimeMillis(), ShizukuTimelineService.FAILED,
-                    "Shizuku is unavailable or permission was not granted.");
+                    recovery.appContext.getString(R.string.timeline_recovery_shizuku));
         }
     }
 
-    private static TimelineRecovery get(Context context) {
+    private static synchronized TimelineRecovery get(Context context) {
         if (instance == null) instance = new TimelineRecovery(context.getApplicationContext());
         return instance;
     }
@@ -289,7 +289,7 @@ final class TimelineRecovery {
         return prefs.getLong(LAST_DAY, 0) == day ? 0 : day;
     }
 
-    private Runnable startAttempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
+    private synchronized Runnable startAttempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
         if (!manual && eligibleDay(configuredAt) == 0) {
             completion.finish(NO_RESULT);
             return () -> {};
@@ -297,7 +297,7 @@ final class TimelineRecovery {
         if (active != null || !ShizukuAutostartManager.hasPermission()) {
             if (active == null && !assistantOnly) {
                 record(System.currentTimeMillis(), manual ? ShizukuTimelineService.FAILED : UNAVAILABLE,
-                        "Shizuku is unavailable or permission was not granted.");
+                        appContext.getString(R.string.timeline_recovery_shizuku));
             }
             completion.finish(UNAVAILABLE);
             return () -> {};
@@ -309,7 +309,8 @@ final class TimelineRecovery {
         try {
             Shizuku.bindUserService(args, attempt);
         } catch (Throwable error) {
-            finish(attempt, UNAVAILABLE, "Shizuku binding failed: " + error.getClass().getSimpleName());
+            finish(attempt, UNAVAILABLE, appContext.getString(R.string.timeline_recovery_binding_failed,
+                    error.getClass().getSimpleName()));
         }
         return () -> {
             if (!attempt.started) finish(attempt, NO_RESULT, "");
@@ -320,7 +321,7 @@ final class TimelineRecovery {
         prefs.edit().putLong(LAST_RUN_AT, time).putInt(RESULT, result).putString(LAST_LOG, log).apply();
     }
 
-    private void finish(Attempt attempt, int result, String log) {
+    private synchronized void finish(Attempt attempt, int result, String log) {
         if (active != attempt) return;
         active = null;
         handler.removeCallbacks(attempt.timeout);
@@ -337,9 +338,23 @@ final class TimelineRecovery {
             FcmReconnect.kick(appContext);
         }
         try {
-            Shizuku.unbindUserService(args, attempt, true);
+            // A failed restore may still be running in the service process.
+            Shizuku.unbindUserService(args, attempt, !attempt.started
+                    || result != ShizukuTimelineService.RESTORE_FAILED);
         } catch (Throwable ignored) { }
-        attempt.completion.finish(result);
+        if (!attempt.timedOut) attempt.completion.finish(result);
+    }
+
+    private synchronized void executionTimedOut(Attempt attempt) {
+        if (active != attempt || attempt.timedOut) return;
+        attempt.timedOut = true;
+        if (!attempt.assistantOnly) {
+            record(attempt.requestedAt, ShizukuTimelineService.RESTORE_FAILED,
+                    appContext.getString(R.string.timeline_recovery_restore_failed));
+        }
+        // Keep the binding and active attempt until the binder call returns. Killing the
+        // service here could interrupt its density restoration trap.
+        attempt.completion.finish(ShizukuTimelineService.RESTORE_FAILED);
     }
 
     private final class Attempt implements ServiceConnection {
@@ -348,10 +363,10 @@ final class TimelineRecovery {
         private final long configuredAt;
         private final Completion completion;
         private final long requestedAt = System.currentTimeMillis();
-        final Runnable timeout = () -> finish(this, UNAVAILABLE, "Timed out connecting to Shizuku.");
-        final Runnable executionTimeout = () -> finish(this, ShizukuTimelineService.RESTORE_FAILED,
-                "The Shizuku service did not return before the execution deadline.");
-        private boolean started;
+        final Runnable timeout = () -> finish(this, UNAVAILABLE, appContext.getString(R.string.timeline_recovery_shizuku));
+        final Runnable executionTimeout = () -> executionTimedOut(this);
+        private volatile boolean started;
+        private boolean timedOut;
 
         Attempt(boolean manual, boolean assistantOnly, long configuredAt, Completion completion) {
             this.manual = manual;
@@ -369,7 +384,7 @@ final class TimelineRecovery {
                 return;
             }
             if (!ShizukuAutostartManager.hasPermission()) {
-                finish(this, UNAVAILABLE, "Shizuku disconnected or permission was revoked.");
+                finish(this, UNAVAILABLE, appContext.getString(R.string.timeline_recovery_shizuku));
                 return;
             }
             started = true;
@@ -377,7 +392,7 @@ final class TimelineRecovery {
             IShizukuTimelineService service = IShizukuTimelineService.Stub.asInterface(binder);
             new Thread(() -> {
                 int result = ShizukuTimelineService.RESTORE_FAILED;
-                String log = "Could not persist the execution record. No commands were started.";
+                String log = appContext.getString(R.string.timeline_recovery_record_failed);
                 // Record the attempt before any system setting changes so a process restart cannot repeat it.
                 SharedPreferences.Editor record = prefs.edit().putLong(LAST_RUN_AT, requestedAt)
                         .putString(LAST_LOG, "").putInt(RESULT, RUNNING);
@@ -396,7 +411,8 @@ final class TimelineRecovery {
                         result = code;
                         log = reply.substring(separator + 1).trim();
                     } catch (Throwable error) {
-                        log = "Shizuku execution failed: " + error.getClass().getSimpleName();
+                        log = appContext.getString(R.string.timeline_recovery_binding_failed,
+                                error.getClass().getSimpleName());
                     }
                 } else {
                     result = ShizukuTimelineService.FAILED;
@@ -408,7 +424,7 @@ final class TimelineRecovery {
         }
 
         @Override public void onServiceDisconnected(ComponentName name) {
-            if (!started) finish(this, UNAVAILABLE, "Shizuku disconnected before execution.");
+            if (!started) finish(this, UNAVAILABLE, appContext.getString(R.string.timeline_recovery_shizuku));
             // An ongoing command may still be restoring density. Let its binder call finish.
         }
     }

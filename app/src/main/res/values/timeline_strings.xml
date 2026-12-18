@@ -43,4 +43,6 @@
     <string name="timeline_accessibility_done">Accessibility repair finished.</string>
     <string name="timeline_permission_failed">Could not grant %1$s: %2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS is required. Grant it through Shizuku while Shizuku is running.</string>
+    <string name="timeline_recovery_binding_failed">Shizuku operation failed (%1$s).</string>
+    <string name="timeline_recovery_record_failed">Could not save the recovery record. No commands were started.</string>
 </resources>

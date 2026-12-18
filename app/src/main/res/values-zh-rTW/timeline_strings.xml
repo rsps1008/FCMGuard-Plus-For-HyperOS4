@@ -43,4 +43,6 @@
     <string name="timeline_accessibility_done">無障礙修復流程已完成。</string>
     <string name="timeline_permission_failed">無法授予 %1$s：%2$s</string>
     <string name="timeline_accessibility_secure_required">需要 WRITE_SECURE_SETTINGS。請在 Shizuku 運行時先授權。</string>
+    <string name="timeline_recovery_binding_failed">Shizuku 操作失敗（%1$s）。</string>
+    <string name="timeline_recovery_record_failed">無法儲存復原記錄，未執行指令。</string>
 </resources>
