@@ -60,4 +60,5 @@
     <string name="notification_channel_description">Notificação de baixa prioridade usada para manter fiável a proteção FCM automática</string>
     <string name="notification_active">Proteção ativa · baseada em eventos</string>
     <string name="notification_repaired">Lista reparada · FCM protegido</string>
+    <string name="status_label_value">%1$s: %2$s</string>
 </resources>

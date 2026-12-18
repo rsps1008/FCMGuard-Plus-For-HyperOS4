@@ -60,4 +60,5 @@
     <string name="notification_channel_description">Benachrichtigung mit niedriger Priorität für zuverlässigen automatischen FCM-Schutz</string>
     <string name="notification_active">Schutz aktiv · ereignisgesteuert</string>
     <string name="notification_repaired">Liste repariert · FCM geschützt</string>
+    <string name="status_label_value">%1$s: %2$s</string>
 </resources>

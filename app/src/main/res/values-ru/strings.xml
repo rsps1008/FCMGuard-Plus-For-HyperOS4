@@ -60,4 +60,5 @@
     <string name="notification_channel_description">Низкоприоритетное уведомление для надёжной автоматической защиты FCM</string>
     <string name="notification_active">Защита активна · по событиям</string>
     <string name="notification_repaired">Список исправлен · FCM защищён</string>
+    <string name="status_label_value">%1$s: %2$s</string>
 </resources>

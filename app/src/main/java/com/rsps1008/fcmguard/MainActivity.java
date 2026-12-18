@@ -1158,21 +1158,21 @@ public class MainActivity extends Activity {
 
         boolean aurogonEnabled = AurogonProtection.isAutoSyncEnabled(this);
         status.append('\n');
-        appendStatusValueLine(status, getString(R.string.aurogon_title) + "："
-                        + getString(aurogonEnabled ? R.string.status_enabled_value : R.string.status_disabled_value),
+        appendStatusValueLine(status, getString(R.string.status_label_value, getString(R.string.aurogon_title),
+                        getString(aurogonEnabled ? R.string.status_enabled_value : R.string.status_disabled_value)),
                 aurogonEnabled ? R.color.status_value_green_bg : R.color.status_value_yellow_bg);
 
         boolean alarmEnabled = AlarmAllowListProtection.isAutoSyncEnabled(this);
         status.append('\n');
-        appendStatusValueLine(status, getString(R.string.status_aurogon_alarm_label) + "："
-                        + getString(alarmEnabled ? R.string.status_enabled_value : R.string.status_disabled_value),
+        appendStatusValueLine(status, getString(R.string.status_label_value, getString(R.string.status_aurogon_alarm_label),
+                        getString(alarmEnabled ? R.string.status_enabled_value : R.string.status_disabled_value)),
                 alarmEnabled ? R.color.status_value_green_bg : R.color.status_value_yellow_bg);
 
         NightFcmProtection nightProtection = NightFcmProtection.get(this);
         boolean nightEnabled = nightProtection.isEnabled();
         status.append('\n');
-        appendStatusValueLine(status, getString(R.string.status_hyperos4_night_label) + "："
-                        + getString(nightEnabled ? R.string.status_enabled_value : R.string.status_disabled_value),
+        appendStatusValueLine(status, getString(R.string.status_label_value, getString(R.string.status_hyperos4_night_label),
+                        getString(nightEnabled ? R.string.status_enabled_value : R.string.status_disabled_value)),
                 nightEnabled ? R.color.status_value_green_bg : R.color.status_value_yellow_bg);
 
         statusText.setText(status);

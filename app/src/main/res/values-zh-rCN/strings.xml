@@ -60,4 +60,5 @@
     <string name="notification_channel_description">用于维持自动 FCM 保护可靠性的低优先级通知</string>
     <string name="notification_active">保护已启动 · 事件驱动</string>
     <string name="notification_repaired">白名单已修复 · FCM 已保护</string>
+    <string name="status_label_value">%1$s：%2$s</string>
 </resources>
