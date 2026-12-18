@@ -107,8 +107,14 @@ final class DashboardCardOrder {
                 row.animate().scaleX(1.025f).scaleY(1.025f).alpha(0.82f).setDuration(120).start();
                 lastTarget[0] = dragging[0];
                 ClipData data = ClipData.newPlainText("dashboard-card", String.valueOf(dragging[0]));
-                if (Build.VERSION.SDK_INT >= 24) v.startDragAndDrop(data, new View.DragShadowBuilder(row), v, 0);
-                else v.startDrag(data, new View.DragShadowBuilder(row), v, 0);
+                boolean started = Build.VERSION.SDK_INT >= 24
+                        ? v.startDragAndDrop(data, new View.DragShadowBuilder(row), v, 0)
+                        : v.startDrag(data, new View.DragShadowBuilder(row), v, 0);
+                if (!started) {
+                    dragging[0] = -1;
+                    lastTarget[0] = -1;
+                    row.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(160).start();
+                }
                 return true;
             });
             row.setOnDragListener((v, event) -> {
@@ -138,12 +144,12 @@ final class DashboardCardOrder {
                     row.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(160).start();
                     return true;
                 } else if (event.getAction() == android.view.DragEvent.ACTION_DRAG_ENDED) {
-                    if (dragging[0] >= 0) {
+                    if (event.getLocalState() == handle && dragging[0] >= 0) {
                         activity.getSharedPreferences(PREFS, 0).edit().putString(KEY_ORDER, encode(order)).apply();
                         apply(activity);
+                        dragging[0] = -1;
+                        lastTarget[0] = -1;
                     }
-                    dragging[0] = -1;
-                    lastTarget[0] = -1;
                     row.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(160).start();
                 }
                 return true;
