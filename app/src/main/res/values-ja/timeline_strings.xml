@@ -46,4 +46,9 @@
     <string name="timeline_recovery_record_failed">復旧記録を保存できませんでした。コマンドは実行されていません。</string>
     <string name="timeline_restore_density">表示密度を復元</string>
     <string name="timeline_restart_pending">GMS が再起動しました。画面の消灯またはロック時に修復を試みます。「修復」から手動実行もできます。</string>
+    <string name="timeline_section_schedule">定期実行と手動修復</string>
+    <string name="timeline_schedule_timing_note">WorkManager の実行時刻は目安です。HyperOS の省電力設定により修復が遅れる場合があります。</string>
+    <string name="timeline_section_assistant">デジタル アシスタント</string>
+    <string name="timeline_section_location">ロケーション履歴</string>
+    <string name="timeline_section_restart">GMS 再起動の監視</string>
 </resources>

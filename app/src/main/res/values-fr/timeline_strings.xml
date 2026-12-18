@@ -46,4 +46,9 @@
     <string name="timeline_recovery_record_failed">Impossible d’enregistrer le suivi de récupération. Aucune commande n’a été lancée.</string>
     <string name="timeline_restore_density">Restaurer la densité d’affichage</string>
     <string name="timeline_restart_pending">GMS a redémarré. La réparation attend que l’écran soit éteint ou verrouillé. Vous pouvez aussi choisir Réparer.</string>
+    <string name="timeline_section_schedule">Planification et réparation manuelle</string>
+    <string name="timeline_schedule_timing_note">Les horaires de WorkManager sont approximatifs. La gestion de l’énergie de HyperOS peut retarder les réparations.</string>
+    <string name="timeline_section_assistant">Assistant numérique</string>
+    <string name="timeline_section_location">Historique des positions</string>
+    <string name="timeline_section_restart">Surveillance des redémarrages GMS</string>
 </resources>

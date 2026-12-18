@@ -46,4 +46,9 @@
     <string name="timeline_recovery_record_failed">복구 기록을 저장하지 못했습니다. 명령을 실행하지 않았습니다.</string>
     <string name="timeline_restore_density">화면 밀도 복원</string>
     <string name="timeline_restart_pending">GMS가 다시 시작되었습니다. 화면이 꺼지거나 잠기면 복구를 시도합니다. 복구를 눌러 직접 실행할 수도 있습니다.</string>
+    <string name="timeline_section_schedule">예약 및 수동 복구</string>
+    <string name="timeline_schedule_timing_note">WorkManager 실행 시각은 대략적입니다. HyperOS 전원 관리로 복구가 지연될 수 있습니다.</string>
+    <string name="timeline_section_assistant">디지털 어시스턴트</string>
+    <string name="timeline_section_location">위치 기록</string>
+    <string name="timeline_section_restart">GMS 재시작 감시</string>
 </resources>

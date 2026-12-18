@@ -47,4 +47,9 @@
     <string name="timeline_recovery_record_failed">無法儲存復原記錄，未執行指令。</string>
     <string name="timeline_restore_density">還原顯示密度</string>
     <string name="timeline_restart_pending">GMS 已重新啟動。螢幕關閉或鎖定時將嘗試修復，也可手動選擇修復。</string>
+    <string name="timeline_section_schedule">排程與手動修復</string>
+    <string name="timeline_schedule_timing_note">WorkManager 的執行時間為近似值，HyperOS 省電策略可能延後排程修復。</string>
+    <string name="timeline_section_assistant">數位助理</string>
+    <string name="timeline_section_location">定位紀錄</string>
+    <string name="timeline_section_restart">GMS 重啟監控</string>
 </resources>

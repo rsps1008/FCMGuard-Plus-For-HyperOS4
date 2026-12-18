@@ -46,4 +46,9 @@
     <string name="timeline_recovery_record_failed">No se pudo guardar el registro de recuperación. No se iniciaron comandos.</string>
     <string name="timeline_restore_density">Restaurar densidad de pantalla</string>
     <string name="timeline_restart_pending">GMS se reinició. La reparación espera a que la pantalla esté apagada o bloqueada. También puedes pulsar Reparar.</string>
+    <string name="timeline_section_schedule">Programación y reparación manual</string>
+    <string name="timeline_schedule_timing_note">El horario de WorkManager es aproximado. La gestión de energía de HyperOS puede retrasar las reparaciones.</string>
+    <string name="timeline_section_assistant">Asistente digital</string>
+    <string name="timeline_section_location">Historial de ubicaciones</string>
+    <string name="timeline_section_restart">Monitor de reinicios de GMS</string>
 </resources>

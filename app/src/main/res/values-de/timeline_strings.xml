@@ -46,4 +46,9 @@
     <string name="timeline_recovery_record_failed">Der Wiederherstellungsbericht konnte nicht gespeichert werden. Es wurden keine Befehle gestartet.</string>
     <string name="timeline_restore_density">Anzeigedichte wiederherstellen</string>
     <string name="timeline_restart_pending">GMS wurde neu gestartet. Die Reparatur wartet auf einen ausgeschalteten oder gesperrten Bildschirm. Du kannst auch „Reparieren“ wählen.</string>
+    <string name="timeline_section_schedule">Zeitplan und manuelle Reparatur</string>
+    <string name="timeline_schedule_timing_note">WorkManager plant ungefähr. Die Energieverwaltung von HyperOS kann Reparaturen verzögern.</string>
+    <string name="timeline_section_assistant">Digitaler Assistent</string>
+    <string name="timeline_section_location">Standortverlauf</string>
+    <string name="timeline_section_restart">GMS-Neustartüberwachung</string>
 </resources>

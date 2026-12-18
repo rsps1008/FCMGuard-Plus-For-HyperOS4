@@ -24,6 +24,15 @@
         android:textColor="@color/text_secondary"
         android:textSize="12sp" />
 
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:background="@color/divider" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:accessibilityHeading="true" android:text="@string/timeline_section_schedule"
+        android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="@string/timeline_schedule_timing_note" android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
     <Button
         android:id="@+id/timelineRestoreDensity"
         android:layout_width="match_parent"
@@ -95,6 +104,11 @@
         android:textColor="@color/text_primary"
         android:visibility="gone" />
 
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:background="@color/divider" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:accessibilityHeading="true" android:text="@string/timeline_section_assistant"
+        android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
     <Switch
         android:id="@+id/timelineAssistantSwitch"
         android:layout_width="match_parent"
@@ -126,6 +140,11 @@
         android:textAllCaps="false"
         android:textColor="@color/text_primary" />
 
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:background="@color/divider" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:accessibilityHeading="true" android:text="@string/timeline_section_location"
+        android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
     <Switch
         android:id="@+id/locationHistorySwitch"
         android:layout_width="match_parent"
@@ -143,6 +162,11 @@
         android:textSize="12sp"
         android:lineSpacingExtra="2dp" />
 
+    <View android:layout_width="match_parent" android:layout_height="1dp"
+        android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:background="@color/divider" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:accessibilityHeading="true" android:text="@string/timeline_section_restart"
+        android:textColor="@color/text_primary" android:textSize="14sp" android:textStyle="bold" />
     <Switch
         android:id="@+id/timelineRestartSwitch"
         android:layout_width="match_parent"

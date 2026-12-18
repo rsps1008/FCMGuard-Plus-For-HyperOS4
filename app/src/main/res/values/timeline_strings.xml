@@ -47,4 +47,9 @@
     <string name="timeline_recovery_record_failed">Could not save the recovery record. No commands were started.</string>
     <string name="timeline_restore_density">Restore display density</string>
     <string name="timeline_restart_pending">GMS restarted. Repair is pending until the screen is off or locked, or you choose Repair.</string>
+    <string name="timeline_section_schedule">Schedule and manual repair</string>
+    <string name="timeline_schedule_timing_note">WorkManager timing is approximate. HyperOS power management may delay scheduled repairs.</string>
+    <string name="timeline_section_assistant">Digital assistant</string>
+    <string name="timeline_section_location">Location History</string>
+    <string name="timeline_section_restart">GMS restart monitoring</string>
 </resources>
