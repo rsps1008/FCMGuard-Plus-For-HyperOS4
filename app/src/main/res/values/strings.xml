@@ -65,4 +65,5 @@
     <string name="notification_active">Protection active · event-driven</string>
     <string name="notification_repaired">Whitelist repaired · FCM protected</string>
     <string name="status_label_value">%1$s: %2$s</string>
+    <string name="operation_failed">Operation failed</string>
 </resources>

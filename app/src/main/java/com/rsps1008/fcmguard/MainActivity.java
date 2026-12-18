@@ -857,7 +857,7 @@ public class MainActivity extends Activity {
         shizukuAutostartManager.unstopPackage(app.packageName, (success, detail) -> {
             if (isFinishing() || isDestroyed()) return;
             if (!success) {
-                toast(getString(R.string.fcm_app_unstop_failed, detail));
+                showOperationError(getString(R.string.fcm_app_unstop_failed, detail));
                 return;
             }
             boolean stillStopped = FcmAppScanner.isPackageStopped(this, app.packageName);
@@ -881,7 +881,7 @@ public class MainActivity extends Activity {
         shizukuAutostartManager.setAutostart(app.packageName, enabled, (success, detail) -> {
             if (isFinishing() || isDestroyed()) return;
             if (!success) {
-                toast(getString(R.string.shizuku_change_failed, detail));
+                showOperationError(getString(R.string.shizuku_change_failed, detail));
                 return;
             }
             AutostartStatusReader.Status status = AutostartStatusReader.check(this, app.packageName, app.uid);
@@ -945,8 +945,8 @@ public class MainActivity extends Activity {
         shizukuAutostartManager.grantSecureSettings(getPackageName(), (success, detail) -> {
             if (isFinishing() || isDestroyed()) return;
             boolean verified = success && AurogonProtection.hasSecureSettingsPermission(this);
-            toast(verified ? getString(R.string.aurogon_secure_settings_granted)
-                    : getString(R.string.aurogon_secure_settings_failed, detail));
+            if (verified) toast(getString(R.string.aurogon_secure_settings_granted));
+            else showOperationError(getString(R.string.aurogon_secure_settings_failed, detail));
             refreshStatus();
             if (verified) reconcileProtectionService();
             if (nightUi != null) nightUi.refresh();
@@ -1362,5 +1362,21 @@ public class MainActivity extends Activity {
 
     private void toast(String text) {
         Toast.makeText(this, text, Toast.LENGTH_SHORT).show();
+    }
+
+    void showOperationError(String detail) {
+        if (isFinishing() || isDestroyed()) return;
+        toast(getString(R.string.operation_failed));
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(R.string.operation_failed)
+                .setMessage(detail)
+                .setNeutralButton(android.R.string.copy, (d, w) -> {
+                    android.content.ClipboardManager clipboard = (android.content.ClipboardManager)
+                            getSystemService(Context.CLIPBOARD_SERVICE);
+                    if (clipboard != null) clipboard.setPrimaryClip(android.content.ClipData.newPlainText(null, detail));
+                })
+                .setPositiveButton(android.R.string.ok, null).show();
+        TextView message = dialog.findViewById(android.R.id.message);
+        if (message != null) message.setTextIsSelectable(true);
     }
 }

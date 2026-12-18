@@ -61,4 +61,5 @@
     <string name="notification_active">Schutz aktiv · ereignisgesteuert</string>
     <string name="notification_repaired">Liste repariert · FCM geschützt</string>
     <string name="status_label_value">%1$s: %2$s</string>
+    <string name="operation_failed">Vorgang fehlgeschlagen</string>
 </resources>

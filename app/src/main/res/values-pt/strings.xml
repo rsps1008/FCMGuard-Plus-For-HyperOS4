@@ -61,4 +61,5 @@
     <string name="notification_active">Proteção ativa · baseada em eventos</string>
     <string name="notification_repaired">Lista reparada · FCM protegido</string>
     <string name="status_label_value">%1$s: %2$s</string>
+    <string name="operation_failed">Falha na operação</string>
 </resources>

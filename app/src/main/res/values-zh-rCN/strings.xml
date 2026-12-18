@@ -61,4 +61,5 @@
     <string name="notification_active">保护已启动 · 事件驱动</string>
     <string name="notification_repaired">白名单已修复 · FCM 已保护</string>
     <string name="status_label_value">%1$s：%2$s</string>
+    <string name="operation_failed">操作失败</string>
 </resources>

@@ -56,4 +56,5 @@
     <string name="notification_active">&#xBCF4;&#xD638; &#xD65C;&#xC131; &#xB7; &#xC774;&#xBCA4;&#xD2B8; &#xAE30;&#xBC18;</string>
     <string name="notification_repaired">&#xD5C8;&#xC6A9; &#xBAA9;&#xB85D; &#xBCF5;&#xAD6C;&#xB428; &#xB7; FCM &#xBCF4;&#xD638; &#xC911;</string>
     <string name="status_label_value">%1$s: %2$s</string>
+    <string name="operation_failed">작업 실패</string>
 </resources>

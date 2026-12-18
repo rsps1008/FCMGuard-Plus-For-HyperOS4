@@ -272,7 +272,7 @@ final class TimelineRecoveryUi {
                 if (success && hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
                     permissionsReady(action);
                 } else {
-                    Toast.makeText(activity, activity.getString(R.string.timeline_permission_failed, "WRITE_SECURE_SETTINGS", detail), Toast.LENGTH_LONG).show();
+                    ((MainActivity) activity).showOperationError(activity.getString(R.string.timeline_permission_failed, "WRITE_SECURE_SETTINGS", detail));
                     render();
                 }
             });
@@ -281,7 +281,7 @@ final class TimelineRecoveryUi {
         manager.grantDump(activity.getPackageName(), (success, detail) -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
             if (!success || !hasPermission("android.permission.DUMP")) {
-                Toast.makeText(activity, activity.getString(R.string.timeline_permission_failed, "DUMP", detail), Toast.LENGTH_LONG).show();
+                ((MainActivity) activity).showOperationError(activity.getString(R.string.timeline_permission_failed, "DUMP", detail));
                 render();
                 return;
             }

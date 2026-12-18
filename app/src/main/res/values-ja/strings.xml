@@ -56,4 +56,5 @@
     <string name="notification_active">&#x4FDD;&#x8B77;&#x4E2D; &#xB7; &#x30A4;&#x30D9;&#x30F3;&#x30C8;&#x99C6;&#x52D5;</string>
     <string name="notification_repaired">&#x30DB;&#x30EF;&#x30A4;&#x30C8;&#x30EA;&#x30B9;&#x30C8;&#x4FEE;&#x5FA9;&#x6E08;&#x307F; &#xB7; FCM&#x4FDD;&#x8B77;&#x4E2D;</string>
     <string name="status_label_value">%1$s：%2$s</string>
+    <string name="operation_failed">操作に失敗しました</string>
 </resources>
