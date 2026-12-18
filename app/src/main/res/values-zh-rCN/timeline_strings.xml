@@ -52,4 +52,5 @@
     <string name="timeline_section_assistant">数字助理</string>
     <string name="timeline_section_location">位置记录</string>
     <string name="timeline_section_restart">GMS 重启监控</string>
+    <string name="timeline_density_restored">显示密度已恢复。</string>
 </resources>

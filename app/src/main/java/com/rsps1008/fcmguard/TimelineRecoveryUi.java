@@ -22,6 +22,7 @@ final class TimelineRecoveryUi {
     static final int ASSISTANT_REPAIR_REQUEST_CODE = 42604;
     static final int RESTART_REQUEST_CODE = 42605;
     static final int ACCESSIBILITY_REQUEST_CODE = 42606;
+    static final int DENSITY_REQUEST_CODE = 42607;
     private static final int ENABLE_SCHEDULE = 0;
     private static final int ENABLE_MONITOR = 1;
     private static final int START_ACCESSIBILITY = 2;
@@ -59,6 +60,10 @@ final class TimelineRecoveryUi {
         restartProcessStart = activity.findViewById(R.id.timelineRestartProcessStart);
         restartLastRun = activity.findViewById(R.id.timelineRestartLastRun);
         activity.findViewById(R.id.timelineRestoreDensity).setOnClickListener(view -> {
+            if (TimelineRecovery.hasPendingDensity(activity)) {
+                requestDensityRestore();
+                return;
+            }
             if (!TimelineDisplayDensity.restore(activity)) {
                 TimelineDisplayDensity.notifyRestoreRequired(activity);
                 Toast.makeText(activity, R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
@@ -125,7 +130,8 @@ final class TimelineRecoveryUi {
         boolean manual = requestCode == MANUAL_REQUEST_CODE;
         boolean assistantRepair = requestCode == ASSISTANT_REPAIR_REQUEST_CODE;
         if (result == PackageManager.PERMISSION_GRANTED && ShizukuAutostartManager.hasPermission()) {
-            if (requestCode == RESTART_REQUEST_CODE) enableRestartMonitor();
+            if (requestCode == DENSITY_REQUEST_CODE) runDensityRestore();
+            else if (requestCode == RESTART_REQUEST_CODE) enableRestartMonitor();
             else if (manual) TimelineRecovery.runManual(activity);
             else if (assistantRepair) runAssistantRepair();
             else if (requestCode == ACCESSIBILITY_REQUEST_CODE) preparePermissions(START_ACCESSIBILITY);
@@ -135,6 +141,23 @@ final class TimelineRecoveryUi {
             Toast.makeText(activity, assistantRepair ? R.string.timeline_assistant_repair_shizuku
                     : R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
         }
+    }
+
+    void requestDensityRestore() {
+        ShizukuAutostartManager.RequestState state = ShizukuAutostartManager.requestPermission(DENSITY_REQUEST_CODE);
+        if (state == ShizukuAutostartManager.RequestState.GRANTED) runDensityRestore();
+        else if (state != ShizukuAutostartManager.RequestState.REQUESTED)
+            Toast.makeText(activity, R.string.timeline_recovery_shizuku, Toast.LENGTH_LONG).show();
+    }
+
+    private void runDensityRestore() {
+        TimelineRecovery.restoreDensity(activity, result -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            Toast.makeText(activity, result == ShizukuTimelineService.COMPLETED
+                    ? R.string.timeline_density_restored : R.string.timeline_recovery_restore_failed, Toast.LENGTH_LONG).show();
+            render();
+        });
+        render();
     }
 
     private void requestAssistantRepair() {
@@ -307,8 +330,9 @@ final class TimelineRecoveryUi {
     }
 
     private void render() {
+        boolean densityPending = TimelineDisplayDensity.hasPending(activity) || TimelineRecovery.hasPendingDensity(activity);
         activity.findViewById(R.id.timelineRestoreDensity).setVisibility(
-                TimelineDisplayDensity.hasPending(activity) && !TimelineAccessibilityService.isRepairRunning()
+                densityPending && !TimelineAccessibilityService.isRepairRunning() && !TimelineRecovery.isBusy()
                         ? View.VISIBLE : View.GONE);
         rendering = true;
         boolean enabled = TimelineRecovery.isEnabled(activity);
@@ -351,9 +375,10 @@ final class TimelineRecoveryUi {
         }
 
         int result = prefs.getInt(TimelineRecovery.RESULT, TimelineRecovery.NO_RESULT);
-        boolean running = TimelineRecovery.isRunning();
-        runNow.setEnabled(!running);
+        boolean running = TimelineRecovery.isBusy() || TimelineAccessibilityService.isRepairRunning();
+        runNow.setEnabled(!running && !densityPending);
         assistantRepairNow.setEnabled(!running);
+        activity.findViewById(R.id.timelineAccessibilityRunNow).setEnabled(!running && !densityPending);
         int message = 0;
         switch (result) {
             case TimelineRecovery.RUNNING:
@@ -367,7 +392,8 @@ final class TimelineRecoveryUi {
             case ShizukuTimelineService.FAILED: message = R.string.timeline_recovery_failed; break;
             case ShizukuTimelineService.RESTORE_FAILED: message = R.string.timeline_recovery_restore_failed; break;
         }
-        if (!running && TimelineRestartMonitor.isPending(activity)) message = R.string.timeline_restart_pending;
+        if (!running && densityPending) message = R.string.timeline_recovery_restore_failed;
+        else if (!running && TimelineRestartMonitor.isPending(activity)) message = R.string.timeline_restart_pending;
         status.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
         if (message != 0) status.setText(message);
         boolean failed = result == ShizukuTimelineService.FAILED

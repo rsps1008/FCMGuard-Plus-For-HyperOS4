@@ -45,7 +45,7 @@ public final class TimelineAccessibilityService extends AccessibilityService {
     @Override public void onDestroy() { abort(); instance = null; super.onDestroy(); }
 
     boolean startRepair(boolean fromNotification) {
-        if (step != -1) return false;
+        if (step != -1 || TimelineRecovery.isBusy() || TimelineRecovery.hasPendingDensity(this)) return false;
         KeyguardManager keyguard = (KeyguardManager) getSystemService(KEYGUARD_SERVICE);
         PowerManager power = (PowerManager) getSystemService(POWER_SERVICE);
         if (keyguard == null || keyguard.isKeyguardLocked() || power == null || !power.isInteractive()) return false;

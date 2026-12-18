@@ -51,4 +51,5 @@
     <string name="timeline_section_assistant">디지털 어시스턴트</string>
     <string name="timeline_section_location">위치 기록</string>
     <string name="timeline_section_restart">GMS 재시작 감시</string>
+    <string name="timeline_density_restored">화면 밀도를 복원했습니다.</string>
 </resources>

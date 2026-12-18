@@ -51,4 +51,5 @@
     <string name="timeline_section_assistant">Assistant numérique</string>
     <string name="timeline_section_location">Historique des positions</string>
     <string name="timeline_section_restart">Surveillance des redémarrages GMS</string>
+    <string name="timeline_density_restored">Densité d’affichage restaurée.</string>
 </resources>

@@ -8,6 +8,58 @@ import java.util.concurrent.TimeUnit;
 
 /** Runs only the fixed Timeline recovery sequence in the consented Shizuku process. */
 public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
+    private Process recoveryProcess;
+
+    private static boolean isRunning(Process process) {
+        if (process == null) return false;
+        try { process.exitValue(); return false; }
+        catch (IllegalThreadStateException running) { return true; }
+    }
+
+    private static String densityCommand(String value) {
+        Process process = null;
+        try {
+            process = new ProcessBuilder("/system/bin/sh", "-c",
+                    value == null ? "wm density" : "wm density \"$1\"", "density",
+                    value == null ? "" : value).redirectErrorStream(true).start();
+            Process child = process;
+            FutureTask<String> task = new FutureTask<>(() -> {
+                try (InputStream in = child.getInputStream()) {
+                    ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                    byte[] buffer = new byte[512];
+                    int n;
+                    while ((n = in.read(buffer)) != -1) {
+                        if (bytes.size() + n > 8192) return null;
+                        bytes.write(buffer, 0, n);
+                    }
+                    return child.waitFor() == 0 ? new String(bytes.toByteArray(), StandardCharsets.UTF_8) : null;
+                }
+            });
+            Thread reader = new Thread(task, "timeline-density-command");
+            reader.setDaemon(true);
+            reader.start();
+            return task.get(15, TimeUnit.SECONDS);
+        } catch (Exception error) {
+            if (process != null) process.destroy();
+            return null;
+        }
+    }
+
+    @Override public synchronized String readDisplayDensity() {
+        if (isRunning(recoveryProcess)) return null;
+        return DisplayDensitySnapshot.fromWmOutput(densityCommand(null));
+    }
+
+    @Override public synchronized boolean restoreDisplayDensity(String snapshot) {
+        if (!DisplayDensitySnapshot.valid(snapshot) || isRunning(recoveryProcess)) return false;
+        String current = readDisplayDensity();
+        if (!DisplayDensitySnapshot.valid(current)
+                || DisplayDensitySnapshot.physical(current) != DisplayDensitySnapshot.physical(snapshot)) return false;
+        if (snapshot.equals(current)) return true;
+        int override = DisplayDensitySnapshot.override(snapshot);
+        if (densityCommand(override == 0 ? "reset" : Integer.toString(override)) == null) return false;
+        return snapshot.equals(readDisplayDensity());
+    }
     @Override public String readGmsProcess() {
         try {
             Process p = new ProcessBuilder("/system/bin/sh", "-c",
@@ -205,6 +257,9 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
     }
 
     @Override public synchronized String recoverTimeline(boolean switchAssistant, String assistantPackage) {
+        if (isRunning(recoveryProcess)) {
+            return RESTORE_FAILED + "\nThe previous recovery is still restoring display density.";
+        }
         String resolvedAssistant = assistantPackage == null ? "" : assistantPackage.trim();
         if (switchAssistant && !isValidAssistantPackage(resolvedAssistant)) {
             return FAILED + "\nInvalid temporary assistant package: " + resolvedAssistant + "\nProcess exit: 1";
@@ -219,6 +274,7 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
                     String.valueOf(EXECUTION_TIMEOUT_SECONDS), RECOVER,
                     switchAssistant ? "1" : "0",
                     switchAssistant ? resolvedAssistant : "").redirectErrorStream(true).start();
+            recoveryProcess = process;
             InputStream output = process.getInputStream();
             FutureTask<Void> drain = new FutureTask<>(() -> {
                 try (InputStream stream = output) {
@@ -302,7 +358,8 @@ public final class ShizukuTimelineService extends IShizukuTimelineService.Stub {
         }
     }
 
-    @Override public void destroy() {
+    @Override public synchronized void destroy() {
+        if (isRunning(recoveryProcess)) return;
         System.exit(0);
     }
 }

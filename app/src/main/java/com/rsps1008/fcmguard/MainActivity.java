@@ -112,6 +112,7 @@ public class MainActivity extends Activity {
                         || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.ASSISTANT_REPAIR_REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.RESTART_REQUEST_CODE
+                        || requestCode == TimelineRecoveryUi.DENSITY_REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.ACCESSIBILITY_REQUEST_CODE) {
                     if (timelineUi != null) timelineUi.onPermissionResult(requestCode, grantResult);
                     updateShizukuAccessUi();
@@ -181,6 +182,9 @@ public class MainActivity extends Activity {
         if (TimelineRestartMonitor.ACTION_REPAIR.equals(getIntent().getAction()) && savedInstanceState == null) {
             getIntent().setAction(null);
             timelineUi.requestManualRun();
+        } else if (TimelineRecovery.ACTION_RESTORE_DENSITY.equals(getIntent().getAction()) && savedInstanceState == null) {
+            getIntent().setAction(null);
+            timelineUi.requestDensityRestore();
         }
     }
 

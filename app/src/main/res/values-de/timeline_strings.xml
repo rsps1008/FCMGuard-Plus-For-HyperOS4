@@ -51,4 +51,5 @@
     <string name="timeline_section_assistant">Digitaler Assistent</string>
     <string name="timeline_section_location">Standortverlauf</string>
     <string name="timeline_section_restart">GMS-Neustartüberwachung</string>
+    <string name="timeline_density_restored">Anzeigedichte wiederhergestellt.</string>
 </resources>

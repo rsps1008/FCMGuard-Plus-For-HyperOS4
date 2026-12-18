@@ -52,4 +52,5 @@
     <string name="timeline_section_assistant">Digital assistant</string>
     <string name="timeline_section_location">Location History</string>
     <string name="timeline_section_restart">GMS restart monitoring</string>
+    <string name="timeline_density_restored">Display density restored.</string>
 </resources>

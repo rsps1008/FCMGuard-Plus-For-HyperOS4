@@ -2,6 +2,10 @@ package com.rsps1008.fcmguard;
 
 import android.content.ComponentName;
 import android.content.Context;
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.SharedPreferences;
@@ -48,6 +52,9 @@ final class TimelineRecovery {
     static final String LAST_RUN_AT = "last_run_at";
     static final String LAST_FINISHED_AT = "last_finished_at";
     static final String LAST_LOG = "last_log";
+    private static final String DENSITY_SNAPSHOT = "shizuku_density_snapshot";
+    static final String ACTION_RESTORE_DENSITY = "com.rsps1008.fcmguard.RESTORE_SHIZUKU_DENSITY";
+    private static final int DENSITY_NOTIFICATION = 431;
     static final int NO_RESULT = -1;
     static final int RUNNING = -2;
     static final int UNAVAILABLE = -3;
@@ -78,7 +85,7 @@ final class TimelineRecovery {
         appContext = context;
         prefs = preferences(context);
         args = new Shizuku.UserServiceArgs(new ComponentName(context, ShizukuTimelineService.class))
-                .tag("fcmguard-timeline-v3").version(7).daemon(false).processNameSuffix("timeline");
+                .tag("fcmguard-timeline-v3").version(8).daemon(false).processNameSuffix("timeline");
     }
 
     static SharedPreferences preferences(Context context) {
@@ -249,22 +256,30 @@ final class TimelineRecovery {
     }
 
     static Runnable runScheduled(Context context, long configuredAt, Completion completion) {
-        return get(context).startAttempt(false, false, false, configuredAt, completion);
+        return get(context).startAttempt(false, false, false, false, configuredAt, completion);
     }
 
     static void runManual(Context context) {
         Context app = context.getApplicationContext();
-        get(context).startAttempt(true, false, false, 0, result -> {
+        get(context).startAttempt(true, false, false, false, 0, result -> {
             if (result == ShizukuTimelineService.COMPLETED) TimelineRestartMonitor.manualCompleted(app);
         });
     }
 
     static void runDetected(Context context, Completion completion) {
-        get(context).startAttempt(true, false, true, 0, completion);
+        get(context).startAttempt(true, false, true, false, 0, completion);
     }
 
     static void runAssistantRepair(Context context, Completion completion) {
-        get(context).startAttempt(true, true, false, 0, completion);
+        get(context).startAttempt(true, true, false, false, 0, completion);
+    }
+
+    static boolean hasPendingDensity(Context context) {
+        return preferences(context).contains(DENSITY_SNAPSHOT);
+    }
+
+    static void restoreDensity(Context context, Completion completion) {
+        get(context).startAttempt(true, false, false, true, 0, completion);
     }
 
     static void recordManualPermissionFailure(Context context) {
@@ -285,6 +300,10 @@ final class TimelineRecovery {
                 && (instance.active.started || instance.active.manual);
     }
 
+    static boolean isBusy() {
+        return instance != null && instance.active != null;
+    }
+
     private long eligibleDay(long configuredAt) {
         if (!prefs.getBoolean(ENABLED, false) || prefs.getLong(CONFIGURED_AT, 0) != configuredAt) return 0;
         Calendar now = Calendar.getInstance();
@@ -292,13 +311,26 @@ final class TimelineRecovery {
         return prefs.getLong(LAST_DAY, 0) == day ? 0 : day;
     }
 
-    private synchronized Runnable startAttempt(boolean manual, boolean assistantOnly, boolean requireIdle, long configuredAt, Completion completion) {
+    private synchronized Runnable startAttempt(boolean manual, boolean assistantOnly, boolean requireIdle,
+            boolean densityOnly, long configuredAt, Completion completion) {
         if (!manual && eligibleDay(configuredAt) == 0) {
             completion.finish(NO_RESULT);
             return () -> {};
         }
-        if (active != null || !ShizukuAutostartManager.hasPermission()) {
-            if (active == null && !assistantOnly) {
+        if (densityOnly && !hasPendingDensity(appContext)) {
+            completion.finish(NO_RESULT);
+            return () -> {};
+        }
+        if (!densityOnly && !assistantOnly && !isBusy() && (hasPendingDensity(appContext)
+                || TimelineDisplayDensity.hasPending(appContext))) {
+            record(System.currentTimeMillis(), ShizukuTimelineService.RESTORE_FAILED,
+                    appContext.getString(R.string.timeline_recovery_restore_failed));
+            completion.finish(ShizukuTimelineService.RESTORE_FAILED);
+            return () -> {};
+        }
+        if (active != null || TimelineAccessibilityService.isRepairRunning()
+                || !ShizukuAutostartManager.hasPermission()) {
+            if (active == null && !assistantOnly && !densityOnly) {
                 record(System.currentTimeMillis(), manual ? ShizukuTimelineService.FAILED : UNAVAILABLE,
                         appContext.getString(R.string.timeline_recovery_shizuku));
             }
@@ -309,9 +341,9 @@ final class TimelineRecovery {
             completion.finish(NO_RESULT);
             return () -> {};
         }
-        Attempt attempt = new Attempt(manual, assistantOnly, requireIdle, configuredAt, completion);
+        Attempt attempt = new Attempt(manual, assistantOnly, requireIdle, densityOnly, configuredAt, completion);
         active = attempt;
-        if (manual && !assistantOnly && !requireIdle) record(attempt.requestedAt, RUNNING, "");
+        if (manual && !assistantOnly && !requireIdle && !densityOnly) record(attempt.requestedAt, RUNNING, "");
         handler.postDelayed(attempt.timeout, BIND_TIMEOUT_MS);
         try {
             Shizuku.bindUserService(args, attempt);
@@ -333,14 +365,14 @@ final class TimelineRecovery {
         active = null;
         handler.removeCallbacks(attempt.timeout);
         handler.removeCallbacks(attempt.executionTimeout);
-        if (attempt.started && !attempt.assistantOnly && result != NO_RESULT) {
+        if (attempt.started && !attempt.assistantOnly && !attempt.densityOnly && result != NO_RESULT) {
             prefs.edit().putLong(LAST_FINISHED_AT, System.currentTimeMillis()).apply();
         }
-        if (result != NO_RESULT && !attempt.assistantOnly) {
+        if (result != NO_RESULT && !attempt.assistantOnly && !attempt.densityOnly) {
             record(attempt.requestedAt, attempt.manual && result == UNAVAILABLE
                     ? ShizukuTimelineService.FAILED : result, log);
         }
-        if (!attempt.assistantOnly && result == ShizukuTimelineService.COMPLETED
+        if (!attempt.assistantOnly && !attempt.densityOnly && result == ShizukuTimelineService.COMPLETED
                 && SettingsGuard.isProtectionEnabled(appContext)) {
             FcmReconnect.kick(appContext);
         }
@@ -349,6 +381,8 @@ final class TimelineRecovery {
             Shizuku.unbindUserService(args, attempt, !attempt.started
                     || result != ShizukuTimelineService.RESTORE_FAILED);
         } catch (Throwable ignored) { }
+        if (hasPendingDensity(appContext)) notifyDensityRequired(appContext);
+        else cancelDensityNotification(appContext);
         if (!attempt.timedOut) attempt.completion.finish(result);
     }
 
@@ -359,15 +393,41 @@ final class TimelineRecovery {
             record(attempt.requestedAt, ShizukuTimelineService.RESTORE_FAILED,
                     appContext.getString(R.string.timeline_recovery_restore_failed));
         }
+        if (hasPendingDensity(appContext)) notifyDensityRequired(appContext);
         // Keep the binding and active attempt until the binder call returns. Killing the
         // service here could interrupt its density restoration trap.
         attempt.completion.finish(ShizukuTimelineService.RESTORE_FAILED);
+    }
+
+    private static void cancelDensityNotification(Context c) {
+        NotificationManager manager = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager != null) manager.cancel(DENSITY_NOTIFICATION);
+    }
+
+    private static void notifyDensityRequired(Context c) {
+        NotificationManager manager = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (manager == null) return;
+        try {
+            String channel = "timeline_density_restore";
+            if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(new NotificationChannel(channel,
+                    c.getString(R.string.timeline_restore_density), NotificationManager.IMPORTANCE_DEFAULT));
+            Notification.Builder builder = Build.VERSION.SDK_INT >= 26
+                    ? new Notification.Builder(c, channel) : new Notification.Builder(c);
+            PendingIntent retry = PendingIntent.getActivity(c, DENSITY_NOTIFICATION,
+                    new Intent(c, MainActivity.class).setAction(ACTION_RESTORE_DENSITY),
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            manager.notify(DENSITY_NOTIFICATION, builder.setSmallIcon(R.drawable.app_icon)
+                    .setContentTitle(c.getString(R.string.timeline_restore_density))
+                    .setContentText(c.getString(R.string.timeline_recovery_restore_failed))
+                    .setContentIntent(retry).setOngoing(true).build());
+        } catch (Throwable ignored) { }
     }
 
     private final class Attempt implements ServiceConnection {
         private final boolean manual;
         private final boolean assistantOnly;
         private final boolean requireIdle;
+        private final boolean densityOnly;
         private final long configuredAt;
         private final Completion completion;
         private final long requestedAt = System.currentTimeMillis();
@@ -376,10 +436,12 @@ final class TimelineRecovery {
         private volatile boolean started;
         private boolean timedOut;
 
-        Attempt(boolean manual, boolean assistantOnly, boolean requireIdle, long configuredAt, Completion completion) {
+        Attempt(boolean manual, boolean assistantOnly, boolean requireIdle, boolean densityOnly,
+                long configuredAt, Completion completion) {
             this.manual = manual;
             this.assistantOnly = assistantOnly;
             this.requireIdle = requireIdle;
+            this.densityOnly = densityOnly;
             this.configuredAt = configuredAt;
             this.completion = completion;
         }
@@ -411,20 +473,43 @@ final class TimelineRecovery {
                 SharedPreferences.Editor record = prefs.edit().putLong(LAST_RUN_AT, requestedAt)
                         .putString(LAST_LOG, "").putInt(RESULT, RUNNING);
                 if (!manual) record.putLong(LAST_DAY, day);
-                if (assistantOnly || record.commit()) {
+                if (assistantOnly || densityOnly || record.commit()) {
                     try {
-                        String assistantPkg = assistantPackage(appContext);
-                        String reply = assistantOnly
-                                ? service.repairAssistant(assistantPkg)
-                                : service.recoverTimeline(isAssistantSwitchEnabled(appContext), assistantPkg);
-                        int separator = reply.indexOf('\n');
-                        int code = Integer.parseInt(reply.substring(0, separator));
-                        if (code < ShizukuTimelineService.COMPLETED || code > ShizukuTimelineService.RESTORE_FAILED) {
-                            throw new IllegalArgumentException("Invalid status");
+                        if (densityOnly) {
+                            String snapshot = prefs.getString(DENSITY_SNAPSHOT, null);
+                            if (DisplayDensitySnapshot.valid(snapshot) && service.restoreDisplayDensity(snapshot)
+                                    && prefs.edit().remove(DENSITY_SNAPSHOT).remove(RESULT).commit()) {
+                                result = ShizukuTimelineService.COMPLETED;
+                                log = "";
+                            } else {
+                                log = appContext.getString(R.string.timeline_recovery_restore_failed);
+                            }
+                        } else {
+                            String snapshot = assistantOnly ? null : service.readDisplayDensity();
+                            if (!assistantOnly && (!DisplayDensitySnapshot.valid(snapshot)
+                                    || !prefs.edit().putString(DENSITY_SNAPSHOT, snapshot).commit())) {
+                                result = ShizukuTimelineService.FAILED;
+                                log = appContext.getString(R.string.timeline_recovery_record_failed);
+                            } else {
+                                String assistantPkg = assistantPackage(appContext);
+                                String reply = assistantOnly ? service.repairAssistant(assistantPkg)
+                                        : service.recoverTimeline(isAssistantSwitchEnabled(appContext), assistantPkg);
+                                int separator = reply.indexOf('\n');
+                                int code = Integer.parseInt(reply.substring(0, separator));
+                                if (code < ShizukuTimelineService.COMPLETED || code > ShizukuTimelineService.RESTORE_FAILED) {
+                                    throw new IllegalArgumentException("Invalid status");
+                                }
+                                result = code;
+                                log = reply.substring(separator + 1).trim();
+                                if (!assistantOnly && (!snapshot.equals(service.readDisplayDensity())
+                                        || !prefs.edit().remove(DENSITY_SNAPSHOT).commit())) {
+                                    result = ShizukuTimelineService.RESTORE_FAILED;
+                                    log = appContext.getString(R.string.timeline_recovery_restore_failed) + "\n" + log;
+                                }
+                            }
                         }
-                        result = code;
-                        log = reply.substring(separator + 1).trim();
                     } catch (Throwable error) {
+                        result = assistantOnly ? ShizukuTimelineService.FAILED : ShizukuTimelineService.RESTORE_FAILED;
                         log = appContext.getString(R.string.timeline_recovery_binding_failed,
                                 error.getClass().getSimpleName());
                     }
