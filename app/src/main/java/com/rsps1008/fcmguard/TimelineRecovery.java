@@ -305,6 +305,11 @@ final class TimelineRecovery {
         return instance != null && instance.active != null;
     }
 
+    static boolean hasTimedOutRecovery() {
+        Attempt attempt = instance == null ? null : instance.active;
+        return attempt != null && attempt.timedOut && !attempt.assistantOnly;
+    }
+
     private long eligibleDay(long configuredAt) {
         if (!prefs.getBoolean(ENABLED, false) || prefs.getLong(CONFIGURED_AT, 0) != configuredAt) return 0;
         Calendar now = Calendar.getInstance();
@@ -438,7 +443,7 @@ final class TimelineRecovery {
         final Runnable timeout = () -> finish(this, UNAVAILABLE, appContext.getString(R.string.timeline_recovery_shizuku));
         final Runnable executionTimeout = () -> executionTimedOut(this);
         private volatile boolean started;
-        private boolean timedOut;
+        private volatile boolean timedOut;
 
         Attempt(boolean manual, boolean assistantOnly, boolean requireIdle, boolean densityOnly,
                 long configuredAt, Completion completion) {

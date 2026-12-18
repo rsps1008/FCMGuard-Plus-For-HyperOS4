@@ -394,7 +394,9 @@ final class TimelineRecoveryUi {
             case ShizukuTimelineService.FAILED: message = R.string.timeline_recovery_failed; break;
             case ShizukuTimelineService.RESTORE_FAILED: message = R.string.timeline_recovery_restore_failed; break;
         }
-        if (!running && densityPending) message = R.string.timeline_recovery_restore_failed;
+        boolean timedOut = TimelineRecovery.hasTimedOutRecovery();
+        if (running && !timedOut) message = R.string.timeline_recovery_running;
+        else if (!running && densityPending) message = R.string.timeline_recovery_restore_failed;
         else if (!running && TimelineRestartMonitor.isPending(activity)) message = R.string.timeline_restart_pending;
         status.setVisibility(message == 0 ? View.GONE : View.VISIBLE);
         if (message != 0) status.setText(message);
@@ -402,7 +404,7 @@ final class TimelineRecoveryUi {
                 || result == ShizukuTimelineService.RESTORE_FAILED
                 || result == TimelineRecovery.UNAVAILABLE
                 || (result == TimelineRecovery.RUNNING && !running);
-        log.setVisibility(failed ? View.VISIBLE : View.GONE);
+        log.setVisibility(failed && (!running || timedOut) ? View.VISIBLE : View.GONE);
     }
 
     static String formatDateTime(Activity activity, long millis) {
