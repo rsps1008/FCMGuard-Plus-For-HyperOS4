@@ -381,18 +381,22 @@ public class MainActivity extends Activity {
 
         locationHistorySwitch.setOnCheckedChangeListener((buttonView, checked) -> {
             if (suppressSwitchCallbacks) return;
+            if (checked && !Settings.System.canWrite(this)) {
+                suppressSwitchCallbacks = true;
+                locationHistorySwitch.setChecked(false);
+                suppressSwitchCallbacks = false;
+                toast(getString(R.string.permission_missing));
+                openWriteSettings();
+                refreshStatus();
+                return;
+            }
             SettingsGuard.saveConfig(this, keyEdit.getText().toString(), itemEdit.getText().toString());
             getSharedPreferences(SettingsGuard.PREFS, MODE_PRIVATE).edit()
                     .putBoolean(SettingsGuard.PREF_LOCATION_HISTORY, checked).apply();
             if (checked) {
-                if (!Settings.System.canWrite(this)) {
-                    toast(getString(R.string.permission_missing));
-                    openWriteSettings();
-                } else {
-                    SettingsGuard.Result result = SettingsGuard.repair(this);
-                    if (result.changed) FcmReconnect.kick(this);
-                    toast(result.message);
-                }
+                SettingsGuard.Result result = SettingsGuard.repair(this);
+                if (result.changed) FcmReconnect.kick(this);
+                toast(result.message);
             }
             reconcileProtectionService();
             refreshStatus();
