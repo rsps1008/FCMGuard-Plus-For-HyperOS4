@@ -262,15 +262,15 @@ final class TimelineRecoveryUi {
             permissionsReady(action);
             return;
         }
-        ShizukuAutostartManager manager = new ShizukuAutostartManager(activity);
+        ShizukuAutostartManager manager = ((MainActivity) activity).shizukuManager();
         Runnable grantSecure = () -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
             if (hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
-                manager.close();
                 permissionsReady(action);
                 return;
             }
             manager.grantSecureSettings(activity.getPackageName(), (success, detail) -> {
-                manager.close();
+                if (activity.isFinishing() || activity.isDestroyed()) return;
                 if (success && hasPermission("android.permission.WRITE_SECURE_SETTINGS")) {
                     permissionsReady(action);
                 } else {
@@ -281,8 +281,8 @@ final class TimelineRecoveryUi {
         };
         if (!dumpNeeded) { grantSecure.run(); return; }
         manager.grantDump(activity.getPackageName(), (success, detail) -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
             if (!success || !hasPermission("android.permission.DUMP")) {
-                manager.close();
                 Toast.makeText(activity, activity.getString(R.string.timeline_permission_failed, "DUMP", detail), Toast.LENGTH_LONG).show();
                 render();
                 return;

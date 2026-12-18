@@ -86,6 +86,10 @@ public class MainActivity extends Activity {
     private AutostartStatusReader.Status[] scannedFcmStatuses;
     private boolean[] scannedFcmStopped;
     private ShizukuAutostartManager shizukuAutostartManager;
+    ShizukuAutostartManager shizukuManager() {
+        if (shizukuAutostartManager == null) shizukuAutostartManager = new ShizukuAutostartManager(this);
+        return shizukuAutostartManager;
+    }
     private final ExecutorService backgroundExecutor = Executors.newSingleThreadExecutor(runnable -> {
         Thread thread = new Thread(() -> {
             android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
@@ -163,7 +167,7 @@ public class MainActivity extends Activity {
         timelineUi = new TimelineRecoveryUi(this);
         alarmAllowListUi = new AlarmAllowListUi(this, this::reconcileProtectionService);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            shizukuAutostartManager = new ShizukuAutostartManager(this);
+            shizukuManager();
             Shizuku.addRequestPermissionResultListener(shizukuPermissionListener);
         }
         updateShizukuAccessUi();
@@ -839,6 +843,7 @@ public class MainActivity extends Activity {
             return;
         }
         shizukuAutostartManager.unstopPackage(app.packageName, (success, detail) -> {
+            if (isFinishing() || isDestroyed()) return;
             if (!success) {
                 toast(getString(R.string.fcm_app_unstop_failed, detail));
                 return;
@@ -862,6 +867,7 @@ public class MainActivity extends Activity {
             return;
         }
         shizukuAutostartManager.setAutostart(app.packageName, enabled, (success, detail) -> {
+            if (isFinishing() || isDestroyed()) return;
             if (!success) {
                 toast(getString(R.string.shizuku_change_failed, detail));
                 return;
@@ -925,6 +931,7 @@ public class MainActivity extends Activity {
             return;
         }
         shizukuAutostartManager.grantSecureSettings(getPackageName(), (success, detail) -> {
+            if (isFinishing() || isDestroyed()) return;
             boolean verified = success && AurogonProtection.hasSecureSettingsPermission(this);
             toast(verified ? getString(R.string.aurogon_secure_settings_granted)
                     : getString(R.string.aurogon_secure_settings_failed, detail));

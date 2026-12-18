@@ -28,15 +28,21 @@ public final class ShizukuAutostartManager {
     private boolean pendingEnabled;
     private Callback pendingCallback;
     private int pendingOperation;
+    private int generation;
+    private boolean running;
+    private boolean closed;
 
     private final ServiceConnection connection = new ServiceConnection() {
         @Override public void onServiceConnected(ComponentName name, IBinder binder) {
+            if (closed) { unbind(); return; }
             service = IShizukuAutostartService.Stub.asInterface(binder);
             runPending();
         }
 
         @Override public void onServiceDisconnected(ComponentName name) {
             service = null;
+            generation++;
+            running = false;
             completePending(false, "SERVICE_DISCONNECTED");
         }
     };
@@ -102,6 +108,7 @@ public final class ShizukuAutostartManager {
     }
 
     public void setAutostart(String packageName, boolean enabled, Callback callback) {
+        if (closed) { callback.onComplete(false, "CLOSED"); return; }
         if (!hasPermission()) {
             callback.onComplete(false, "PERMISSION_REQUIRED");
             return;
@@ -118,6 +125,7 @@ public final class ShizukuAutostartManager {
     }
 
     public void grantSecureSettings(String packageName, Callback callback) {
+        if (closed) { callback.onComplete(false, "CLOSED"); return; }
         if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
         if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
         pendingPackage = packageName;
@@ -127,6 +135,7 @@ public final class ShizukuAutostartManager {
     }
 
     public void grantDump(String packageName, Callback callback) {
+        if (closed) { callback.onComplete(false, "CLOSED"); return; }
         if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
         if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
         pendingPackage = packageName;
@@ -136,6 +145,7 @@ public final class ShizukuAutostartManager {
     }
 
     public void unstopPackage(String packageName, Callback callback) {
+        if (closed) { callback.onComplete(false, "CLOSED"); return; }
         if (!hasPermission()) { callback.onComplete(false, "PERMISSION_REQUIRED"); return; }
         if (pendingCallback != null) { callback.onComplete(false, "BUSY"); return; }
         pendingPackage = packageName;
@@ -161,22 +171,31 @@ public final class ShizukuAutostartManager {
         final String packageName = pendingPackage;
         final boolean enabled = pendingEnabled;
         final int operation = pendingOperation;
-        if (active == null || packageName == null || pendingCallback == null) return;
+        if (active == null || packageName == null || pendingCallback == null || running) return;
+        running = true;
+        final int request = ++generation;
         new Thread(() -> {
+            String detail;
             try {
                 String result;
                 if (operation == 1) result = active.setAutostart(packageName, enabled);
                 else if (operation == 2) result = active.grantSecureSettings(packageName);
                 else if (operation == 3) result = active.unstopPackage(packageName);
                 else if (operation == 4) result = active.grantDump(packageName);
-                else result = active.grantSecureSettings(packageName);
-                boolean success = "OK".equals(result);
-                completePending(success, result);
+                else result = "INVALID_OPERATION";
+                detail = result;
             } catch (RemoteException e) {
-                completePending(false, "REMOTE_" + e.getClass().getSimpleName());
+                detail = "REMOTE_" + e.getClass().getSimpleName();
             } catch (Throwable t) {
-                completePending(false, "ERROR_" + t.getClass().getSimpleName());
+                detail = "ERROR_" + t.getClass().getSimpleName();
             }
+            String outcome = detail;
+            mainHandler.post(() -> {
+                if (request != generation) return;
+                running = false;
+                if (closed) { unbind(); return; }
+                completePending("OK".equals(outcome), outcome);
+            });
         }, "fcmguard-shizuku-autostart").start();
     }
 
@@ -189,6 +208,13 @@ public final class ShizukuAutostartManager {
     }
 
     public void close() {
+        if (closed) return;
+        closed = true;
+        completePending(false, "CLOSED");
+        if (!running) unbind();
+    }
+
+    private void unbind() {
         try {
             Shizuku.unbindUserService(args, connection, true);
         } catch (Throwable ignored) {}
