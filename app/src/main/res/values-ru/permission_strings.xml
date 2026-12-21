@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_card_intro">Проверьте разрешения для каждой функции. Выдавайте только необходимые.</string>
+    <string name="permission_system_summary">Позволяет менять системные настройки исключений GMS, списка будильников и ночной защиты. Разрешите изменения в настройках Android.</string>
+    <string name="permission_secure_summary">Используется для правил Aurogon FCM и восстановления хронологии, включая плотность экрана и резервный режим специальных возможностей. Выдаётся через Shizuku.</string>
+    <string name="permission_dump_summary">Позволяет отслеживанию перезапусков хронологии читать записи о завершении процессов, когда Shizuku недоступен. Выдаётся через Shizuku.</string>
+    <string name="permission_grant_shizuku">Выдать через Shizuku</string>
+    <string name="permission_state_granted">Выдано</string>
+    <string name="permission_state_missing">Не выдано</string>
+    <string name="permission_settings_unavailable">Не удалось открыть системные настройки.</string>
+</resources>

@@ -39,6 +39,8 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 
 ## 開始使用
 
+「權限管理」卡片會顯示三項授權狀態與用途。若只使用核心 GMS 白名單修復，授予 `WRITE_SETTINGS` 即可。Aurogon FCM 規則與時間軸復原設定使用 `WRITE_SECURE_SETTINGS`，時間軸監控在 Shizuku 不可用時可用 `DUMP` 讀取程序退出紀錄。後兩項可在卡片中透過 Shizuku 明確授權。
+
 1. 從 [GitHub Releases](https://github.com/rsps1008/FCMGuard-HyperOS/releases/latest) 下載並安裝 APK。
 2. 在系統設定中允許 FCM Guard+「修改系統設定」，再按「立即修復」確認 GMS 已在免限制清單中。
 3. 開啟「自動保護」。如果狀態卡提示 FCM Guard+ 受省電限制或自啟動未完全開啟，可點選對應按鈕前往系統設定。請將省電策略設為「無限制」並開啟自啟動。無法讀取自啟動狀態時，不會顯示自啟動警告。

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="permission_card_intro">Confira as permissões de cada função. Conceda apenas as necessárias.</string>
+    <string name="permission_system_summary">Permite alterar as configurações do sistema para exceções do GMS, alarmes e proteção noturna. Autorize as alterações nas configurações do Android.</string>
+    <string name="permission_secure_summary">Usada nas regras Aurogon FCM e na recuperação da linha do tempo, incluindo densidade da tela e alternativa de acessibilidade. Concedida pelo Shizuku.</string>
+    <string name="permission_dump_summary">Permite ao monitor de reinício da linha do tempo ler registros de saída de processos quando o Shizuku está indisponível. Concedida pelo Shizuku.</string>
+    <string name="permission_grant_shizuku">Conceder pelo Shizuku</string>
+    <string name="permission_state_granted">Concedida</string>
+    <string name="permission_state_missing">Não concedida</string>
+    <string name="permission_settings_unavailable">Não foi possível abrir as configurações do sistema.</string>
+</resources>

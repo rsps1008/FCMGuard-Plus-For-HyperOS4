@@ -54,6 +54,7 @@ public class MainActivity extends Activity {
     };
     private NightProtectionUi nightUi;
     private TimelineRecoveryUi timelineUi;
+    private PermissionCardUi permissionUi;
     private AlarmAllowListUi alarmAllowListUi;
     private EditText keyEdit;
     private EditText itemEdit;
@@ -74,7 +75,6 @@ public class MainActivity extends Activity {
     private Switch protectionSwitch;
     private Switch notificationSwitch;
     private Switch locationHistorySwitch;
-    private Button permissionBtn;
     private RadioGroup appearanceGroup;
     private boolean suppressSwitchCallbacks = false;
     private boolean suppressAppearanceCallbacks = false;
@@ -108,6 +108,11 @@ public class MainActivity extends Activity {
 
     private final Shizuku.OnRequestPermissionResultListener shizukuPermissionListener =
             (requestCode, grantResult) -> {
+                if (PermissionCardUi.handles(requestCode)) {
+                    if (permissionUi != null) permissionUi.onPermissionResult(requestCode, grantResult);
+                    updateShizukuAccessUi();
+                    return;
+                }
                 if (requestCode == TimelineRecoveryUi.REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.MANUAL_REQUEST_CODE
                         || requestCode == TimelineRecoveryUi.ASSISTANT_REPAIR_REQUEST_CODE
@@ -171,6 +176,7 @@ public class MainActivity extends Activity {
         setupAppearance();
         setupSwitches();
         bindActions();
+        permissionUi = new PermissionCardUi(this);
         nightUi = new NightProtectionUi(this, this::reconcileProtectionService);
         timelineUi = new TimelineRecoveryUi(this);
         alarmAllowListUi = new AlarmAllowListUi(this, this::reconcileProtectionService);
@@ -261,7 +267,6 @@ public class MainActivity extends Activity {
         protectionSwitch = findViewById(R.id.protectionSwitch);
         notificationSwitch = findViewById(R.id.notificationSwitch);
         locationHistorySwitch = findViewById(R.id.locationHistorySwitch);
-        permissionBtn = findViewById(R.id.permissionBtn);
         appearanceGroup = findViewById(R.id.appearanceGroup);
     }
 
@@ -435,7 +440,6 @@ public class MainActivity extends Activity {
             refreshStatus();
         });
 
-        permissionBtn.setOnClickListener(v -> openWriteSettings());
 
         findViewById(R.id.repairBtn).setOnClickListener(v -> {
             runRepairAssistant();
@@ -1022,12 +1026,16 @@ public class MainActivity extends Activity {
         } catch (Throwable ignored) {}
     }
 
-    private void openWriteSettings() {
+    void openWriteSettings() {
         Intent intent = new Intent(
                 Settings.ACTION_MANAGE_WRITE_SETTINGS,
                 Uri.parse("package:" + getPackageName())
         );
-        startActivity(intent);
+        try { startActivity(intent); }
+        catch (Throwable error) {
+            try { startActivity(new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS)); }
+            catch (Throwable fallbackError) { toast(getString(R.string.permission_settings_unavailable)); }
+        }
     }
 
     private void openFcmDiagnostics() {
@@ -1183,11 +1191,11 @@ public class MainActivity extends Activity {
         if (!android.text.TextUtils.equals(currentValueText.getText(), whitelistValue)) {
             currentValueText.setText(whitelistValue);
         }
-        permissionBtn.setVisibility(canWrite ? View.GONE : View.VISIBLE);
-        TextView permissionStatusText = findViewById(R.id.permissionStatusText);
-        permissionStatusText.setText(getString(canWrite ? R.string.status_granted : R.string.status_not_granted));
-        permissionStatusText.setVisibility(canWrite ? View.VISIBLE : View.GONE);
-        findViewById(R.id.permissionCard).setVisibility(View.VISIBLE);
+        refreshPermissionCard();
+    }
+
+    void refreshPermissionCard() {
+        if (permissionUi != null) permissionUi.render();
     }
 
     void refreshProtectionStatusCard() { refreshStatus(); }

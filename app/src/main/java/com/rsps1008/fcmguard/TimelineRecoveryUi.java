@@ -288,6 +288,7 @@ final class TimelineRecoveryUi {
     }
 
     private void permissionsReady(int action) {
+        ((MainActivity) activity).refreshPermissionCard();
         if (action == ENABLE_MONITOR) finishEnableRestartMonitor();
         else if (action == ENABLE_SCHEDULE) setEnabled(true);
         else try {
@@ -324,6 +325,7 @@ final class TimelineRecoveryUi {
         if (!dumpNeeded) { grantSecure.run(); return; }
         manager.grantDump(activity.getPackageName(), (success, detail) -> {
             if (activity.isFinishing() || activity.isDestroyed()) return;
+            ((MainActivity) activity).refreshPermissionCard();
             if (!success || !hasPermission("android.permission.DUMP")) {
                 ((MainActivity) activity).showOperationError(activity.getString(R.string.timeline_permission_failed, "DUMP", detail));
                 render();
