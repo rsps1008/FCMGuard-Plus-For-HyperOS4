@@ -20,7 +20,16 @@ public final class HyperOsSettings {
                 .setClassName("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity")
                 .putExtra("package_name", packageName)
                 .putExtra("package_label", label);
-        return launch(context, explicit) || openAppDetails(context, packageName);
+        if (launch(context, explicit)) return true;
+
+        Intent securityCenter = new Intent()
+                .setClassName("com.miui.securitycenter",
+                        "com.miui.powercenter.legacypowerrank.PowerDetailActivity")
+                .putExtra("package_name", packageName)
+                .putExtra("iconPackage", packageName)
+                .putExtra("title", label != null ? label.toString() : null)
+                .putExtra("showMenus", false);
+        return launch(context, securityCenter) || openAppDetails(context, packageName);
     }
 
     public static boolean openAutoStartManager(Context context) {

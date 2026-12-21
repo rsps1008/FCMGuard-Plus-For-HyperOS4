@@ -35,6 +35,8 @@ FCM Guard+ 是獨立的 Android App，重點是以一般 App 可用的系統設�
 - **首頁卡片排序**：可在排序頁面拖曳調整功能卡片順序；省電說明、外觀與關於資訊固定在頁面底部。
 - **輕量監控**：設定變更監聽採防抖處理；週期檢查在 App 進程內執行，不使用重複精確鬧鐘或 WakeLock。
 
+省電策略快捷入口會依序嘗試小米省電設定、SecurityCenter 電池詳細頁與 Android 應用程式詳細資料。不同 ROM 的入口可能有所差異。
+
 ## 開始使用
 
 1. 從 [GitHub Releases](https://github.com/rsps1008/FCMGuard-HyperOS/releases/latest) 下載並安裝 APK。
