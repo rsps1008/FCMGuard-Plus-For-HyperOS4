@@ -2,19 +2,18 @@
 <resources>
     <string name="self_battery_settings">FCM Guard+ のバッテリー使用を制限なしに設定</string>
     <string name="self_autostart_settings">FCM Guard+ の自動起動を有効にする</string>
-    <string name="fcm_apps_title">FCM アプリ アシスタント</string>
-    <string name="fcm_apps_summary">標準の FCM/GCM 受信コンポーネントを持つアプリを検出し、HyperOS が許可する場合は自動起動状態も確認します。Aurogon 保護を有効にすると、自動起動が有効なユーザーアプリが自動で追加されます。</string>
-    <string name="scan_fcm_apps">FCM アプリをスキャン</string>
-    <string name="scanning_fcm_apps">FCM アプリをスキャン中…</string>
+    <string name="fcm_apps_title">FCM アプリ管理</string>
+    <string name="fcm_apps_summary">FCM を使う可能性のあるアプリと自動起動の状態を確認します。</string>
+    <string name="scan_fcm_apps">FCM アプリを検索</string>
+    <string name="scanning_fcm_apps">検索中…</string>
     <string name="location_history_whitelist">Google ロケーション履歴を保護</string>
-    <string name="location_history_whitelist_summary">Google ロケーション履歴を Xiaomi の省電力制限の例外リストに追加します。オフにしても既存の項目は削除されません。パッケージ: com.google.android.gms.location.history。</string>
-    <string name="collapse_fcm_apps">アプリ一覧を閉じる</string>
-    <string name="open_autostart_manager">HyperOS でまとめて設定</string>
-    <string name="fcm_apps_not_scanned">「FCM アプリをスキャン」をタップして端末内リストを作成します。</string>
+    <string name="location_history_whitelist_summary">省電力の対象外にします。オフにしても登録は残ります。</string>
+    <string name="collapse_fcm_apps">リストを閉じる</string>
+    <string name="open_autostart_manager">自動起動を管理</string>
     <string name="fcm_apps_found">FCM 対応アプリを %1$d 個検出</string>
     <string name="fcm_apps_status_summary">%1$d 個検出 · %2$d 個有効 · %3$d 個要確認 · %4$d 個不明</string>
-    <string name="fcm_autostart_status_unavailable">FCM 対応アプリを %1$d 個検出しましたが、この HyperOS では通常アプリから自動起動状態を読み取れません。「HyperOS でまとめて設定」を使用してください。</string>
-    <string name="no_fcm_apps">ユーザー向けの FCM アプリは検出されませんでした。</string>
+    <string name="fcm_autostart_status_unavailable">%1$d 件見つかりました。状態を取得できません。「自動起動を管理」で確認してください。</string>
+    <string name="no_fcm_apps">FCM 対応の可能性があるアプリは見つかりません。</string>
     <string name="app_settings">自動起動</string>
     <string name="autostart_enabled">有効</string>
     <string name="autostart_partial">一部有効</string>
@@ -22,11 +21,11 @@
     <string name="autostart_unknown">不明</string>
     <string name="autostart_manager_unavailable">HyperOS の自動起動設定を開けませんでした</string>
     <string name="app_settings_unavailable">アプリ設定を開けませんでした</string>
-    <string name="shizuku_grant_access">Shizuku コントロールを有効化</string><string name="shizuku_connected">Shizuku コントロールは有効です</string><string name="shizuku_unavailable">Shizuku を利用できません</string>
-    <string name="shizuku_access_summary">高度な任意機能です。Shizuku を許可すると、選択した FCM アプリの 2 つの HyperOS 自動起動 AppOps を変更できます。USB デバッグは有効にしません。</string><string name="shizuku_connected_summary">Shizuku は許可されています。スキャンしたアプリの自動起動状態をタップして切り替えます。</string><string name="shizuku_not_running">最初に Shizuku を起動してからアクセスを許可してください。root なしの端末では、再起動後にユーザーが ADB またはワイヤレス デバッグで Shizuku を起動する必要があります。</string><string name="shizuku_not_supported">Shizuku コントロールには Android 6.0 以降が必要です。</string>
+    <string name="shizuku_grant_access">Shizuku を許可</string><string name="shizuku_connected">Shizuku 許可済み</string><string name="shizuku_unavailable">Shizuku を利用できません</string>
+    <string name="shizuku_access_summary">許可すると選択したアプリの自動起動を変更できます。</string><string name="shizuku_connected_summary">自動起動の状態をタップして切り替えます。</string><string name="shizuku_not_running">最初に Shizuku を起動してからアクセスを許可してください。root なしの端末では、再起動後にユーザーが ADB またはワイヤレス デバッグで Shizuku を起動する必要があります。</string><string name="shizuku_not_supported">Shizuku コントロールには Android 6.0 以降が必要です。</string>
     <string name="shizuku_access_granted">Shizuku アクセスを許可しました</string><string name="shizuku_access_denied">Shizuku アクセスは許可されませんでした</string><string name="shizuku_manage">管理</string><string name="shizuku_enable_autostart">自動起動を有効化</string><string name="shizuku_disable_autostart">自動起動を無効化</string><string name="shizuku_open_app_settings">アプリ設定を開く</string><string name="shizuku_change_verified">自動起動を変更し確認しました</string><string name="shizuku_change_unverified">コマンドは完了しましたが、HyperOS が読取可能な結果を公開しませんでした。HyperOS 設定で確認してください。</string><string name="shizuku_change_failed">自動起動を変更できませんでした: %1$s</string>
     <string name="adb_permission_limited_title">ADB 権限が制限されています</string>
-    <string name="adb_permission_limited_summary">Shizuku に Xiaomi の完全な ADB セキュリティ権限がありません。開発者向けオプションで「USB デバッグ（セキュリティ設定）」を有効にしてください。</string>
+    <string name="adb_permission_limited_summary">Shizuku の権限が不足しています。開発者向けオプションで「USB デバッグ（セキュリティ設定）」を有効にして再試行してください。</string>
     <string name="adb_permission_limited_toast">先に開発者向けオプションで「USB デバッグ（セキュリティ設定）」を有効にしてください</string>
     <string name="open_developer_options">開発者向けオプションを開く</string>
     <string name="fcm_app_stopped_badge">強制停止中</string>
@@ -35,7 +34,7 @@
     <string name="fcm_app_stopped_shizuku_hint">強制停止状態 — 「停止中 · 解除」をタップすると起動せずに解除します</string>
     <string name="fcm_app_unstop_done">強制停止状態を解除しました</string>
     <string name="fcm_app_unstop_failed">強制停止状態を解除できませんでした: %1$s</string>
-    <string name="fcm_detection_note">自動起動状態は読み取り専用のベストエフォート確認です。「不明」は HyperOS がベンダー AppOps の照会を遮断または非公開にしていることを意味し、FCM Guard は「無効」とは判定しません。</string>
+    <string name="fcm_detection_note">「不明」は確認できない状態です。自動起動がオンの場合もあります。</string>
     <string name="appearance_title">外観</string>
     <string name="appearance_summary">既定ではシステムに従います。UI テーマだけを変更し、バックグラウンド処理は追加しません。</string>
     <string name="theme_system">システム</string>

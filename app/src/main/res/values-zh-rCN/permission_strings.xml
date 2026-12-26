@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="permission_card_intro">在下方查看各功能的权限。只需授予要使用的功能所需权限。</string>
-    <string name="permission_system_summary">用于 GMS 免限制、闹钟清单与夜间防护的系统设置。请在 Android 设置中允许修改。</string>
-    <string name="permission_secure_summary">用于 Aurogon FCM 规则与时间轴恢复设置，包括显示密度和无障碍备用方案。通过 Shizuku 授予。</string>
-    <string name="permission_dump_summary">供时间轴重启监控在 Shizuku 无法使用时读取进程退出记录。通过 Shizuku 授予。</string>
+    <string name="permission_card_intro">仅授予所用功能需要的权限。</string>
+    <string name="permission_system_summary">用于省电白名单、闹钟和夜间防护。</string>
+    <string name="permission_secure_summary">用于 Aurogon FCM 防护和时间轴修复，包括显示大小及无障碍设置。</string>
+    <string name="permission_dump_summary">Shizuku 不可用时，协助检测 Google Play 服务是否重启。</string>
     <string name="permission_grant_shizuku">通过 Shizuku 授权</string>
     <string name="permission_state_granted">已授权</string>
     <string name="permission_state_missing">未授权</string>
     <string name="permission_settings_unavailable">无法打开系统设置。</string>
+    <string name="permission_system_title">修改系统设置</string>
+    <string name="permission_secure_title">修改安全设置</string>
+    <string name="permission_dump_title">读取进程退出记录</string>
 </resources>

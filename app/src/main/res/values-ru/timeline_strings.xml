@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="timeline_recovery_title">Восстановить хронологию Google Карт (требуется Shizuku)</string>
-    <string name="timeline_recovery_summary">WorkManager запускает задачу каждые 24 часа около выбранного времени. Shizuku ненадолго переключает экран на 640 dp, перезапускает сервисы Google Play, открывает Карты и возвращает исходную плотность. Дополнительно можно переключить цифрового помощника на выбранное приложение и обратно на Google для восстановления Gemini.</string>
+    <string name="timeline_recovery_title">Автоисправление хронологии Google Карт</string>
+    <string name="timeline_recovery_summary">Каждый день Shizuku меняет масштаб экрана, перезапускает сервисы Google Play, открывает Карты и возвращает исходный масштаб.</string>
     <string name="timeline_recovery_time">Время запуска %1$s</string>
-    <string name="timeline_assistant_switch_title">Также восстанавливать помощника Gemini (смена помощника)</string>
-    <string name="timeline_assistant_app_button">Временный помощник: %1$s</string>
+    <string name="timeline_assistant_switch_title">Также исправлять Gemini</string>
+    <string name="timeline_assistant_app_button">Временный ассистент: %1$s</string>
     <string name="timeline_assistant_picker_title">Выберите временного цифрового помощника</string>
     <string name="timeline_assistant_none_installed">Другие приложения цифрового помощника не найдены.</string>
     <string name="timeline_recovery_shizuku">Запустите Shizuku и предоставьте доступ для запуска по расписанию.</string>
@@ -12,8 +12,8 @@
     <string name="timeline_recovery_done">Процедура завершена. Проверьте хронологию в Google Картах.</string>
     <string name="timeline_recovery_failed">Процедура не завершена. Исходная плотность экрана восстановлена или сохранена.</string>
     <string name="timeline_recovery_restore_failed">Не удалось подтвердить восстановление плотности. Проверьте настройки экрана.</string>
-    <string name="timeline_recovery_run_now">Исправить сейчас (Shizuku)</string>
-    <string name="timeline_repair_assistant_run_now">Запустить помощник восстановления</string>
+    <string name="timeline_recovery_run_now">Исправить (Shizuku)</string>
+    <string name="timeline_repair_assistant_run_now">Исправить ассистента</string>
     <string name="timeline_assistant_repair_shizuku">Запустите Shizuku и предоставьте доступ для переключения помощника.</string>
     <string name="timeline_assistant_repair_done">Переключились на %1$s и обратно на Google Ассистент (Gemini).</string>
     <string name="timeline_assistant_repair_failed">Не удалось переключить помощника. Проверьте доступ Shizuku и наличие обоих приложений.</string>
@@ -21,15 +21,15 @@
     <string name="timeline_recovery_no_run">Запусков ещё не было</string>
     <string name="timeline_recovery_log">Открыть журнал ошибки</string>
     <string name="timeline_recovery_no_log">Для этого запуска журнал диагностики не сохранён.</string>
-    <string name="timeline_restart_title">Автовосстановление хронологии после перезапуска GMS</string>
-    <string name="timeline_restart_summary">Проверка выполняется примерно каждые 30 минут во время защиты. Shizuku может исправить проблему при выключенном или заблокированном экране. Иначе доступно уведомление для ручного исправления. Перезапуск не доказывает сбой хронологии.</string>
+    <string name="timeline_restart_title">Исправлять хронологию после перезапуска сервисов Google Play</string>
+    <string name="timeline_restart_summary">При активной защите проверяет примерно каждые 30 минут. При блокировке или выключенном экране пробует Shizuku, иначе предлагает ручное исправление.</string>
     <string name="timeline_restart_channel">Автовосстановление хронологии</string>
     <string name="timeline_restart_success">GMS перезапущен; процедура восстановления завершена.</string>
     <string name="timeline_restart_failed">GMS перезапущен; восстановление не удалось или недоступно.</string>
-    <string name="timeline_restart_process_unknown">Время запуска процесса GMS: ещё не проверено</string>
-    <string name="timeline_restart_process_start">Время запуска основного процесса GMS: %s</string>
-    <string name="timeline_restart_last_run_unknown">Последнее автовосстановление: ещё не выполнялось</string>
-    <string name="timeline_restart_last_run">Последнее автовосстановление: %1$s</string>
+    <string name="timeline_restart_process_unknown">Запуск службы ещё не проверен</string>
+    <string name="timeline_restart_process_start">Запуск службы: %s</string>
+    <string name="timeline_restart_last_run_unknown">Автоисправление ещё не запускалось</string>
+    <string name="timeline_restart_last_run">Автоисправление: %1$s</string>
     <string name="timeline_monitor_android_required">Для обнаружения перезапуска требуется Android 11 или новее.</string>
     <string name="timeline_dump_grant_failed">Не удалось предоставить разрешение DUMP: %1$s</string>
     <string name="timeline_restart_shizuku_unavailable">Сервисы Google Play остановлены, а Shizuku недоступен. Ожидается исправление.</string>
@@ -38,20 +38,21 @@
     <string name="timeline_accessibility_description">Использует специальные возможности для остановки Карт и сервисов Google Play при запрошенном исправлении.</string>
     <string name="timeline_accessibility_enable">Включите специальные возможности FCM Guard и снова нажмите «Исправить». Экран должен быть включён и разблокирован.</string>
     <string name="timeline_accessibility_start_failed">Не удалось запустить исправление. Разблокируйте телефон и предоставьте WRITE_SECURE_SETTINGS.</string>
-    <string name="timeline_accessibility_run_now">Исправить сейчас (спецвозможности)</string>
+    <string name="timeline_accessibility_run_now">Вручную (спец. возможности)</string>
     <string name="timeline_accessibility_done">Исправление с помощью спецвозможностей завершено.</string>
     <string name="timeline_permission_failed">Не удалось предоставить %1$s: %2$s</string>
     <string name="timeline_accessibility_secure_required">Требуется WRITE_SECURE_SETTINGS. Предоставьте разрешение, пока Shizuku запущен.</string>
     <string name="timeline_recovery_binding_failed">Ошибка операции Shizuku (%1$s).</string>
     <string name="timeline_recovery_record_failed">Не удалось сохранить запись восстановления. Команды не запускались.</string>
-    <string name="timeline_restore_density">Восстановить плотность экрана</string>
+    <string name="timeline_restore_density">Вернуть масштаб экрана</string>
     <string name="timeline_restart_pending">GMS перезапущен. Исправление ожидает выключения или блокировки экрана. Можно также нажать «Исправить».</string>
     <string name="timeline_section_schedule">Расписание и ручное исправление</string>
-    <string name="timeline_schedule_timing_note">Время WorkManager приблизительное. Энергосбережение HyperOS может задержать исправление.</string>
+    <string name="timeline_schedule_timing_note">Уведомления могут ненадолго прерваться. Энергосбережение может задержать запуск.</string>
     <string name="timeline_section_assistant">Цифровой помощник</string>
     <string name="timeline_section_location">История местоположений</string>
-    <string name="timeline_section_restart">Наблюдение за перезапуском GMS</string>
+    <string name="timeline_section_restart">Отслеживание перезапуска</string>
     <string name="timeline_density_restored">Плотность экрана восстановлена.</string>
     <string name="timeline_recovery_busy">Выполняется другое исправление. Повторите попытку позже.</string>
-    <string name="timeline_accessibility_disable_after_use">Отключать специальные возможности после исправления</string>
+    <string name="timeline_accessibility_disable_after_use">Отключать службу спец. возможностей после исправления</string>
+    <string name="timeline_details">WorkManager планирует запуск каждые 24 часа с выбранного времени. Минимальная ширина временно меняется на 640 dp. При исправлении Gemini включается выбранный ассистент, затем снова Google.</string>
 </resources>

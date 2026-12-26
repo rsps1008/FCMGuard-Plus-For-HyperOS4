@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="aurogon_clear_confirm">他のアプリのルールを含む aurogon_enable 設定全体を消去します。自動同期が有効の場合は維持され、後でルールが再追加されることがあります。続行しますか？</string>
+    <string name="aurogon_explanation">自動起動を許可したアプリの FCM 受信制限を緩和します。</string>
+    <string name="aurogon_details">保護サービスの実行中は、自動起動を許可したユーザーアプリを 30 分ごとに同期します。Shizuku は WRITE_SECURE_SETTINGS の付与にのみ使います。</string>
+    <string name="aurogon_clear_setting">全ルールを削除</string>
+    <string name="aurogon_sync_now">今すぐ同期</string>
+    <string name="aurogon_view_setting">保護リストを表示</string>
+    <string name="aurogon_status_permission">Shizuku で権限を付与してください。</string>
+    <string name="aurogon_status_synced">%1$d 件のアプリを同期済み</string>
+    <string name="aurogon_status_disabled">自動同期オフ</string>
+    <string name="alarm_list_title">Aurogon アラーム保護</string>
+    <string name="alarm_list_explanation">FCM アプリの定期処理の遅延を抑えます。凍結の防止や通知の到着は保証されません。</string>
+    <string name="alarm_details">サービス実行中は自動起動を許可した FCM アプリを 30 分ごとに同期し、Google Play 開発者サービス、WeChat、QQ、XTC Watch も追加します。</string>
+    <string name="alarm_list_restore_builtins">リストを初期化</string>
+    <string name="night_title">HyperOS 4 夜間保護</string>
+    <string name="night_toggle">夜間保護を有効にする</string>
+    <string name="night_warning">終日有効なため、電池消費が増える場合があります。アンインストール前にオフにして設定を削除してください。</string>
+    <string name="night_cleanup">残った設定を削除</string>
+    <string name="aurogon_title">Aurogon FCM 保護</string>
+    <string name="night_experimental">夜間の制限を緩和し、プッシュ接続の維持を助けます。</string>
+    <string name="night_disabled">オフ</string>
+    <string name="night_configured">夜間保護オン</string>
+    <string name="aurogon_status_waiting">初回同期待ち</string>
+    <string name="aurogon_status_failed">同期失敗。権限と自動起動を確認してください。</string>
+    <string name="alarm_list_failed">同期失敗。システム設定の権限と検索結果を確認してください。</string>
 </resources>

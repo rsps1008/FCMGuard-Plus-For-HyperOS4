@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">Proteção FCM de baixo consumo para HyperOS</string>
-    <string name="label_key">Chave de definições</string>
-    <string name="label_item">Item obrigatório</string>
+    <string name="label_key">Chave da configuração</string>
+    <string name="label_item">Pacote protegido</string>
     <string name="save_configuration">Guardar configuração</string>
     <string name="grant_modify">Permitir alterar definições do sistema</string>
     <string name="repair_now">Reparar agora</string>
-    <string name="wake_fcm">Ativar FCM agora</string>
-    <string name="open_fcm_diag">Abrir diagnóstico FCM</string>
+    <string name="wake_fcm">Ativar FCM</string>
+    <string name="open_fcm_diag">Diagnóstico FCM</string>
     <string name="status_title">Estado</string>
     <string name="current_value_title">Valor atual da lista de permissões</string>
     <string name="language">Idioma</string>
@@ -20,14 +20,13 @@
 
     <string name="protection_title">Proteção</string>
     <string name="automatic_protection">Proteção automática</string>
-    <string name="automatic_protection_summary">Monitoriza apenas a chave da lista FCM por eventos. A verificação de segurança a cada 30 minutos não acorda deliberadamente o telefone.</string>
+    <string name="automatic_protection_summary">Restaura os itens protegidos removidos das exceções de bateria.</string>
     <string name="persistent_notification">Notificação permanente</string>
-    <string name="persistent_notification_summary">Recomendamos manter ativo. O Android 8 e posterior pode restringir o início em segundo plano e no arranque no modo silencioso. O HyperOS pode parar o serviço.</string>
+    <string name="persistent_notification_summary">Ative para ajudar a manter o serviço em segundo plano.</string>
     <string name="actions_title">Gerenciamento de permissões</string>
     <string name="advanced_title">Configuração avançada</string>
 
-    <string name="helper_text">Design de baixo consumo: sem sondagem a cada 30 segundos, sem observar definições não relacionadas e com reconexão FCM apenas após uma reparação real.</string>
-    <string name="note_text">No HyperOS, mantenha o arranque automático ativado e a bateria em Sem restrições. Não são necessárias opções de programador nem depuração USB ou sem fios.</string>
+    <string name="note_text">Permita o início automático do FCM Guard+ e defina a bateria como “Sem restrições”.</string>
 
     <string name="status_protected">Protegido</string>
     <string name="status_ready">Pronto</string>
@@ -40,9 +39,9 @@
     <string name="status_disabled_value">Desativada</string>
     <string name="present_yes">Item obrigatório presente: sim</string>
     <string name="present_no">Item obrigatório presente: não</string>
-    <string name="notification_mode_foreground">Execução contínua em segundo plano: serviço em primeiro plano</string>
-    <string name="notification_mode_hidden">Execução contínua em segundo plano: serviço em primeiro plano (notificação ocultada pelo sistema)</string>
-    <string name="notification_mode_quiet">Execução contínua em segundo plano: silenciosa</string>
+    <string name="notification_mode_foreground">Notificação permanente ativa</string>
+    <string name="notification_mode_hidden">Notificação permanente oculta pelo sistema</string>
+    <string name="notification_mode_quiet">Notificação permanente inativa</string>
 
     <string name="saved">Configuração guardada</string>
     <string name="repaired">Reparado / protegido</string>
@@ -62,4 +61,7 @@
     <string name="notification_repaired">Lista reparada · FCM protegido</string>
     <string name="status_label_value">%1$s: %2$s</string>
     <string name="operation_failed">Falha na operação</string>
+    <string name="details_show">Detalhes</string>
+    <string name="details_hide">Ocultar detalhes</string>
+    <string name="protection_details">O serviço também verifica a lista a cada 30 minutos sem despertar o celular. A proteção automática só solicita a reconexão ao FCM após um reparo.</string>
 </resources>

@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="aurogon_clear_confirm">Se borrará toda la configuración aurogon_enable, incluidas las reglas de otras apps. La sincronización automática seguirá activa si estaba habilitada y podrá añadir reglas de nuevo. ¿Continuar?</string>
+    <string name="aurogon_explanation">Reduce las restricciones de recepción de FCM para apps con inicio automático.</string>
+    <string name="aurogon_details">El servicio activo sincroniza cada 30 minutos las apps de usuario con inicio automático. Shizuku solo concede WRITE_SECURE_SETTINGS.</string>
+    <string name="aurogon_clear_setting">Borrar todas las reglas</string>
+    <string name="aurogon_sync_now">Sincronizar</string>
+    <string name="aurogon_view_setting">Ver apps protegidas</string>
+    <string name="aurogon_status_permission">Concede acceso con Shizuku.</string>
+    <string name="aurogon_status_synced">Apps sincronizadas: %1$d</string>
+    <string name="aurogon_status_disabled">Sincronización automática desactivada</string>
+    <string name="alarm_list_title">Protección de alarmas Aurogon</string>
+    <string name="alarm_list_explanation">Reduce retrasos en tareas programadas de apps FCM. No evita la congelación ni garantiza la entrega.</string>
+    <string name="alarm_details">El servicio activo sincroniza cada 30 minutos las apps FCM con inicio automático e incluye Servicios de Google Play, WeChat, QQ y XTC Watch.</string>
+    <string name="alarm_list_restore_builtins">Restablecer lista</string>
+    <string name="night_title">Protección nocturna de HyperOS 4</string>
+    <string name="night_toggle">Activar protección nocturna</string>
+    <string name="night_warning">Funciona todo el día y puede consumir más batería. Desactiva y limpia los ajustes antes de desinstalar.</string>
+    <string name="night_cleanup">Limpiar ajustes restantes</string>
+    <string name="aurogon_title">Protección FCM de Aurogon</string>
+    <string name="night_experimental">Reduce las restricciones nocturnas para mantener la conexión push.</string>
+    <string name="night_disabled">Desactivada</string>
+    <string name="night_configured">Protección nocturna activa</string>
+    <string name="aurogon_status_waiting">Esperando la primera sincronización</string>
+    <string name="aurogon_status_failed">Error de sincronización. Comprueba permisos e inicio automático.</string>
+    <string name="alarm_list_failed">Error de sincronización. Revisa los permisos del sistema y el análisis.</string>
 </resources>

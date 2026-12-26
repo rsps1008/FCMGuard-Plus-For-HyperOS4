@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="permission_card_intro">기능별 권한을 확인하세요. 사용할 기능에 필요한 권한만 허용하세요.</string>
-    <string name="permission_system_summary">GMS 제한 제외, 알람 목록, 야간 보호의 시스템 설정을 변경합니다. Android 설정에서 변경을 허용하세요.</string>
-    <string name="permission_secure_summary">Aurogon FCM 규칙과 타임라인 복구 설정에 사용됩니다. 화면 밀도와 접근성 대체 기능을 포함하며 Shizuku로 허용합니다.</string>
-    <string name="permission_dump_summary">Shizuku를 사용할 수 없을 때 타임라인 재시작 모니터가 프로세스 종료 기록을 읽습니다. Shizuku로 허용합니다.</string>
+    <string name="permission_card_intro">필요한 권한만 부여하세요.</string>
+    <string name="permission_system_summary">절전 예외, 알람 및 야간 보호에 사용합니다.</string>
+    <string name="permission_secure_summary">Aurogon FCM 보호 및 타임라인 복구 시 화면 크기와 접근성 설정 등에 사용합니다.</string>
+    <string name="permission_dump_summary">Shizuku를 사용할 수 없을 때 Google Play 서비스 재시작을 감지합니다.</string>
     <string name="permission_grant_shizuku">Shizuku로 허용</string>
     <string name="permission_state_granted">허용됨</string>
     <string name="permission_state_missing">허용 안 됨</string>
     <string name="permission_settings_unavailable">시스템 설정을 열 수 없습니다.</string>
+    <string name="permission_system_title">시스템 설정 변경</string>
+    <string name="permission_secure_title">보안 설정 변경</string>
+    <string name="permission_dump_title">프로세스 종료 기록 읽기</string>
 </resources>

@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="timeline_recovery_title">Google Maps-Zeitachse wiederherstellen (Shizuku erforderlich)</string>
-    <string name="timeline_recovery_summary">WorkManager führt den Vorgang alle 24 Stunden ab der gewählten Uhrzeit aus. Shizuku wechselt das Display kurz zu 640 dp, startet die Google Play-Dienste neu, öffnet Maps und stellt die ursprüngliche Dichte wieder her. Optional wird der digitale Assistent kurz auf eine gewählte App und zurück zu Google gestellt, um Gemini wiederherzustellen.</string>
+    <string name="timeline_recovery_title">Google Maps-Zeitachse automatisch reparieren</string>
+    <string name="timeline_recovery_summary">Shizuku ändert täglich kurz die Anzeigegröße, startet die Google Play-Dienste neu, öffnet Maps und stellt die ursprüngliche Größe wieder her.</string>
     <string name="timeline_recovery_time">Startzeit %1$s</string>
-    <string name="timeline_assistant_switch_title">Gemini-Assistent mitreparieren (Assistent wechseln)</string>
-    <string name="timeline_assistant_app_button">Temporärer Assistent: %1$s</string>
+    <string name="timeline_assistant_switch_title">Gemini ebenfalls reparieren</string>
+    <string name="timeline_assistant_app_button">Vorübergehender Assistent: %1$s</string>
     <string name="timeline_assistant_picker_title">Temporären Assistenten wählen</string>
     <string name="timeline_assistant_none_installed">Keine weitere digitale Assistenten-App auf diesem Telefon gefunden.</string>
     <string name="timeline_recovery_shizuku">Starte Shizuku und erteile die Berechtigung für den Zeitplan.</string>
@@ -12,8 +12,8 @@
     <string name="timeline_recovery_done">Vorgang abgeschlossen. Prüfe die Zeitachse in Google Maps.</string>
     <string name="timeline_recovery_failed">Vorgang fehlgeschlagen. Die ursprüngliche Anzeigedichte wurde wiederhergestellt oder blieb erhalten.</string>
     <string name="timeline_recovery_restore_failed">Die Wiederherstellung der Anzeigedichte konnte nicht bestätigt werden. Prüfe die Anzeigeeinstellungen.</string>
-    <string name="timeline_recovery_run_now">Reparatur jetzt ausführen (Shizuku)</string>
-    <string name="timeline_repair_assistant_run_now">Reparaturassistent jetzt ausführen</string>
+    <string name="timeline_recovery_run_now">Jetzt reparieren (Shizuku)</string>
+    <string name="timeline_repair_assistant_run_now">Assistent reparieren</string>
     <string name="timeline_assistant_repair_shizuku">Starte Shizuku und erteile den Zugriff, um den Assistenten zu wechseln.</string>
     <string name="timeline_assistant_repair_done">Zu %1$s und zurück zum Google-Assistenten (Gemini) gewechselt.</string>
     <string name="timeline_assistant_repair_failed">Wechsel fehlgeschlagen. Prüfe den Shizuku-Zugriff und ob beide Assistenten verfügbar sind.</string>
@@ -21,15 +21,15 @@
     <string name="timeline_recovery_no_run">Noch keine Ausführung erfasst</string>
     <string name="timeline_recovery_log">Fehlerprotokoll anzeigen</string>
     <string name="timeline_recovery_no_log">Für diese Ausführung wurde kein Diagnoseprotokoll gespeichert.</string>
-    <string name="timeline_restart_title">Zeitachse nach GMS-Neustart automatisch reparieren</string>
-    <string name="timeline_restart_summary">Prüft während des Schutzes etwa alle 30 Minuten. Shizuku kann bei ausgeschaltetem oder gesperrtem Bildschirm reparieren. Sonst wird eine manuelle Reparatur angeboten. Ein Neustart belegt keinen Zeitachsenfehler.</string>
+    <string name="timeline_restart_title">Zeitachse nach Neustart der Google Play-Dienste reparieren</string>
+    <string name="timeline_restart_summary">Prüft bei aktivem Schutz etwa alle 30 Minuten. Bei gesperrtem oder ausgeschaltetem Bildschirm wird Shizuku versucht, sonst erscheint ein Hinweis zur manuellen Reparatur.</string>
     <string name="timeline_restart_channel">Automatische Zeitachsen-Reparatur</string>
     <string name="timeline_restart_success">GMS wurde neu gestartet; der Reparaturablauf ist abgeschlossen.</string>
     <string name="timeline_restart_failed">GMS wurde neu gestartet; die Reparatur ist fehlgeschlagen oder nicht verfügbar.</string>
-    <string name="timeline_restart_process_unknown">GMS-Prozessstart: noch nicht erfasst</string>
-    <string name="timeline_restart_process_start">Start des GMS-Hauptprozesses: %s</string>
-    <string name="timeline_restart_last_run_unknown">Letzte automatische Reparatur: noch keine</string>
-    <string name="timeline_restart_last_run">Letzte automatische Reparatur: %1$s</string>
+    <string name="timeline_restart_process_unknown">Dienststart noch nicht geprüft</string>
+    <string name="timeline_restart_process_start">Dienststart: %s</string>
+    <string name="timeline_restart_last_run_unknown">Noch keine automatische Reparatur</string>
+    <string name="timeline_restart_last_run">Letzte Auto-Reparatur: %1$s</string>
     <string name="timeline_monitor_android_required">Für die Erkennung von Neustarts ist Android 11 oder höher erforderlich.</string>
     <string name="timeline_dump_grant_failed">DUMP-Berechtigung konnte nicht erteilt werden: %1$s</string>
     <string name="timeline_restart_shizuku_unavailable">Google Play-Dienste wurde gestoppt und Shizuku ist nicht verfügbar. Reparatur ausstehend.</string>
@@ -38,20 +38,21 @@
     <string name="timeline_accessibility_description">Verwendet die Bedienungshilfe, um Maps und Google Play-Dienste bei einer angeforderten Reparatur zu stoppen.</string>
     <string name="timeline_accessibility_enable">Aktiviere die Bedienungshilfe von FCM Guard und tippe erneut auf Reparieren. Das Display muss eingeschaltet und entsperrt sein.</string>
     <string name="timeline_accessibility_start_failed">Reparatur konnte nicht gestartet werden. Entsperre das Telefon und erteile WRITE_SECURE_SETTINGS.</string>
-    <string name="timeline_accessibility_run_now">Jetzt reparieren (Bedienungshilfe)</string>
+    <string name="timeline_accessibility_run_now">Manuelle Reparatur (Bedienungshilfen)</string>
     <string name="timeline_accessibility_done">Reparatur über Bedienungshilfe abgeschlossen.</string>
     <string name="timeline_permission_failed">%1$s konnte nicht erteilt werden: %2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS wird benötigt. Erteile die Berechtigung, während Shizuku läuft.</string>
     <string name="timeline_recovery_binding_failed">Shizuku-Vorgang fehlgeschlagen (%1$s).</string>
     <string name="timeline_recovery_record_failed">Der Wiederherstellungsbericht konnte nicht gespeichert werden. Es wurden keine Befehle gestartet.</string>
-    <string name="timeline_restore_density">Anzeigedichte wiederherstellen</string>
+    <string name="timeline_restore_density">Anzeigegröße wiederherstellen</string>
     <string name="timeline_restart_pending">GMS wurde neu gestartet. Die Reparatur wartet auf einen ausgeschalteten oder gesperrten Bildschirm. Du kannst auch „Reparieren“ wählen.</string>
     <string name="timeline_section_schedule">Zeitplan und manuelle Reparatur</string>
-    <string name="timeline_schedule_timing_note">WorkManager plant ungefähr. Die Energieverwaltung von HyperOS kann Reparaturen verzögern.</string>
+    <string name="timeline_schedule_timing_note">Push kann kurz aussetzen. Energiesparen kann die Ausführung verzögern.</string>
     <string name="timeline_section_assistant">Digitaler Assistent</string>
     <string name="timeline_section_location">Standortverlauf</string>
-    <string name="timeline_section_restart">GMS-Neustartüberwachung</string>
+    <string name="timeline_section_restart">Neustarts überwachen</string>
     <string name="timeline_density_restored">Anzeigedichte wiederhergestellt.</string>
     <string name="timeline_recovery_busy">Eine andere Reparatur läuft noch. Bitte später erneut versuchen.</string>
-    <string name="timeline_accessibility_disable_after_use">Bedienungshilfe nach der Reparatur deaktivieren</string>
+    <string name="timeline_accessibility_disable_after_use">Bedienungshilfedienst nach Reparatur ausschalten</string>
+    <string name="timeline_details">WorkManager plant ab der gewählten Uhrzeit alle 24 Stunden einen Lauf. Die kleinste Breite wird kurz auf 640 dp gesetzt. Die Gemini-Reparatur wechselt zum gewählten Assistenten und zurück zu Google.</string>
 </resources>

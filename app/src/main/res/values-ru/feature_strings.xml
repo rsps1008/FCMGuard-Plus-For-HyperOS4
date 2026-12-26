@@ -2,19 +2,18 @@
 <resources>
     <string name="self_battery_settings">Снять ограничения батареи для FCM Guard+</string>
     <string name="self_autostart_settings">Включить автозапуск FCM Guard+</string>
-    <string name="fcm_apps_title">Помощник приложений FCM</string>
-    <string name="fcm_apps_summary">Находит приложения со стандартными компонентами приёма FCM/GCM и проверяет автозапуск, если HyperOS это позволяет. При включённой защите Aurogon пользовательские приложения с включённым автозапуском добавляются автоматически.</string>
-    <string name="scan_fcm_apps">Сканировать FCM-приложения</string>
-    <string name="scanning_fcm_apps">Сканирование FCM-приложений…</string>
+    <string name="fcm_apps_title">Помощник FCM</string>
+    <string name="fcm_apps_summary">Найдите приложения, которые могут использовать FCM, и проверьте их автозапуск.</string>
+    <string name="scan_fcm_apps">Найти приложения FCM</string>
+    <string name="scanning_fcm_apps">Поиск…</string>
     <string name="location_history_whitelist">Защищать историю местоположений Google</string>
-    <string name="location_history_whitelist_summary">Добавляет историю местоположений Google в список исключений Xiaomi из ограничений энергосбережения. При выключении существующая запись не удаляется. Пакет: com.google.android.gms.location.history.</string>
-    <string name="collapse_fcm_apps">Свернуть список приложений</string>
-    <string name="open_autostart_manager">Настроить всё в HyperOS</string>
-    <string name="fcm_apps_not_scanned">Нажмите «Сканировать FCM-приложения», чтобы создать локальный список.</string>
+    <string name="location_history_whitelist_summary">Добавляет исключение энергосбережения. Оно останется после отключения.</string>
+    <string name="collapse_fcm_apps">Скрыть список</string>
+    <string name="open_autostart_manager">Управление автозапуском</string>
     <string name="fcm_apps_found">Обнаружено FCM-приложений: %1$d</string>
     <string name="fcm_apps_status_summary">Обнаружено: %1$d · включено: %2$d · требуют внимания: %3$d · неизвестно: %4$d</string>
-    <string name="fcm_autostart_status_unavailable">Обнаружено FCM-приложений: %1$d. Эта сборка HyperOS не предоставляет обычным приложениям читаемый статус автозапуска. Используйте «Настроить всё в HyperOS».</string>
-    <string name="no_fcm_apps">Пользовательские FCM-приложения не обнаружены.</string>
+    <string name="fcm_autostart_status_unavailable">Найдено приложений: %1$d. Статус недоступен. Откройте управление автозапуском.</string>
+    <string name="no_fcm_apps">Не найдены приложения с возможной поддержкой FCM.</string>
     <string name="app_settings">Автозапуск</string>
     <string name="autostart_enabled">Включён</string>
     <string name="autostart_partial">Частично</string>
@@ -22,11 +21,11 @@
     <string name="autostart_unknown">Неизвестно</string>
     <string name="autostart_manager_unavailable">Не удалось открыть настройки автозапуска HyperOS</string>
     <string name="app_settings_unavailable">Не удалось открыть настройки приложения</string>
-    <string name="shizuku_grant_access">Включить управление Shizuku</string><string name="shizuku_connected">Управление Shizuku включено</string><string name="shizuku_unavailable">Shizuku недоступен</string>
-    <string name="shizuku_access_summary">Дополнительная функция: разрешите Shizuku изменить два AppOps автозапуска HyperOS для выбранного FCM-приложения. Отладка USB не включается.</string><string name="shizuku_connected_summary">Shizuku авторизован. Нажмите статус автозапуска найденного приложения, чтобы изменить его.</string><string name="shizuku_not_running">Сначала запустите Shizuku, затем вернитесь и предоставьте доступ. Без root пользователь должен запускать его после каждой перезагрузки через ADB или беспроводную отладку.</string><string name="shizuku_not_supported">Управление Shizuku требует Android 6.0 или новее.</string>
+    <string name="shizuku_grant_access">Разрешить Shizuku</string><string name="shizuku_connected">Shizuku авторизован</string><string name="shizuku_unavailable">Shizuku недоступен</string>
+    <string name="shizuku_access_summary">Разрешите изменять автозапуск выбранных приложений.</string><string name="shizuku_connected_summary">Нажмите на состояние автозапуска, чтобы изменить его.</string><string name="shizuku_not_running">Сначала запустите Shizuku, затем вернитесь и предоставьте доступ. Без root пользователь должен запускать его после каждой перезагрузки через ADB или беспроводную отладку.</string><string name="shizuku_not_supported">Управление Shizuku требует Android 6.0 или новее.</string>
     <string name="shizuku_access_granted">Доступ Shizuku предоставлен</string><string name="shizuku_access_denied">Доступ Shizuku не предоставлен</string><string name="shizuku_manage">Управлять</string><string name="shizuku_enable_autostart">Включить автозапуск</string><string name="shizuku_disable_autostart">Выключить автозапуск</string><string name="shizuku_open_app_settings">Открыть настройки приложения</string><string name="shizuku_change_verified">Автозапуск изменён и подтверждён</string><string name="shizuku_change_unverified">Команда завершена, но HyperOS не предоставил читаемый результат. Проверьте настройки HyperOS.</string><string name="shizuku_change_failed">Автозапуск не изменён: %1$s</string>
     <string name="adb_permission_limited_title">Права ADB ограничены</string>
-    <string name="adb_permission_limited_summary">У Shizuku нет полных прав безопасности ADB от Xiaomi. Включите «Отладка по USB (Настройки безопасности)» в разделе «Для разработчиков».</string>
+    <string name="adb_permission_limited_summary">Недостаточно прав Shizuku. Включите «Отладка по USB (настройки безопасности)» в параметрах разработчика и повторите.</string>
     <string name="adb_permission_limited_toast">Сначала включите «Отладка по USB (Настройки безопасности)» в разделе «Для разработчиков»</string>
     <string name="open_developer_options">Открыть «Для разработчиков»</string>
     <string name="fcm_app_stopped_badge">Остановлено</string>
@@ -35,7 +34,7 @@
     <string name="fcm_app_stopped_shizuku_hint">Принудительно остановлено — нажмите «Остановлено · Снять», чтобы сбросить флаг без запуска</string>
     <string name="fcm_app_unstop_done">Флаг принудительной остановки снят</string>
     <string name="fcm_app_unstop_failed">Не удалось снять состояние остановки: %1$s</string>
-    <string name="fcm_detection_note">Статус автозапуска проверяется только для чтения и по возможности. «Неизвестно» означает, что HyperOS блокирует или не предоставляет фирменный запрос AppOps; FCM Guard никогда не считает неизвестный статус выключенным.</string>
+    <string name="fcm_detection_note">«Неизвестно» означает, что проверить автозапуск не удалось. Он может быть включён.</string>
     <string name="appearance_title">Оформление</string>
     <string name="appearance_summary">По умолчанию используется системная тема. Меняется только интерфейс, без дополнительных фоновых задач.</string>
     <string name="theme_system">Система</string>

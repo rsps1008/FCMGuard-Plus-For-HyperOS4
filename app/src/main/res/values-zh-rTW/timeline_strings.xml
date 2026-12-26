@@ -1,10 +1,10 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="timeline_recovery_title">復原 Google 地圖時間軸（需 Shizuku）</string>
-    <string name="timeline_recovery_summary">WorkManager 以所選時分為排程起點，每 24 小時執行一次。透過 Shizuku 暫時將畫面切換為 640 dp、重啟 Google Play 服務並開啟地圖，最後恢復原本顯示密度；另可選擇性切換數位助理（先切至指定助理再切回 Google）以一併修復 Gemini 助理。重啟期間推播可能短暫中斷。</string>
+    <string name="timeline_recovery_title">自動修復 Google 地圖時間軸</string>
+    <string name="timeline_recovery_summary">每天透過 Shizuku 暫時調整顯示大小、重啟 Google Play 服務並開啟地圖，完成後還原顯示大小。</string>
     <string name="timeline_recovery_time">排程起點 %1$s</string>
-    <string name="timeline_assistant_switch_title">同時修復 Gemini 助理（切換數位助理）</string>
-    <string name="timeline_assistant_app_button">暫時切換的數位助理：%1$s</string>
+    <string name="timeline_assistant_switch_title">同時修復 Gemini 助理</string>
+    <string name="timeline_assistant_app_button">暫用助理：%1$s</string>
     <string name="timeline_assistant_picker_title">選擇暫時切換的數位助理</string>
     <string name="timeline_assistant_none_installed">手機上未偵測到其他可用的數位助理應用程式。</string>
     <string name="timeline_recovery_shizuku">請啟動 Shizuku 並授權，以執行排程。</string>
@@ -12,8 +12,8 @@
     <string name="timeline_recovery_done">復原程序已完成，請在 Google 地圖確認時間軸。</string>
     <string name="timeline_recovery_failed">復原程序未完成。顯示密度已還原或維持原設定。</string>
     <string name="timeline_recovery_restore_failed">無法確認顯示密度已還原，請檢查顯示設定。</string>
-    <string name="timeline_recovery_run_now">立即執行修復 (Shizuku)</string>
-    <string name="timeline_repair_assistant_run_now">立即執行修復助理</string>
+    <string name="timeline_recovery_run_now">立即修復（Shizuku）</string>
+    <string name="timeline_repair_assistant_run_now">立即修復助理</string>
     <string name="timeline_assistant_repair_shizuku">請啟動 Shizuku 並授權，以執行助理切換。</string>
     <string name="timeline_assistant_repair_done">已切換至 %1$s，再切回 Google 助理（Gemini）。</string>
     <string name="timeline_assistant_repair_failed">助理切換失敗，請確認 Shizuku 權限以及兩個助理應用程式皆可使用。</string>
@@ -21,15 +21,15 @@
     <string name="timeline_recovery_no_run">尚無執行紀錄</string>
     <string name="timeline_recovery_log">查看失敗紀錄</string>
     <string name="timeline_recovery_no_log">這次執行沒有留下診斷紀錄。</string>
-    <string name="timeline_restart_title">GMS 重啟後自動修復時間軸</string>
-    <string name="timeline_restart_summary">保護執行期間約每 30 分鐘檢查一次。螢幕關閉或鎖定時可透過 Shizuku 修復，其他時候會通知手動修復。重新啟動不代表時間軸一定異常。</string>
+    <string name="timeline_restart_title">Google Play 服務重啟後修復時間軸</string>
+    <string name="timeline_restart_summary">保護期間約每 30 分鐘檢查一次。鎖定或關閉螢幕時嘗試透過 Shizuku 修復，其他時候會通知你手動修復。</string>
     <string name="timeline_restart_channel">時間軸自動修復</string>
     <string name="timeline_restart_success">偵測到 GMS 重啟，時間軸修復流程已完成。</string>
     <string name="timeline_restart_failed">偵測到 GMS 重啟，時間軸修復失敗或無法執行。</string>
-    <string name="timeline_restart_process_unknown">GMS 主程序啟動時間：尚未掃描</string>
-    <string name="timeline_restart_process_start">GMS 主程序啟動時間：%s</string>
-    <string name="timeline_restart_last_run_unknown">最近自動修復時間：尚未執行</string>
-    <string name="timeline_restart_last_run">最近自動修復時間：%1$s</string>
+    <string name="timeline_restart_process_unknown">服務啟動時間：尚未檢查</string>
+    <string name="timeline_restart_process_start">服務啟動時間：%s</string>
+    <string name="timeline_restart_last_run_unknown">尚未自動修復</string>
+    <string name="timeline_restart_last_run">上次自動修復：%1$s</string>
     <string name="timeline_monitor_android_required">重啟偵測需要 Android 11 以上。</string>
     <string name="timeline_dump_grant_failed">無法授予 DUMP 權限：%1$s</string>
     <string name="timeline_restart_shizuku_unavailable">Google Play 服務已停止且 Shizuku 未啟動，等待修復。</string>
@@ -39,20 +39,20 @@
     <string name="timeline_accessibility_description">在使用者要求修復時間軸時，透過無障礙操作停止地圖和 Google Play 服務。</string>
     <string name="timeline_accessibility_enable">請啟用 FCM Guard 無障礙服務，然後再次點選「修復」。手機須保持亮屏及解鎖。</string>
     <string name="timeline_accessibility_start_failed">無法開始修復，請確認手機已解鎖並已授予 WRITE_SECURE_SETTINGS。</string>
-    <string name="timeline_accessibility_run_now">立即執行修復（無障礙）</string>
+    <string name="timeline_accessibility_run_now">手動修復（無障礙）</string>
     <string name="timeline_accessibility_done">無障礙修復流程已完成。</string>
     <string name="timeline_permission_failed">無法授予 %1$s：%2$s</string>
     <string name="timeline_accessibility_secure_required">需要 WRITE_SECURE_SETTINGS。請在 Shizuku 運行時先授權。</string>
     <string name="timeline_recovery_binding_failed">Shizuku 操作失敗（%1$s）。</string>
     <string name="timeline_recovery_record_failed">無法儲存復原記錄，未執行指令。</string>
-    <string name="timeline_restore_density">還原顯示密度</string>
+    <string name="timeline_restore_density">還原顯示大小</string>
     <string name="timeline_restart_pending">GMS 已重新啟動。螢幕關閉或鎖定時將嘗試修復，也可手動選擇修復。</string>
     <string name="timeline_section_schedule">排程與手動修復</string>
-    <string name="timeline_schedule_timing_note">WorkManager 的執行時間為近似值，HyperOS 省電策略可能延後排程修復。</string>
+    <string name="timeline_schedule_timing_note">修復時推播可能短暫中斷，省電模式可能延後排程。</string>
     <string name="timeline_section_assistant">數位助理</string>
     <string name="timeline_section_location">定位紀錄</string>
-    <string name="timeline_section_restart">GMS 重啟監控</string>
+    <string name="timeline_section_restart">重啟監控</string>
     <string name="timeline_density_restored">顯示密度已還原。</string>
     <string name="timeline_recovery_busy">另一項修復仍在執行，請稍候再試。</string>
-    <string name="timeline_accessibility_disable_after_use">修復後自動關閉無障礙服務</string>
+    <string name="timeline_accessibility_disable_after_use">修復後關閉無障礙服務</string>
 </resources>

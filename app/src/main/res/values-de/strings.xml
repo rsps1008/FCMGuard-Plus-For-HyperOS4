@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">Energiesparender FCM-Schutz für HyperOS</string>
-    <string name="label_key">Einstellungsschlüssel</string>
-    <string name="label_item">Erforderlicher Eintrag</string>
+    <string name="label_key">Systemschlüssel</string>
+    <string name="label_item">Geschütztes Paket</string>
     <string name="save_configuration">Konfiguration speichern</string>
     <string name="grant_modify">Ändern von Systemeinstellungen erlauben</string>
     <string name="repair_now">Jetzt reparieren</string>
-    <string name="wake_fcm">FCM jetzt aktivieren</string>
-    <string name="open_fcm_diag">FCM-Diagnose öffnen</string>
+    <string name="wake_fcm">FCM wecken</string>
+    <string name="open_fcm_diag">FCM-Diagnose</string>
     <string name="status_title">Status</string>
     <string name="current_value_title">Aktueller Wert der Ausnahmeliste</string>
     <string name="language">Sprache</string>
@@ -20,14 +20,13 @@
 
     <string name="protection_title">Schutz</string>
     <string name="automatic_protection">Automatischer Schutz</string>
-    <string name="automatic_protection_summary">Überwacht ereignisgesteuert nur den FCM-Listenwert. Die 30-minütige Sicherheitsprüfung weckt das Telefon nicht absichtlich auf.</string>
+    <string name="automatic_protection_summary">Stellt entfernte geschützte Einträge bei Änderungen der Energiesparausnahmen wieder her.</string>
     <string name="persistent_notification">Dauerhafte Benachrichtigung</string>
-    <string name="persistent_notification_summary">Für höhere Zuverlässigkeit eingeschaltet lassen. Android 8 und neuer kann Hintergrund- und Startvorgänge im stillen Modus beschränken. HyperOS kann den Dienst beenden.</string>
+    <string name="persistent_notification_summary">Empfohlen, damit der Dienst im Hintergrund aktiv bleibt.</string>
     <string name="actions_title">Berechtigungsverwaltung</string>
     <string name="advanced_title">Erweiterte Konfiguration</string>
 
-    <string name="helper_text">Energiesparendes Design: kein Polling alle 30 Sekunden, keine Beobachtung fremder Systemeinstellungen und FCM-Neuverbindung nur nach einer echten Reparatur.</string>
-    <string name="note_text">Unter HyperOS Autostart aktiviert lassen und den Akkumodus auf Keine Einschränkungen setzen. Entwickleroptionen sowie USB- oder WLAN-Debugging sind nicht erforderlich.</string>
+    <string name="note_text">Autostart für FCM Guard+ erlauben und Akkunutzung auf „Uneingeschränkt“ setzen.</string>
 
     <string name="status_protected">Geschützt</string>
     <string name="status_ready">Bereit</string>
@@ -40,9 +39,9 @@
     <string name="status_disabled_value">Deaktiviert</string>
     <string name="present_yes">Erforderlicher Eintrag vorhanden: ja</string>
     <string name="present_no">Erforderlicher Eintrag vorhanden: nein</string>
-    <string name="notification_mode_foreground">Hintergrund-Dauerbetrieb: Vordergrunddienst</string>
-    <string name="notification_mode_hidden">Hintergrund-Dauerbetrieb: Vordergrunddienst (Benachrichtigung vom System ausgeblendet)</string>
-    <string name="notification_mode_quiet">Hintergrund-Dauerbetrieb: still</string>
+    <string name="notification_mode_foreground">Dauerbenachrichtigung an</string>
+    <string name="notification_mode_hidden">Dauerbenachrichtigung vom System ausgeblendet</string>
+    <string name="notification_mode_quiet">Dauerbenachrichtigung inaktiv</string>
 
     <string name="saved">Konfiguration gespeichert</string>
     <string name="repaired">Repariert / geschützt</string>
@@ -62,4 +61,7 @@
     <string name="notification_repaired">Liste repariert · FCM geschützt</string>
     <string name="status_label_value">%1$s: %2$s</string>
     <string name="operation_failed">Vorgang fehlgeschlagen</string>
+    <string name="details_show">Details</string>
+    <string name="details_hide">Details ausblenden</string>
+    <string name="protection_details">Der Dienst prüft zusätzlich alle 30 Minuten, ohne das Gerät zu wecken. Nur nach einer Reparatur fordert der automatische Schutz eine neue FCM-Verbindung an.</string>
 </resources>

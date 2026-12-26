@@ -33,4 +33,8 @@
         android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
         android:text="@string/aurogon_shizuku_setup" android:textAllCaps="false"
         android:textColor="@color/text_primary" android:background="@drawable/secondary_button_bg" />
+    <ToggleButton android:id="@+id/aurogonDetailsToggle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsToggle"
+        android:textOn="@string/details_hide" android:textOff="@string/details_show" />
+    <TextView android:id="@+id/aurogonDetails" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsText"
+        android:text="@string/aurogon_details" />
 </LinearLayout>

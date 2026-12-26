@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="aurogon_clear_confirm">Это удалит всю настройку aurogon_enable, включая правила других приложений. Автосинхронизация останется включённой, если была выбрана, и может добавить правила снова. Продолжить?</string>
+    <string name="aurogon_explanation">Снижает ограничения на получение FCM для приложений с автозапуском.</string>
+    <string name="aurogon_details">Служба защиты каждые 30 минут синхронизирует пользовательские приложения с автозапуском. Shizuku нужен только для выдачи WRITE_SECURE_SETTINGS.</string>
+    <string name="aurogon_clear_setting">Удалить все правила</string>
+    <string name="aurogon_sync_now">Синхронизировать</string>
+    <string name="aurogon_view_setting">Защищённые приложения</string>
+    <string name="aurogon_status_permission">Дайте разрешение через Shizuku.</string>
+    <string name="aurogon_status_synced">Синхронизировано приложений: %1$d</string>
+    <string name="aurogon_status_disabled">Автосинхронизация выключена</string>
+    <string name="alarm_list_title">Защита будильников Aurogon</string>
+    <string name="alarm_list_explanation">Уменьшает задержки задач приложений FCM. Не предотвращает заморозку и не гарантирует доставку.</string>
+    <string name="alarm_details">Служба каждые 30 минут синхронизирует приложения FCM с автозапуском, добавляя сервисы Google Play, WeChat, QQ и XTC Watch.</string>
+    <string name="alarm_list_restore_builtins">Сбросить список</string>
+    <string name="night_title">Ночная защита HyperOS 4</string>
+    <string name="night_toggle">Включить ночную защиту</string>
+    <string name="night_warning">Действует круглосуточно и может увеличить расход заряда. Перед удалением отключите защиту и очистите настройки.</string>
+    <string name="night_cleanup">Очистить оставшиеся настройки</string>
+    <string name="aurogon_title">Защита FCM Aurogon</string>
+    <string name="night_experimental">Смягчает ночные ограничения для поддержания push-соединения.</string>
+    <string name="night_disabled">Выключено</string>
+    <string name="night_configured">Ночная защита включена</string>
+    <string name="aurogon_status_waiting">Ожидание первой синхронизации</string>
+    <string name="aurogon_status_failed">Сбой синхронизации. Проверьте разрешения и автозапуск.</string>
+    <string name="alarm_list_failed">Сбой синхронизации. Проверьте доступ к настройкам системы и результаты поиска.</string>
 </resources>

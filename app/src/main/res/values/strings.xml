@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">Quiet FCM protection for HyperOS</string>
-    <string name="label_key">Settings key</string>
-    <string name="label_item">Required item</string>
+    <string name="label_key">System setting key</string>
+    <string name="label_item">Protected package</string>
     <string name="save_configuration">Save configuration</string>
     <string name="grant_modify">Grant Modify system settings</string>
     <string name="repair_now">Repair now</string>
-    <string name="wake_fcm">Wake FCM now</string>
-    <string name="open_fcm_diag">Open FCM diagnostics</string>
+    <string name="wake_fcm">Wake FCM</string>
+    <string name="open_fcm_diag">FCM diagnostics</string>
     <string name="status_title">Status</string>
     <string name="current_value_title">Apps exempt from Xiaomi battery restrictions</string>
     <string name="language">Language</string>
@@ -24,14 +24,13 @@
 
     <string name="protection_title">Protection</string>
     <string name="automatic_protection">Automatic protection</string>
-    <string name="automatic_protection_summary">Event-driven monitoring of only the FCM whitelist key. A non-waking 30-minute fallback check is used only as insurance.</string>
+    <string name="automatic_protection_summary">Checks the battery whitelist when it changes and restores missing protected entries.</string>
     <string name="persistent_notification">Persistent notification</string>
-    <string name="persistent_notification_summary">Keep this on for reliability. Android 8 and later may restrict background and boot starts in quiet mode; HyperOS may stop the service.</string>
+    <string name="persistent_notification_summary">Keep this on to help the service stay active in the background.</string>
     <string name="actions_title">Permission management</string>
     <string name="advanced_title">Advanced configuration</string>
 
-    <string name="helper_text">Low-power design: the service no longer polls every 30 seconds, no longer watches unrelated system settings, and only sends an FCM reconnect request after an actual whitelist repair.</string>
-    <string name="note_text">Recommended on HyperOS: keep Autostart enabled and battery mode set to No restrictions. Developer options, USB debugging and Wireless debugging are not required.</string>
+    <string name="note_text">Allow FCM Guard+ to autostart and set battery usage to Unrestricted.</string>
 
     <string name="status_protected">Protected</string>
     <string name="status_ready">Ready</string>
@@ -44,9 +43,9 @@
     <string name="status_disabled_value">Disabled</string>
     <string name="present_yes">Required item present: yes</string>
     <string name="present_no">Required item present: no</string>
-    <string name="notification_mode_foreground">Persistent background: foreground service</string>
-    <string name="notification_mode_hidden">Persistent background: foreground service (notification hidden by system)</string>
-    <string name="notification_mode_quiet">Persistent background: quiet background-only</string>
+    <string name="notification_mode_foreground">Persistent notification: on</string>
+    <string name="notification_mode_hidden">Persistent notification: hidden by system</string>
+    <string name="notification_mode_quiet">Persistent notification: inactive</string>
 
     <string name="saved">Configuration saved</string>
     <string name="repaired">Repaired / protected</string>
@@ -66,4 +65,10 @@
     <string name="notification_repaired">Whitelist repaired · FCM protected</string>
     <string name="status_label_value">%1$s: %2$s</string>
     <string name="operation_failed">Operation failed</string>
+    <string name="details_show">Details</string>
+    <string name="details_hide">Hide details</string>
+    <string name="protection_details">The service also checks every 30 minutes without waking the phone. Automatic protection requests an FCM reconnect only after a repair.</string>
+    <string name="aurogon_details">The protection service syncs user apps with autostart every 30 minutes while running. Shizuku is only used to grant WRITE_SECURE_SETTINGS.</string>
+    <string name="alarm_details">While running, the service syncs FCM apps with autostart every 30 minutes and includes Google Play services, WeChat, QQ and XTC Watch.</string>
+    <string name="timeline_details">WorkManager schedules a 24-hour interval starting at the selected time. Repair temporarily sets the smallest width to 640 dp. Gemini repair switches to the chosen assistant and back to Google.</string>
 </resources>

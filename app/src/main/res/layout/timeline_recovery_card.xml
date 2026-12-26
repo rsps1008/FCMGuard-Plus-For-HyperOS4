@@ -24,6 +24,10 @@
         android:textColor="@color/text_secondary"
         android:textSize="12sp" />
 
+    <ToggleButton android:id="@+id/timelineDetailsToggle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsToggle"
+        android:textOn="@string/details_hide" android:textOff="@string/details_show" />
+    <TextView android:id="@+id/timelineDetails" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsText"
+        android:text="@string/timeline_details" />
     <View android:layout_width="match_parent" android:layout_height="1dp"
         android:layout_marginTop="12dp" android:layout_marginBottom="6dp" android:background="@color/divider" />
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"

@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">HyperOS 低功耗 FCM 保護</string>
-    <string name="label_key">設定項 Key</string>
-    <string name="label_item">必要項目</string>
+    <string name="label_key">系統設定鍵名</string>
+    <string name="label_item">保護套件名稱</string>
     <string name="save_configuration">儲存設定</string>
     <string name="grant_modify">授予「修改系統設定」</string>
     <string name="repair_now">立即修復</string>
-    <string name="wake_fcm">立即喚醒 FCM</string>
-    <string name="open_fcm_diag">開啟 FCM 診斷</string>
+    <string name="wake_fcm">喚醒 FCM</string>
+    <string name="open_fcm_diag">FCM 診斷</string>
     <string name="status_title">狀態</string>
     <string name="current_value_title">不受小米省電策略限制的 App</string>
     <string name="language">語言</string>
@@ -20,14 +20,13 @@
 
     <string name="protection_title">保護設定</string>
     <string name="automatic_protection">自動保護</string>
-    <string name="automatic_protection_summary">僅監聽 FCM 白名單這一項的變化，主要採用事件觸發；30 分鐘兜底檢查不會主動喚醒休眠中的手機。</string>
+    <string name="automatic_protection_summary">省電白名單有變動時自動檢查，補回被移除的項目。</string>
     <string name="persistent_notification">常駐通知</string>
-    <string name="persistent_notification_summary">建議保持開啟以提高穩定性。Android 8 以上可能限制靜默模式的背景與開機啟動，HyperOS 也可能停止服務。</string>
+    <string name="persistent_notification_summary">建議開啟，降低系統停止背景服務的機率。</string>
     <string name="actions_title">權限管理</string>
     <string name="advanced_title">進階設定</string>
 
-    <string name="helper_text">低功耗最佳化：不再每 30 秒輪詢，不再監聽無關系統設定，僅在真正修復白名單後才送出一次 FCM 重連請求。</string>
-    <string name="note_text">建議在 HyperOS 中保持「自動啟動」開啟，並將電池模式設為「無限制」。不需要開發者選項、USB 偵錯或無線偵錯。</string>
+    <string name="note_text">建議為 FCM Guard+ 開啟自啟動，並將省電策略設為「無限制」。</string>
 
     <string name="status_protected">保護正常</string>
     <string name="status_ready">已就緒</string>
@@ -40,9 +39,9 @@
     <string name="status_disabled_value">未開啟</string>
     <string name="present_yes">必要項目存在：是</string>
     <string name="present_no">必要項目存在：否</string>
-    <string name="notification_mode_foreground">背景常駐：前景服務</string>
-    <string name="notification_mode_hidden">背景常駐：前景服務（通知被系統隱藏）</string>
-    <string name="notification_mode_quiet">背景常駐：靜默純背景</string>
+    <string name="notification_mode_foreground">常駐通知：已開啟</string>
+    <string name="notification_mode_hidden">常駐通知：已被系統隱藏</string>
+    <string name="notification_mode_quiet">常駐通知：未使用</string>
 
     <string name="saved">設定已儲存</string>
     <string name="repaired">已修復 / 已保護</string>
@@ -62,4 +61,10 @@
     <string name="notification_repaired">白名單已修復 · FCM 已保護</string>
     <string name="status_label_value">%1$s：%2$s</string>
     <string name="operation_failed">操作失敗</string>
+    <string name="details_show">詳細說明</string>
+    <string name="details_hide">收合說明</string>
+    <string name="protection_details">服務執行時每 30 分鐘再檢查一次，不會喚醒休眠中的手機。自動保護只在修復後要求 FCM 重新連線。</string>
+    <string name="aurogon_details">保護服務執行時，每 30 分鐘同步自啟動已開啟的使用者 App。Shizuku 只用於授予 WRITE_SECURE_SETTINGS。</string>
+    <string name="alarm_details">服務執行時每 30 分鐘同步已開啟自啟動的 FCM App，另加入 Google Play 服務、微信、QQ 和 XTC Watch。</string>
+    <string name="timeline_details">WorkManager 從所選時間起每 24 小時排程一次。修復時暫時將最小寬度設為 640 dp。若同時修復 Gemini，會先切換至指定助理，再切回 Google。</string>
 </resources>

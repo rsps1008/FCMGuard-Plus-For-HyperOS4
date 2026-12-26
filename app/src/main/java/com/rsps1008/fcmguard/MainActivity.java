@@ -37,6 +37,7 @@ import android.widget.RadioGroup;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.ToggleButton;
 
 import java.util.List;
 import java.util.Arrays;
@@ -247,7 +248,20 @@ public class MainActivity extends Activity {
         }
     }
 
+    private void bindDisclosure(int toggleId, int contentId) {
+        ToggleButton toggle = findViewById(toggleId);
+        View content = findViewById(contentId);
+        toggle.setOnCheckedChangeListener((button, expanded) ->
+                content.setVisibility(expanded ? View.VISIBLE : View.GONE));
+    }
+
     private void bindViews() {
+        bindDisclosure(R.id.protectionDetailsToggle, R.id.protectionDetails);
+        bindDisclosure(R.id.aurogonDetailsToggle, R.id.aurogonDetails);
+        bindDisclosure(R.id.alarmDetailsToggle, R.id.alarmDetails);
+        bindDisclosure(R.id.timelineDetailsToggle, R.id.timelineDetails);
+        bindDisclosure(R.id.advancedFieldsToggle, R.id.advancedFields);
+
         keyEdit = findViewById(R.id.keyEdit);
         itemEdit = findViewById(R.id.itemEdit);
         statusHeadline = findViewById(R.id.statusHeadline);
@@ -487,6 +501,7 @@ public class MainActivity extends Activity {
         if (fcmListExpanded) {
             fcmScanGeneration++;
             fcmListExpanded = false;
+            findViewById(R.id.fcmDetectionNote).setVisibility(View.GONE);
             fcmAppsContainer.setVisibility(View.GONE);
             fcmAppsStatusText.setVisibility(View.GONE);
             updateScanButton(false);
@@ -501,8 +516,7 @@ public class MainActivity extends Activity {
         fcmScanInFlight = true;
         scanFcmAppsBtn.setEnabled(false);
         scanFcmAppsBtn.setText(R.string.scanning_fcm_apps);
-        fcmAppsStatusText.setVisibility(View.VISIBLE);
-        fcmAppsStatusText.setText(R.string.scanning_fcm_apps);
+        fcmAppsStatusText.setVisibility(View.GONE);
         try {
             backgroundExecutor.execute(() -> {
                 List<FcmAppScanner.AppEntry> apps = FcmAppScanner.scan(appContext);
@@ -592,6 +606,7 @@ public class MainActivity extends Activity {
         int enabledCount = 0;
         int attentionCount = 0;
         int unknownCount = 0;
+        boolean hasUnknown = false;
         int stoppedCount = 0;
 
         AutostartStatusReader.Status[] statuses = scannedFcmStatuses;
@@ -611,9 +626,11 @@ public class MainActivity extends Activity {
             } else {
                 if (isStopped) attentionCount++;
                 else unknownCount++;
+                hasUnknown = true;
             }
         }
 
+        findViewById(R.id.fcmDetectionNote).setVisibility(hasUnknown ? View.VISIBLE : View.GONE);
         if (unknownCount == scannedFcmApps.size() && stoppedCount == 0 && !canManageAutostartWithShizuku()) {
             fcmAppsContainer.setVisibility(View.GONE);
             fcmAppsStatusText.setText(getString(

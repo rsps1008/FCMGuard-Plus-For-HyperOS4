@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="timeline_recovery_title">Restore Google Maps Timeline (Requires Shizuku)</string>
-    <string name="timeline_recovery_summary">WorkManager runs this every 24 hours, starting around the selected time. Shizuku briefly switches the display to 640 dp, restarts Google Play services, opens Maps, and restores the original density. Optionally switches the digital assistant to a chosen app and back to Google to also restore Gemini assistant. Push notifications may pause briefly while Play services restarts.</string>
+    <string name="timeline_recovery_title">Auto-repair Google Maps Timeline</string>
+    <string name="timeline_recovery_summary">Each day, Shizuku temporarily changes the display size, restarts Google Play services, opens Maps and restores the original size.</string>
     <string name="timeline_recovery_time">Start time %1$s</string>
-    <string name="timeline_assistant_switch_title">Also restore Gemini assistant (switch digital assistant)</string>
+    <string name="timeline_assistant_switch_title">Also repair Gemini</string>
     <string name="timeline_assistant_app_button">Temporary assistant: %1$s</string>
     <string name="timeline_assistant_picker_title">Choose temporary digital assistant</string>
     <string name="timeline_assistant_none_installed">No other digital assistant app was found on this phone.</string>
@@ -12,8 +12,8 @@
     <string name="timeline_recovery_done">Recovery sequence finished. Check Timeline in Google Maps.</string>
     <string name="timeline_recovery_failed">Recovery did not finish. The original display density was restored or left intact.</string>
     <string name="timeline_recovery_restore_failed">Could not confirm that the original display density was restored. Check your display settings.</string>
-    <string name="timeline_recovery_run_now">Run repair now (Shizuku)</string>
-    <string name="timeline_repair_assistant_run_now">Run repair assistant now</string>
+    <string name="timeline_recovery_run_now">Repair now (Shizuku)</string>
+    <string name="timeline_repair_assistant_run_now">Repair assistant now</string>
     <string name="timeline_assistant_repair_shizuku">Start Shizuku and grant access to run the assistant switch.</string>
     <string name="timeline_assistant_repair_done">Switched to %1$s and back to Google assistant (Gemini).</string>
     <string name="timeline_assistant_repair_failed">Assistant switch failed. Check Shizuku access and that both assistant apps are available.</string>
@@ -21,15 +21,15 @@
     <string name="timeline_recovery_no_run">No run recorded yet</string>
     <string name="timeline_recovery_log">View failure log</string>
     <string name="timeline_recovery_no_log">No diagnostic log was saved for this run.</string>
-    <string name="timeline_restart_title">Auto-repair Timeline after GMS restarts</string>
-    <string name="timeline_restart_summary">Checks about every 30 minutes while protection runs. Shizuku can repair when the screen is off or locked. Otherwise a notification offers manual repair. A restart does not prove Timeline was broken.</string>
+    <string name="timeline_restart_title">Repair Timeline after Google Play services restarts</string>
+    <string name="timeline_restart_summary">Checks about every 30 minutes while protection runs. Tries Shizuku when locked or the screen is off. Otherwise prompts for manual repair.</string>
     <string name="timeline_restart_channel">Timeline auto-repair</string>
     <string name="timeline_restart_success">GMS restarted; Timeline repair completed.</string>
     <string name="timeline_restart_failed">GMS restarted; Timeline repair failed or was unavailable.</string>
-    <string name="timeline_restart_process_unknown">GMS process start time: not scanned yet</string>
-    <string name="timeline_restart_process_start">GMS main process start time: %s</string>
-    <string name="timeline_restart_last_run_unknown">Last automatic repair: not run yet</string>
-    <string name="timeline_restart_last_run">Last automatic repair: %1$s</string>
+    <string name="timeline_restart_process_unknown">Service start: not checked</string>
+    <string name="timeline_restart_process_start">Service started: %s</string>
+    <string name="timeline_restart_last_run_unknown">No automatic repair yet</string>
+    <string name="timeline_restart_last_run">Last auto-repair: %1$s</string>
     <string name="timeline_monitor_android_required">Android 11 or later is required for restart detection.</string>
     <string name="timeline_dump_grant_failed">Could not grant DUMP permission: %1$s</string>
     <string name="timeline_restart_shizuku_unavailable">Google Play services stopped and Shizuku is unavailable. Repair is pending.</string>
@@ -39,20 +39,20 @@
     <string name="timeline_accessibility_description">Uses accessibility to stop Maps and Google Play services during a requested Timeline repair.</string>
     <string name="timeline_accessibility_enable">Enable FCM Guard accessibility, then tap Repair again. The phone must be unlocked and the screen must stay on.</string>
     <string name="timeline_accessibility_start_failed">Unable to start repair. Check that the phone is unlocked and WRITE_SECURE_SETTINGS is granted.</string>
-    <string name="timeline_accessibility_run_now">Repair now (accessibility)</string>
+    <string name="timeline_accessibility_run_now">Manual repair (Accessibility)</string>
     <string name="timeline_accessibility_done">Accessibility repair finished.</string>
     <string name="timeline_permission_failed">Could not grant %1$s: %2$s</string>
     <string name="timeline_accessibility_secure_required">WRITE_SECURE_SETTINGS is required. Grant it through Shizuku while Shizuku is running.</string>
     <string name="timeline_recovery_binding_failed">Shizuku operation failed (%1$s).</string>
     <string name="timeline_recovery_record_failed">Could not save the recovery record. No commands were started.</string>
-    <string name="timeline_restore_density">Restore display density</string>
+    <string name="timeline_restore_density">Restore display size</string>
     <string name="timeline_restart_pending">GMS restarted. Repair is pending until the screen is off or locked, or you choose Repair.</string>
     <string name="timeline_section_schedule">Schedule and manual repair</string>
-    <string name="timeline_schedule_timing_note">WorkManager timing is approximate. HyperOS power management may delay scheduled repairs.</string>
+    <string name="timeline_schedule_timing_note">Push may pause briefly during repair. Battery saving can delay the schedule.</string>
     <string name="timeline_section_assistant">Digital assistant</string>
     <string name="timeline_section_location">Location History</string>
-    <string name="timeline_section_restart">GMS restart monitoring</string>
+    <string name="timeline_section_restart">Restart monitoring</string>
     <string name="timeline_density_restored">Display density restored.</string>
     <string name="timeline_recovery_busy">Another repair is in progress. Please try again later.</string>
-    <string name="timeline_accessibility_disable_after_use">Turn off accessibility after repair</string>
+    <string name="timeline_accessibility_disable_after_use">Turn off accessibility service after repair</string>
 </resources>

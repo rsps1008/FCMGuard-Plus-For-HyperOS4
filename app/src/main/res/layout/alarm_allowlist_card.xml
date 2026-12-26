@@ -31,4 +31,8 @@
         android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="8dp"
         android:text="@string/alarm_list_view" android:textAllCaps="false"
         android:textColor="@color/text_primary" android:background="@drawable/secondary_button_bg" />
+    <ToggleButton android:id="@+id/alarmDetailsToggle" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsToggle"
+        android:textOn="@string/details_hide" android:textOff="@string/details_show" />
+    <TextView android:id="@+id/alarmDetails" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/DashboardDetailsText"
+        android:text="@string/alarm_details" />
 </LinearLayout>

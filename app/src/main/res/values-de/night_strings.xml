@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="aurogon_clear_confirm">Dies löscht die gesamte Einstellung aurogon_enable einschließlich der Regeln anderer Apps. Die automatische Synchronisierung bleibt bei Aktivierung eingeschaltet und kann Regeln erneut hinzufügen. Fortfahren?</string>
+    <string name="aurogon_explanation">Lockert FCM-Empfangsbeschränkungen für Apps mit Autostart.</string>
+    <string name="aurogon_details">Der laufende Schutzdienst synchronisiert Nutzer-Apps mit Autostart alle 30 Minuten. Shizuku wird nur für die Vergabe von WRITE_SECURE_SETTINGS benötigt.</string>
+    <string name="aurogon_clear_setting">Alle Regeln löschen</string>
+    <string name="aurogon_sync_now">Jetzt abgleichen</string>
+    <string name="aurogon_view_setting">Geschützte Apps anzeigen</string>
+    <string name="aurogon_status_permission">Zugriff über Shizuku erlauben.</string>
+    <string name="aurogon_status_synced">Synchronisierte Apps: %1$d</string>
+    <string name="aurogon_status_disabled">Auto-Sync aus</string>
+    <string name="alarm_list_title">Aurogon-Alarmschutz</string>
+    <string name="alarm_list_explanation">Reduziert Verzögerungen geplanter Aufgaben von FCM-Apps. Verhindert kein Einfrieren und garantiert keine Zustellung.</string>
+    <string name="alarm_details">Der laufende Dienst synchronisiert FCM-Apps mit Autostart alle 30 Minuten und nimmt Google Play-Dienste, WeChat, QQ und XTC Watch auf.</string>
+    <string name="alarm_list_restore_builtins">Liste zurücksetzen</string>
+    <string name="night_title">HyperOS 4 Nachtschutz</string>
+    <string name="night_toggle">Nachtschutz aktivieren</string>
+    <string name="night_warning">Ganztägig aktiv. Kann den Akkuverbrauch erhöhen. Vor der Deinstallation deaktivieren und bereinigen.</string>
+    <string name="night_cleanup">Verbliebene Einstellungen entfernen</string>
+    <string name="aurogon_title">Aurogon-FCM-Schutz</string>
+    <string name="night_experimental">Lockert nächtliche Einschränkungen für die Push-Verbindung.</string>
+    <string name="night_disabled">Aus</string>
+    <string name="night_configured">Nachtschutz aktiv</string>
+    <string name="aurogon_status_waiting">Erste Synchronisierung ausstehend</string>
+    <string name="aurogon_status_failed">Synchronisierung fehlgeschlagen. Berechtigungen und Autostart prüfen.</string>
+    <string name="alarm_list_failed">Abgleich fehlgeschlagen. Zugriff auf Systemeinstellungen und Scanergebnisse prüfen.</string>
 </resources>

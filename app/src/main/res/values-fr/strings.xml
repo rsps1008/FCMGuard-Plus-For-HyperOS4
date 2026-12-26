@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">Protection FCM discrète pour HyperOS</string>
-    <string name="label_key">Clé de paramètre</string>
-    <string name="label_item">Élément requis</string>
+    <string name="label_key">Clé du paramètre système</string>
+    <string name="label_item">Paquet à protéger</string>
     <string name="save_configuration">Enregistrer la configuration</string>
     <string name="grant_modify">Autoriser la modification des paramètres système</string>
     <string name="repair_now">Réparer maintenant</string>
     <string name="wake_fcm">Réveiller FCM</string>
-    <string name="open_fcm_diag">Ouvrir le diagnostic FCM</string>
+    <string name="open_fcm_diag">Diagnostic FCM</string>
     <string name="status_title">État</string>
     <string name="current_value_title">Valeur actuelle de la liste d’exclusion</string>
     <string name="language">Langue</string>
@@ -20,14 +20,13 @@
 
     <string name="protection_title">Protection</string>
     <string name="automatic_protection">Protection automatique</string>
-    <string name="automatic_protection_summary">Surveillance événementielle uniquement de la clé FCM. Une vérification de secours toutes les 30 minutes ne réveille pas volontairement un téléphone en veille.</string>
+    <string name="automatic_protection_summary">Rétablit les éléments protégés retirés de la liste des exceptions de batterie.</string>
     <string name="persistent_notification">Notification persistante</string>
-    <string name="persistent_notification_summary">Laissez activé pour plus de fiabilité. Android 8 et versions ultérieures peuvent limiter les démarrages en arrière-plan et au démarrage en mode silencieux. HyperOS peut arrêter le service.</string>
+    <string name="persistent_notification_summary">Activez cette option pour maintenir le service en arrière-plan.</string>
     <string name="actions_title">Gestion des autorisations</string>
     <string name="advanced_title">Configuration avancée</string>
 
-    <string name="helper_text">Conception basse consommation : plus de scrutation toutes les 30 secondes, aucune surveillance de paramètres système sans rapport, et une demande de reconnexion FCM uniquement après une réparation réelle de la liste.</string>
-    <string name="note_text">Sur HyperOS, gardez le démarrage automatique activé et le mode batterie sur Sans restrictions. Les options développeur, le débogage USB et le débogage sans fil ne sont pas nécessaires.</string>
+    <string name="note_text">Autorisez le démarrage automatique de FCM Guard+ et choisissez « Sans restriction » pour la batterie.</string>
 
     <string name="status_protected">Protégé</string>
     <string name="status_ready">Prêt</string>
@@ -40,9 +39,9 @@
     <string name="status_disabled_value">Désactivée</string>
     <string name="present_yes">Élément requis présent : oui</string>
     <string name="present_no">Élément requis présent : non</string>
-    <string name="notification_mode_foreground">Résidence en arrière-plan : service au premier plan</string>
-    <string name="notification_mode_hidden">Résidence en arrière-plan : service au premier plan (notification masquée par le système)</string>
-    <string name="notification_mode_quiet">Résidence en arrière-plan : silencieuse</string>
+    <string name="notification_mode_foreground">Notification permanente activée</string>
+    <string name="notification_mode_hidden">Notification permanente masquée par le système</string>
+    <string name="notification_mode_quiet">Notification permanente inactive</string>
 
     <string name="saved">Configuration enregistrée</string>
     <string name="repaired">Réparé / protégé</string>
@@ -62,4 +61,7 @@
     <string name="notification_repaired">Liste réparée · FCM protégé</string>
     <string name="status_label_value">%1$s: %2$s</string>
     <string name="operation_failed">Échec de l’opération</string>
+    <string name="details_show">Détails</string>
+    <string name="details_hide">Masquer les détails</string>
+    <string name="protection_details">Le service vérifie aussi toutes les 30 minutes sans réveiller le téléphone. La protection automatique ne demande une reconnexion FCM qu’après réparation.</string>
 </resources>

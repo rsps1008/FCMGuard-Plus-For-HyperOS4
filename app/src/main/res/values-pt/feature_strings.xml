@@ -3,18 +3,17 @@
     <string name="self_battery_settings">Permitir o uso de bateria sem restrições para FCM Guard+</string>
     <string name="self_autostart_settings">Ativar o arranque automático do FCM Guard+</string>
     <string name="fcm_apps_title">Assistente de apps FCM</string>
-    <string name="fcm_apps_summary">Deteta apps instaladas que declaram componentes padrão de receção FCM/GCM e verifica o arranque automático quando o HyperOS o permite. Com a proteção Aurogon ativa, as apps do utilizador com arranque automático são adicionadas automaticamente.</string>
-    <string name="scan_fcm_apps">Procurar apps FCM</string>
-    <string name="scanning_fcm_apps">A procurar apps FCM…</string>
+    <string name="fcm_apps_summary">Encontre apps que podem usar FCM e veja o estado do início automático.</string>
+    <string name="scan_fcm_apps">Buscar apps FCM</string>
+    <string name="scanning_fcm_apps">Buscando…</string>
     <string name="location_history_whitelist">Proteger o histórico de localização Google</string>
-    <string name="location_history_whitelist_summary">Adiciona o Histórico de localização Google à lista Xiaomi de exceções às restrições de bateria. Desativar esta opção não remove uma entrada existente. Pacote: com.google.android.gms.location.history.</string>
-    <string name="collapse_fcm_apps">Recolher lista de apps</string>
-    <string name="open_autostart_manager">Configurar tudo no HyperOS</string>
-    <string name="fcm_apps_not_scanned">Toque em «Procurar apps FCM» para criar a lista local.</string>
+    <string name="location_history_whitelist_summary">Adiciona uma exceção de bateria que permanece após a desativação.</string>
+    <string name="collapse_fcm_apps">Ocultar lista</string>
+    <string name="open_autostart_manager">Gerenciar início automático</string>
     <string name="fcm_apps_found">Foram detetadas %1$d apps compatíveis com FCM</string>
     <string name="fcm_apps_status_summary">%1$d detetadas · %2$d ativadas · %3$d precisam de atenção · %4$d desconhecidas</string>
-    <string name="fcm_autostart_status_unavailable">Foram detetadas %1$d apps FCM, mas esta versão do HyperOS não expõe um estado de arranque automático legível. Use «Configurar tudo no HyperOS».</string>
-    <string name="no_fcm_apps">Nenhuma app FCM voltada para o utilizador foi detetada.</string>
+    <string name="fcm_autostart_status_unavailable">%1$d apps encontrados. Estado indisponível. Veja “Gerenciar início automático”.</string>
+    <string name="no_fcm_apps">Nenhum app com possível uso de FCM encontrado.</string>
     <string name="app_settings">Arranque automático</string>
     <string name="autostart_enabled">Ativado</string>
     <string name="autostart_partial">Parcial</string>
@@ -22,11 +21,11 @@
     <string name="autostart_unknown">Desconhecido</string>
     <string name="autostart_manager_unavailable">Não foi possível abrir as definições de arranque automático do HyperOS</string>
     <string name="app_settings_unavailable">Não foi possível abrir as definições da app</string>
-    <string name="shizuku_grant_access">Ativar controlos Shizuku</string><string name="shizuku_connected">Controlos Shizuku ativados</string><string name="shizuku_unavailable">Shizuku indisponível</string>
-    <string name="shizuku_access_summary">Opção avançada: autorize o Shizuku a alterar os dois AppOps de arranque automático HyperOS de uma app FCM selecionada. Não ativa a depuração USB.</string><string name="shizuku_connected_summary">O Shizuku está autorizado. Toque no estado de arranque automático de uma app analisada para o alterar.</string><string name="shizuku_not_running">Inicie primeiro o Shizuku e volte para conceder acesso. Sem root, o utilizador tem de o iniciar após cada reinício com ADB ou depuração sem fios.</string><string name="shizuku_not_supported">Os controlos Shizuku requerem Android 6.0 ou posterior.</string>
+    <string name="shizuku_grant_access">Autorizar Shizuku</string><string name="shizuku_connected">Shizuku autorizado</string><string name="shizuku_unavailable">Shizuku indisponível</string>
+    <string name="shizuku_access_summary">Autorize para alterar o início automático dos apps escolhidos.</string><string name="shizuku_connected_summary">Toque no estado do início automático para alterá-lo.</string><string name="shizuku_not_running">Inicie primeiro o Shizuku e volte para conceder acesso. Sem root, o utilizador tem de o iniciar após cada reinício com ADB ou depuração sem fios.</string><string name="shizuku_not_supported">Os controlos Shizuku requerem Android 6.0 ou posterior.</string>
     <string name="shizuku_access_granted">Acesso Shizuku concedido</string><string name="shizuku_access_denied">Acesso Shizuku não concedido</string><string name="shizuku_manage">Gerir</string><string name="shizuku_enable_autostart">Ativar arranque automático</string><string name="shizuku_disable_autostart">Desativar arranque automático</string><string name="shizuku_open_app_settings">Abrir definições da app</string><string name="shizuku_change_verified">Arranque automático alterado e verificado</string><string name="shizuku_change_unverified">Comando concluído, mas o HyperOS não expôs um resultado legível. Confirme nas definições do HyperOS.</string><string name="shizuku_change_failed">Não foi possível alterar o arranque automático: %1$s</string>
     <string name="adb_permission_limited_title">Permissões ADB limitadas</string>
-    <string name="adb_permission_limited_summary">O Shizuku não tem as permissões completas de segurança ADB da Xiaomi. Ative «Depuração USB (Definições de segurança)» nas Opções de programador.</string>
+    <string name="adb_permission_limited_summary">Faltam permissões do Shizuku. Ative “Depuração USB (configurações de segurança)” nas opções do desenvolvedor e tente novamente.</string>
     <string name="adb_permission_limited_toast">Ative primeiro «Depuração USB (Definições de segurança)» nas Opções de programador</string>
     <string name="open_developer_options">Abrir Opções de programador</string>
     <string name="fcm_app_stopped_badge">Parada</string>
@@ -35,7 +34,7 @@
     <string name="fcm_app_stopped_shizuku_hint">Paragem forçada — toque em «Parada · Desbloquear» para limpar sem iniciar</string>
     <string name="fcm_app_unstop_done">Estado de paragem forçada removido</string>
     <string name="fcm_app_unstop_failed">Não foi possível remover o estado de paragem: %1$s</string>
-    <string name="fcm_detection_note">O estado de arranque automático é consultado apenas em leitura e por melhor esforço. «Desconhecido» significa que o HyperOS bloqueou ou não expôs a consulta AppOps do fabricante; o FCM Guard nunca o interpreta como desativado.</string>
+    <string name="fcm_detection_note">“Desconhecido” indica que não foi possível verificar. O início automático pode estar ativo.</string>
     <string name="appearance_title">Aspeto</string>
     <string name="appearance_summary">Por predefinição segue o sistema. Apenas altera o tema da interface e não adiciona trabalho em segundo plano.</string>
     <string name="theme_system">Sistema</string>

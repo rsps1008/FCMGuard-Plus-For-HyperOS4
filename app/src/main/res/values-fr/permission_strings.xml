@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="permission_card_intro">Consultez les autorisations de chaque fonction. Accordez uniquement celles dont vous avez besoin.</string>
-    <string name="permission_system_summary">Permet de modifier les paramètres système des exemptions GMS, des alarmes et de la protection nocturne. Autorisez les modifications dans les paramètres Android.</string>
-    <string name="permission_secure_summary">Utilisée pour les règles Aurogon FCM et la restauration de la chronologie, dont la densité d’affichage et le secours par accessibilité. À accorder via Shizuku.</string>
-    <string name="permission_dump_summary">Permet au suivi des redémarrages de la chronologie de lire les sorties de processus lorsque Shizuku est indisponible. À accorder via Shizuku.</string>
+    <string name="permission_card_intro">Accordez uniquement les autorisations nécessaires.</string>
+    <string name="permission_system_summary">Pour les exceptions de batterie et la protection des alarmes et de nuit.</string>
+    <string name="permission_secure_summary">Pour la protection FCM Aurogon et la réparation des trajets, dont l’affichage et l’accessibilité.</string>
+    <string name="permission_dump_summary">Aide à détecter les redémarrages des services Google Play sans Shizuku.</string>
     <string name="permission_grant_shizuku">Autoriser via Shizuku</string>
     <string name="permission_state_granted">Accordée</string>
     <string name="permission_state_missing">Non accordée</string>
     <string name="permission_settings_unavailable">Impossible d’ouvrir les paramètres système.</string>
+    <string name="permission_system_title">Modifier les paramètres système</string>
+    <string name="permission_secure_title">Modifier les paramètres sécurisés</string>
+    <string name="permission_dump_title">Lire l’historique des arrêts de processus</string>
 </resources>

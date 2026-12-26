@@ -1,4 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="aurogon_clear_confirm">다른 앱의 규칙을 포함하여 aurogon_enable 설정 전체를 지웁니다. 자동 동기화가 켜져 있으면 유지되며 규칙이 다시 추가될 수 있습니다. 계속할까요?</string>
+    <string name="aurogon_explanation">자동 시작을 허용한 앱의 FCM 수신 제한을 줄입니다.</string>
+    <string name="aurogon_details">보호 서비스 실행 중에는 자동 시작을 허용한 사용자 앱을 30분마다 동기화합니다. Shizuku는 WRITE_SECURE_SETTINGS 권한 부여에만 사용합니다.</string>
+    <string name="aurogon_clear_setting">모든 규칙 삭제</string>
+    <string name="aurogon_sync_now">지금 동기화</string>
+    <string name="aurogon_view_setting">보호 목록 보기</string>
+    <string name="aurogon_status_permission">Shizuku로 권한을 부여하세요.</string>
+    <string name="aurogon_status_synced">앱 %1$d개 동기화됨</string>
+    <string name="aurogon_status_disabled">자동 동기화 꺼짐</string>
+    <string name="alarm_list_title">Aurogon 알람 보호</string>
+    <string name="alarm_list_explanation">FCM 앱의 예약 작업 지연을 줄입니다. 앱 정지를 막거나 알림 수신을 보장하지는 않습니다.</string>
+    <string name="alarm_details">서비스 실행 중에는 자동 시작을 허용한 FCM 앱을 30분마다 동기화하며 Google Play 서비스, WeChat, QQ, XTC Watch도 포함합니다.</string>
+    <string name="alarm_list_restore_builtins">목록 초기화</string>
+    <string name="night_title">HyperOS 4 야간 보호</string>
+    <string name="night_toggle">야간 보호 사용</string>
+    <string name="night_warning">하루 종일 적용되어 배터리 사용량이 늘 수 있습니다. 앱 삭제 전에 끄고 설정을 정리하세요.</string>
+    <string name="night_cleanup">남은 설정 정리</string>
+    <string name="aurogon_title">Aurogon FCM 보호</string>
+    <string name="night_experimental">야간 백그라운드 제한을 줄여 푸시 연결 유지를 돕습니다.</string>
+    <string name="night_disabled">꺼짐</string>
+    <string name="night_configured">야간 보호 켜짐</string>
+    <string name="aurogon_status_waiting">첫 동기화 대기 중</string>
+    <string name="aurogon_status_failed">동기화 실패. 권한과 자동 시작을 확인하세요.</string>
+    <string name="alarm_list_failed">동기화 실패. 시스템 설정 권한과 검색 결과를 확인하세요.</string>
 </resources>

@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">HyperOS&#xC6A9; &#xC800;&#xC804;&#xB825; FCM &#xBCF4;&#xD638;</string>
-    <string name="label_key">&#xC124;&#xC815; &#xD0A4;</string>
-    <string name="label_item">&#xD544;&#xC218; &#xD56D;&#xBAA9;</string>
+    <string name="label_key">시스템 설정 키</string>
+    <string name="label_item">보호할 패키지 이름</string>
     <string name="save_configuration">&#xC124;&#xC815; &#xC800;&#xC7A5;</string>
     <string name="grant_modify">&#xC2DC;&#xC2A4;&#xD15C; &#xC124;&#xC815; &#xBCC0;&#xACBD; &#xD5C8;&#xC6A9;</string>
     <string name="repair_now">&#xC9C0;&#xAE08; &#xBCF5;&#xAD6C;</string>
-    <string name="wake_fcm">FCM &#xC9C0;&#xAE08; &#xB2E4;&#xC2DC; &#xC5F0;&#xACB0;</string>
-    <string name="open_fcm_diag">FCM &#xC9C4;&#xB2E8; &#xC5F4;&#xAE30;</string>
+    <string name="wake_fcm">FCM 깨우기</string>
+    <string name="open_fcm_diag">FCM 진단</string>
     <string name="status_title">&#xC0C1;&#xD0DC;</string>
     <string name="current_value_title">&#xD604;&#xC7AC; &#xD5C8;&#xC6A9; &#xBAA9;&#xB85D; &#xAC12;</string>
     <string name="language">&#xC5B8;&#xC5B4;</string>
@@ -19,13 +19,12 @@
     <string name="default_required_item">com.google.android.gms</string>
     <string name="protection_title">&#xBCF4;&#xD638; &#xC124;&#xC815;</string>
     <string name="automatic_protection">&#xC790;&#xB3D9; &#xBCF4;&#xD638;</string>
-    <string name="automatic_protection_summary">FCM &#xD5C8;&#xC6A9; &#xBAA9;&#xB85D; &#xD56D;&#xBAA9;&#xB9CC; &#xC774;&#xBCA4;&#xD2B8; &#xAE30;&#xBC18;&#xC73C;&#xB85C; &#xAC10;&#xC2DC;&#xD569;&#xB2C8;&#xB2E4;. 30&#xBD84; &#xAC04;&#xACA9;&#xC758; &#xBCF4;&#xC870; &#xD655;&#xC778;&#xC740; &#xC808;&#xC804; &#xC911;&#xC778; &#xD734;&#xB300;&#xC804;&#xD654;&#xB97C; &#xC758;&#xB3C4;&#xC801;&#xC73C;&#xB85C; &#xAE68;&#xC6B0;&#xC9C0; &#xC54A;&#xC2B5;&#xB2C8;&#xB2E4;.</string>
+    <string name="automatic_protection_summary">절전 예외 목록이 바뀌면 삭제된 보호 항목을 복원합니다.</string>
     <string name="persistent_notification">&#xC0C1;&#xC2DC; &#xC54C;&#xB9BC;</string>
-    <string name="persistent_notification_summary">안정성을 위해 켜 두는 것이 좋습니다. Android 8 이상에서는 조용한 모드의 백그라운드 및 부팅 시작이 제한될 수 있으며 HyperOS가 서비스를 중지할 수 있습니다.</string>
+    <string name="persistent_notification_summary">백그라운드 서비스가 중단되지 않도록 켜 두는 것이 좋습니다.</string>
     <string name="actions_title">권한 관리</string>
     <string name="advanced_title">&#xACE0;&#xAE09; &#xC124;&#xC815;</string>
-    <string name="helper_text">&#xC800;&#xC804;&#xB825; &#xC124;&#xACC4;: 30&#xCD08;&#xB9C8;&#xB2E4; &#xD3F4;&#xB9C1;&#xD558;&#xC9C0; &#xC54A;&#xACE0; &#xAD00;&#xB828; &#xC5C6;&#xB294; &#xC2DC;&#xC2A4;&#xD15C; &#xC124;&#xC815;&#xB3C4; &#xAC10;&#xC2DC;&#xD558;&#xC9C0; &#xC54A;&#xC73C;&#xBA70;, &#xC2E4;&#xC81C; &#xD5C8;&#xC6A9; &#xBAA9;&#xB85D; &#xBCF5;&#xAD6C;&#xAC00; &#xBC1C;&#xC0DD;&#xD55C; &#xB4A4;&#xC5D0;&#xB9CC; FCM &#xC7AC;&#xC5F0;&#xACB0;&#xC744; &#xC694;&#xCCAD;&#xD569;&#xB2C8;&#xB2E4;.</string>
-    <string name="note_text">HyperOS&#xC5D0;&#xC11C;&#xB294; &#xC790;&#xB3D9; &#xC2DC;&#xC791;&#xC744; &#xCF1C;&#xACE0; &#xBC30;&#xD130;&#xB9AC; &#xBAA8;&#xB4DC;&#xB97C; &#xC81C;&#xD55C; &#xC5C6;&#xC74C;&#xC73C;&#xB85C; &#xC124;&#xC815;&#xD558;&#xB294; &#xAC83;&#xC744; &#xAD8C;&#xC7A5;&#xD569;&#xB2C8;&#xB2E4;. &#xAC1C;&#xBC1C;&#xC790; &#xC635;&#xC158;, USB &#xB514;&#xBC84;&#xAE45;, &#xBB34;&#xC120; &#xB514;&#xBC84;&#xAE45;&#xC740; &#xD544;&#xC694;&#xD558;&#xC9C0; &#xC54A;&#xC2B5;&#xB2C8;&#xB2E4;.</string>
+    <string name="note_text">FCM Guard+ 자동 시작을 허용하고 배터리 설정을 ‘제한 없음’으로 설정하세요.</string>
     <string name="status_protected">&#xBCF4;&#xD638; &#xC911;</string>
     <string name="status_ready">&#xC900;&#xBE44;&#xB428;</string>
     <string name="status_attention">&#xD655;&#xC778; &#xD544;&#xC694;</string>
@@ -37,9 +36,9 @@
     <string name="status_disabled_value">&#xAEBC;&#xC9D0;</string>
     <string name="present_yes">&#xD544;&#xC218; &#xD56D;&#xBAA9; &#xC874;&#xC7AC;: &#xC608;</string>
     <string name="present_no">&#xD544;&#xC218; &#xD56D;&#xBAA9; &#xC874;&#xC7AC;: &#xC544;&#xB2C8;&#xC694;</string>
-    <string name="notification_mode_foreground">&#xBC31;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC; &#xC0C1;&#xC2DC; &#xC2E4;&#xD589;: &#xD3EC;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC; &#xC11C;&#xBE44;&#xC2A4;</string>
-    <string name="notification_mode_hidden">&#xBC31;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC; &#xC0C1;&#xC2DC; &#xC2E4;&#xD589;: &#xD3EC;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC; &#xC11C;&#xBE44;&#xC2A4; (&#xC54C;&#xB9BC;&#xC740; &#xC2DC;&#xC2A4;&#xD15C;&#xC5D0;&#xC11C; &#xC228;&#xAE40;)</string>
-    <string name="notification_mode_quiet">&#xBC31;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC; &#xC0C1;&#xC2DC; &#xC2E4;&#xD589;: &#xC870;&#xC6A9;&#xD55C; &#xBC31;&#xADF8;&#xB77C;&#xC6B4;&#xB4DC;</string>
+    <string name="notification_mode_foreground">상시 알림: 켜짐</string>
+    <string name="notification_mode_hidden">상시 알림: 시스템에서 숨김</string>
+    <string name="notification_mode_quiet">상시 알림: 사용 안 함</string>
     <string name="saved">&#xC124;&#xC815;&#xC744; &#xC800;&#xC7A5;&#xD588;&#xC2B5;&#xB2C8;&#xB2E4;</string>
     <string name="repaired">&#xBCF5;&#xAD6C; / &#xBCF4;&#xD638; &#xC644;&#xB8CC;</string>
     <string name="already_protected">&#xC774;&#xBBF8; &#xBCF4;&#xD638; &#xC911;&#xC785;&#xB2C8;&#xB2E4;</string>
@@ -57,4 +56,7 @@
     <string name="notification_repaired">&#xD5C8;&#xC6A9; &#xBAA9;&#xB85D; &#xBCF5;&#xAD6C;&#xB428; &#xB7; FCM &#xBCF4;&#xD638; &#xC911;</string>
     <string name="status_label_value">%1$s: %2$s</string>
     <string name="operation_failed">작업 실패</string>
+    <string name="details_show">자세히 보기</string>
+    <string name="details_hide">접기</string>
+    <string name="protection_details">서비스 실행 중에는 휴대전화를 깨우지 않고 30분마다 추가로 확인합니다. 자동 보호는 복구 후에만 FCM 재연결을 요청합니다.</string>
 </resources>

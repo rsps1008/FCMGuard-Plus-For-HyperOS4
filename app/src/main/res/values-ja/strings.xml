@@ -2,13 +2,13 @@
 <resources>
     <string name="app_name">FCM Guard+</string>
     <string name="subtitle">HyperOS&#x5411;&#x3051;&#x4F4E;&#x6D88;&#x8CBB;&#x96FB;&#x529B;FCM&#x4FDD;&#x8B77;</string>
-    <string name="label_key">&#x8A2D;&#x5B9A;&#x30AD;&#x30FC;</string>
-    <string name="label_item">&#x5FC5;&#x9808;&#x9805;&#x76EE;</string>
+    <string name="label_key">システム設定キー</string>
+    <string name="label_item">保護するパッケージ名</string>
     <string name="save_configuration">&#x8A2D;&#x5B9A;&#x3092;&#x4FDD;&#x5B58;</string>
     <string name="grant_modify">&#x30B7;&#x30B9;&#x30C6;&#x30E0;&#x8A2D;&#x5B9A;&#x306E;&#x5909;&#x66F4;&#x3092;&#x8A31;&#x53EF;</string>
     <string name="repair_now">&#x4ECA;&#x3059;&#x3050;&#x4FEE;&#x5FA9;</string>
-    <string name="wake_fcm">FCM&#x3092;&#x4ECA;&#x3059;&#x3050;&#x518D;&#x63A5;&#x7D9A;</string>
-    <string name="open_fcm_diag">FCM&#x8A3A;&#x65AD;&#x3092;&#x958B;&#x304F;</string>
+    <string name="wake_fcm">FCM を起動</string>
+    <string name="open_fcm_diag">FCM 診断</string>
     <string name="status_title">&#x72B6;&#x614B;</string>
     <string name="current_value_title">&#x73FE;&#x5728;&#x306E;&#x30DB;&#x30EF;&#x30A4;&#x30C8;&#x30EA;&#x30B9;&#x30C8;&#x5024;</string>
     <string name="language">&#x8A00;&#x8A9E;</string>
@@ -19,13 +19,12 @@
     <string name="default_required_item">com.google.android.gms</string>
     <string name="protection_title">&#x4FDD;&#x8B77;&#x8A2D;&#x5B9A;</string>
     <string name="automatic_protection">&#x81EA;&#x52D5;&#x4FDD;&#x8B77;</string>
-    <string name="automatic_protection_summary">FCM&#x30DB;&#x30EF;&#x30A4;&#x30C8;&#x30EA;&#x30B9;&#x30C8;&#x9805;&#x76EE;&#x306E;&#x307F;&#x3092;&#x30A4;&#x30D9;&#x30F3;&#x30C8;&#x99C6;&#x52D5;&#x3067;&#x76E3;&#x8996;&#x3057;&#x307E;&#x3059;&#x3002;30&#x5206;&#x3054;&#x3068;&#x306E;&#x78BA;&#x8A8D;&#x306F;&#x30B9;&#x30EA;&#x30FC;&#x30D7;&#x4E2D;&#x306E;&#x7AEF;&#x672B;&#x3092;&#x610F;&#x56F3;&#x7684;&#x306B;&#x8D77;&#x3053;&#x3057;&#x307E;&#x305B;&#x3093;&#x3002;</string>
+    <string name="automatic_protection_summary">省電力の対象外リストが変わると、削除された保護項目を戻します。</string>
     <string name="persistent_notification">&#x5E38;&#x99D0;&#x901A;&#x77E5;</string>
-    <string name="persistent_notification_summary">安定性のため有効を推奨します。Android 8 以降では静音モードのバックグラウンド起動や起動時の実行が制限され、HyperOS がサービスを停止する場合があります。</string>
+    <string name="persistent_notification_summary">バックグラウンドでサービスを維持するため、オンを推奨します。</string>
     <string name="actions_title">権限管理</string>
     <string name="advanced_title">&#x8A73;&#x7D30;&#x8A2D;&#x5B9A;</string>
-    <string name="helper_text">&#x4F4E;&#x6D88;&#x8CBB;&#x96FB;&#x529B;&#x8A2D;&#x8A08;&#xFF1A;30&#x79D2;&#x3054;&#x3068;&#x306E;&#x30DD;&#x30FC;&#x30EA;&#x30F3;&#x30B0;&#x3084;&#x7121;&#x95A2;&#x4FC2;&#x306A;&#x30B7;&#x30B9;&#x30C6;&#x30E0;&#x8A2D;&#x5B9A;&#x306E;&#x76E3;&#x8996;&#x3092;&#x884C;&#x308F;&#x305A;&#x3001;&#x5B9F;&#x969B;&#x306B;&#x30DB;&#x30EF;&#x30A4;&#x30C8;&#x30EA;&#x30B9;&#x30C8;&#x3092;&#x4FEE;&#x5FA9;&#x3057;&#x305F;&#x5834;&#x5408;&#x306E;&#x307F;FCM&#x518D;&#x63A5;&#x7D9A;&#x3092;&#x8981;&#x6C42;&#x3057;&#x307E;&#x3059;&#x3002;</string>
-    <string name="note_text">HyperOS&#x3067;&#x306F;&#x81EA;&#x52D5;&#x8D77;&#x52D5;&#x3092;&#x6709;&#x52B9;&#x306B;&#x3057;&#x3001;&#x30D0;&#x30C3;&#x30C6;&#x30EA;&#x30FC;&#x30E2;&#x30FC;&#x30C9;&#x3092;&#x5236;&#x9650;&#x306A;&#x3057;&#x306B;&#x3059;&#x308B;&#x3053;&#x3068;&#x3092;&#x63A8;&#x5968;&#x3057;&#x307E;&#x3059;&#x3002;&#x958B;&#x767A;&#x8005;&#x5411;&#x3051;&#x30AA;&#x30D7;&#x30B7;&#x30E7;&#x30F3;&#x3001;USB&#x30C7;&#x30D0;&#x30C3;&#x30B0;&#x3001;&#x30EF;&#x30A4;&#x30E4;&#x30EC;&#x30B9;&#x30C7;&#x30D0;&#x30C3;&#x30B0;&#x306F;&#x4E0D;&#x8981;&#x3067;&#x3059;&#x3002;</string>
+    <string name="note_text">FCM Guard+ の自動起動を許可し、省電力設定を「制限なし」にしてください。</string>
     <string name="status_protected">&#x4FDD;&#x8B77;&#x4E2D;</string>
     <string name="status_ready">&#x6E96;&#x5099;&#x5B8C;&#x4E86;</string>
     <string name="status_attention">&#x8981;&#x5BFE;&#x5FDC;</string>
@@ -37,9 +36,9 @@
     <string name="status_disabled_value">&#x7121;&#x52B9;</string>
     <string name="present_yes">&#x5FC5;&#x9808;&#x9805;&#x76EE;&#xFF1A;&#x3042;&#x308A;</string>
     <string name="present_no">&#x5FC5;&#x9808;&#x9805;&#x76EE;&#xFF1A;&#x306A;&#x3057;</string>
-    <string name="notification_mode_foreground">&#x30D0;&#x30C3;&#x30AF;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;&#x5E38;&#x99D0;&#xFF1A;&#x30D5;&#x30A9;&#x30A2;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;&#x30B5;&#x30FC;&#x30D3;&#x30B9;</string>
-    <string name="notification_mode_hidden">&#x30D0;&#x30C3;&#x30AF;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;&#x5E38;&#x99D0;&#xFF1A;&#x30D5;&#x30A9;&#x30A2;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;&#x30B5;&#x30FC;&#x30D3;&#x30B9;&#xFF08;&#x901A;&#x77E5;&#x306F;&#x30B7;&#x30B9;&#x30C6;&#x30E0;&#x306B;&#x3088;&#x308A;&#x975E;&#x8868;&#x793A;&#xFF09;</string>
-    <string name="notification_mode_quiet">&#x30D0;&#x30C3;&#x30AF;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;&#x5E38;&#x99D0;&#xFF1A;&#x9759;&#x97F3;&#x30D0;&#x30C3;&#x30AF;&#x30B0;&#x30E9;&#x30A6;&#x30F3;&#x30C9;</string>
+    <string name="notification_mode_foreground">常駐通知：オン</string>
+    <string name="notification_mode_hidden">常駐通知：システムが非表示に設定</string>
+    <string name="notification_mode_quiet">常駐通知：使用中でない</string>
     <string name="saved">&#x8A2D;&#x5B9A;&#x3092;&#x4FDD;&#x5B58;&#x3057;&#x307E;&#x3057;&#x305F;</string>
     <string name="repaired">&#x4FEE;&#x5FA9; / &#x4FDD;&#x8B77;&#x3057;&#x307E;&#x3057;&#x305F;</string>
     <string name="already_protected">&#x3059;&#x3067;&#x306B;&#x4FDD;&#x8B77;&#x3055;&#x308C;&#x3066;&#x3044;&#x307E;&#x3059;</string>
@@ -57,4 +56,7 @@
     <string name="notification_repaired">&#x30DB;&#x30EF;&#x30A4;&#x30C8;&#x30EA;&#x30B9;&#x30C8;&#x4FEE;&#x5FA9;&#x6E08;&#x307F; &#xB7; FCM&#x4FDD;&#x8B77;&#x4E2D;</string>
     <string name="status_label_value">%1$s：%2$s</string>
     <string name="operation_failed">操作に失敗しました</string>
+    <string name="details_show">詳しく見る</string>
+    <string name="details_hide">閉じる</string>
+    <string name="protection_details">サービス実行中は端末をスリープから起こさず、30 分ごとにも確認します。自動保護で FCM の再接続を要求するのは修復後だけです。</string>
 </resources>

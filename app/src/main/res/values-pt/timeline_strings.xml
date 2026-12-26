@@ -1,9 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="timeline_recovery_title">Restaurar a Linha cronológica do Google Maps (requer Shizuku)</string>
-    <string name="timeline_recovery_summary">O WorkManager executa a tarefa a cada 24 horas por volta da hora selecionada. O Shizuku muda brevemente o ecrã para 640 dp, reinicia os Serviços do Google Play, abre o Maps e repõe a densidade original. Opcionalmente alterna o assistente digital para uma app escolhida e de volta para a Google para reparar o Gemini.</string>
+    <string name="timeline_recovery_title">Reparo automático da linha do tempo do Google Maps</string>
+    <string name="timeline_recovery_summary">Todos os dias, o Shizuku altera o tamanho da tela, reinicia o Google Play Services, abre o Maps e restaura o tamanho original.</string>
     <string name="timeline_recovery_time">Hora de início %1$s</string>
-    <string name="timeline_assistant_switch_title">Reparar também o assistente Gemini (alternar assistente)</string>
+    <string name="timeline_assistant_switch_title">Reparar também o Gemini</string>
     <string name="timeline_assistant_app_button">Assistente temporário: %1$s</string>
     <string name="timeline_assistant_picker_title">Escolher assistente digital temporário</string>
     <string name="timeline_assistant_none_installed">Nenhuma outra app de assistente digital foi encontrada.</string>
@@ -12,8 +12,8 @@
     <string name="timeline_recovery_done">Procedimento concluído. Consulte a Linha cronológica no Google Maps.</string>
     <string name="timeline_recovery_failed">O procedimento não foi concluído. A densidade original foi restaurada ou mantida.</string>
     <string name="timeline_recovery_restore_failed">Não foi possível confirmar a reposição da densidade. Verifique as definições do ecrã.</string>
-    <string name="timeline_recovery_run_now">Reparar agora (Shizuku)</string>
-    <string name="timeline_repair_assistant_run_now">Executar o assistente de reparação agora</string>
+    <string name="timeline_recovery_run_now">Reparar (Shizuku)</string>
+    <string name="timeline_repair_assistant_run_now">Reparar assistente</string>
     <string name="timeline_assistant_repair_shizuku">Inicie o Shizuku e conceda acesso para alternar o assistente.</string>
     <string name="timeline_assistant_repair_done">Mudou para %1$s e voltou ao Assistente Google (Gemini).</string>
     <string name="timeline_assistant_repair_failed">Não foi possível alternar. Verifique o acesso do Shizuku e a disponibilidade das duas apps.</string>
@@ -21,15 +21,15 @@
     <string name="timeline_recovery_no_run">Ainda não há execuções registadas</string>
     <string name="timeline_recovery_log">Ver registo de falha</string>
     <string name="timeline_recovery_no_log">Não foi guardado um registo de diagnóstico para esta execução.</string>
-    <string name="timeline_restart_title">Reparar cronologia após reinício do GMS</string>
-    <string name="timeline_restart_summary">Verifica cerca de cada 30 minutos durante a proteção. O Shizuku pode reparar com o ecrã desligado ou bloqueado. Caso contrário, oferece reparação manual. Um reinício não comprova falha da Linha cronológica.</string>
+    <string name="timeline_restart_title">Reparar a linha do tempo após reiniciar o Google Play Services</string>
+    <string name="timeline_restart_summary">Com a proteção ativa, verifica a cada 30 min aprox. Tenta usar o Shizuku com a tela bloqueada ou apagada. Caso contrário, sugere reparo manual.</string>
     <string name="timeline_restart_channel">Reparação automática da cronologia</string>
     <string name="timeline_restart_success">O GMS reiniciou; o processo de reparação terminou.</string>
     <string name="timeline_restart_failed">O GMS reiniciou; a reparação falhou ou estava indisponível.</string>
-    <string name="timeline_restart_process_unknown">Início do processo GMS: ainda não verificado</string>
-    <string name="timeline_restart_process_start">Início do processo principal do GMS: %s</string>
-    <string name="timeline_restart_last_run_unknown">Última reparação automática: ainda não realizada</string>
-    <string name="timeline_restart_last_run">Última reparação automática: %1$s</string>
+    <string name="timeline_restart_process_unknown">Início do serviço não verificado</string>
+    <string name="timeline_restart_process_start">Início do serviço: %s</string>
+    <string name="timeline_restart_last_run_unknown">Nenhum reparo automático</string>
+    <string name="timeline_restart_last_run">Último reparo automático: %1$s</string>
     <string name="timeline_monitor_android_required">O Android 11 ou posterior é necessário para detetar reinícios.</string>
     <string name="timeline_dump_grant_failed">Não foi possível conceder a permissão DUMP: %1$s</string>
     <string name="timeline_restart_shizuku_unavailable">O Google Play Services parou e o Shizuku está indisponível. Reparação pendente.</string>
@@ -38,20 +38,21 @@
     <string name="timeline_accessibility_description">Usa a acessibilidade para parar o Maps e o Google Play Services durante uma reparação solicitada.</string>
     <string name="timeline_accessibility_enable">Ative o serviço de acessibilidade do FCM Guard e toque novamente em Reparar. Mantenha o ecrã ligado e desbloqueado.</string>
     <string name="timeline_accessibility_start_failed">Não foi possível iniciar a reparação. Desbloqueie o telefone e conceda WRITE_SECURE_SETTINGS.</string>
-    <string name="timeline_accessibility_run_now">Reparar agora (acessibilidade)</string>
+    <string name="timeline_accessibility_run_now">Reparo manual (acessibilidade)</string>
     <string name="timeline_accessibility_done">Reparação por acessibilidade concluída.</string>
     <string name="timeline_permission_failed">Não foi possível conceder %1$s: %2$s</string>
     <string name="timeline_accessibility_secure_required">É necessário WRITE_SECURE_SETTINGS. Conceda-o enquanto o Shizuku estiver ativo.</string>
     <string name="timeline_recovery_binding_failed">A operação Shizuku falhou (%1$s).</string>
     <string name="timeline_recovery_record_failed">Não foi possível guardar o registo de recuperação. Nenhum comando foi iniciado.</string>
-    <string name="timeline_restore_density">Restaurar densidade do ecrã</string>
+    <string name="timeline_restore_density">Restaurar tamanho da tela</string>
     <string name="timeline_restart_pending">O GMS reiniciou. A reparação aguarda que o ecrã esteja desligado ou bloqueado. Também pode selecionar Reparar.</string>
     <string name="timeline_section_schedule">Agendamento e reparação manual</string>
-    <string name="timeline_schedule_timing_note">Os horários do WorkManager são aproximados. A gestão de energia do HyperOS pode atrasar as reparações.</string>
+    <string name="timeline_schedule_timing_note">As notificações podem parar por instantes. A economia de bateria pode atrasar o reparo.</string>
     <string name="timeline_section_assistant">Assistente digital</string>
     <string name="timeline_section_location">Histórico de localizações</string>
-    <string name="timeline_section_restart">Monitorização de reinícios do GMS</string>
+    <string name="timeline_section_restart">Detecção de reinícios</string>
     <string name="timeline_density_restored">Densidade do ecrã restaurada.</string>
     <string name="timeline_recovery_busy">Outra reparação está em curso. Tente novamente mais tarde.</string>
-    <string name="timeline_accessibility_disable_after_use">Desativar acessibilidade após a reparação</string>
+    <string name="timeline_accessibility_disable_after_use">Desativar o serviço de acessibilidade após o reparo</string>
+    <string name="timeline_details">O WorkManager agenda a tarefa a cada 24 h a partir do horário escolhido. A largura mínima muda temporariamente para 640 dp. O reparo do Gemini alterna para o assistente escolhido e volta ao Google.</string>
 </resources>
